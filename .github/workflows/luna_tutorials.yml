@@ -43,7 +43,7 @@ jobs:
     steps:
       - id: check
         env:
-          AVAILABLE: ${{ secrets.DOCKER_USERNAME != '' && secrets.DOCKER_PASSWORD != '' }}
+          AVAILABLE: ${{ secrets.LUNA_E2E_SERVICE_ACCOUNT_OAUTH2_EMAIL != '' || secrets.AZURE_CLIENT_ID != '' }}
         run: |
           echo "available=${AVAILABLE}" >> "$GITHUB_OUTPUT"
           if [ "${AVAILABLE}" != "true" ]; then
@@ -67,6 +67,9 @@ jobs:
     if: ${{ needs.secrets-check.outputs.available == 'true' }}
     outputs:
       job_status: ${{ job.status }}
+    permissions:
+      contents: read
+      packages: write # push the dev images to GHCR
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -79,8 +82,9 @@ jobs:
       - name: Set up Docker
         uses: ./.github/actions/setup-docker
         with:
-          docker-username: ${{ secrets.DOCKER_USERNAME }}
-          docker-password: ${{ secrets.DOCKER_PASSWORD }}
+          registry: ghcr.io
+          docker-username: ${{ github.actor }}
+          docker-password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Upload images
         run: |
@@ -96,6 +100,7 @@ jobs:
     permissions:
       contents: 'read'
       id-token: 'write'
+      packages: 'read' # pull secret for the dev images
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -138,8 +143,10 @@ jobs:
           LUNA_CLUSTER_NAMESPACE: gcp-${{ env.SYSTEST_INSTANCE_ID }}
           LUNA_RELEASE_NAME: luna-${{ env.SYSTEST_INSTANCE_ID }}
           CHART_PATH: ${{ github.workspace }}/manifests/luna
-          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
-          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          # The cluster pulls the dev images from GHCR with this job's token.
+          DOCKER_SERVER: ghcr.io
+          DOCKER_USERNAME: ${{ github.actor }}
+          DOCKER_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
           ENABLE_WORKLOAD_IDENTITY: "true"
           LUNA_KUBECONFIG: ${{ env.KUBECONFIG }}
           LUNA_NODEPOOL: default

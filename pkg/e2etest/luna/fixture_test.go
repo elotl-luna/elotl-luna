@@ -185,13 +185,13 @@ func (fixture *Fixture) installLuna(
 		WebhookRepo           string
 	}{
 		ChartPath:      os.Getenv("CHART_PATH"),
-		ImageRepo:      getenvDefault("LUNA_MANAGER_REPO", "docker.io/elotl/luna-dev"),
+		ImageRepo:      getenvDefault("LUNA_MANAGER_REPO", "ghcr.io/elotl-luna/luna-dev"),
 		Namespace:      fixture.Namespace,
 		SystestId:      fixture.SystestId,
 		Telemetry:      os.Getenv("TELEMETRY") == "true",
 		Values:         values,
 		ValuesFilename: os.Getenv("HELM_INITIAL_VALUES_FILENAME"),
-		WebhookRepo:    getenvDefault("LUNA_WEBHOOK_REPO", "docker.io/elotl/luna-admission-webhook-dev"),
+		WebhookRepo:    getenvDefault("LUNA_WEBHOOK_REPO", "ghcr.io/elotl-luna/luna-admission-webhook-dev"),
 	}
 	// Because there are potential race conditions
 	var b strings.Builder

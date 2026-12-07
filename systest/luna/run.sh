@@ -12,8 +12,8 @@ readonly CLOUD=$1; shift
 readonly CLUSTER_NAME=$1; shift
 readonly CLUSTER_REGION=$1; shift
 
-: ${LUNA_MANAGER_REPO:=docker.io/elotl/luna-dev}
-: ${LUNA_WEBHOOK_REPO:=docker.io/elotl/luna-admission-webhook-dev}
+: ${LUNA_MANAGER_REPO:=ghcr.io/elotl-luna/luna-dev}
+: ${LUNA_WEBHOOK_REPO:=ghcr.io/elotl-luna/luna-admission-webhook-dev}
 : ${TELEMETRY:=false}
 
 export CLUSTER_NAME CLUSTER_REGION LUNA_MANAGER_REPO LUNA_WEBHOOK_REPO TELEMETRY
