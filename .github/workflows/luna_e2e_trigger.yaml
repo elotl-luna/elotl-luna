@@ -66,6 +66,7 @@ jobs:
         permissions:
             contents: read
             id-token: write
+            packages: write # the called workflow pushes the dev images to GHCR
         uses: ./.github/workflows/luna_e2e.yaml
         with:
             ref: ${{ needs.trigger.outputs.ref }}
