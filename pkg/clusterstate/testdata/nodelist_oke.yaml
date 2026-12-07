@@ -1,0 +1,586 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 10.0.10.177
+      csi.volume.kubernetes.io/nodeid: '{"blockvolume.csi.oraclecloud.com":"10.0.10.177"}'
+      flannel.alpha.coreos.com/backend-data: '{"VtepMAC":"02:00:00:00:00:01"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 10.0.10.177
+      node.alpha.kubernetes.io/ttl: "0"
+      oci.oraclecloud.com/compartment-id: ocid1.tenancy.oc1..aaaaaaaaexampletenancy000000000000000000000000000000000000
+      oci.oraclecloud.com/node-pool-id: ocid1.nodepool.oc1.iad.examplenodepool0001
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2021-08-27T20:19:08Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: VM.Standard.E3.Flex
+      beta.kubernetes.io/os: linux
+      displayName: oke-cexample0000-nexample0000-sexample0000-0
+      failure-domain.beta.kubernetes.io/region: iad
+      failure-domain.beta.kubernetes.io/zone: US-ASHBURN-AD-1
+      hostname: oke-cexample0000-nexample0000-sexample0000-0
+      internal_addr: 10.0.10.177
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: 10.0.10.177
+      kubernetes.io/os: linux
+      name: example-pool
+      node-role.kubernetes.io/node: ""
+      node.info.ds_proxymux_client: "true"
+      node.info/compartment.id_prefix: ocid1.tenancy.oc1
+      node.info/compartment.id_suffix: aaaaaaaaexampletenancy000000000000000000000000000000000000
+      node.info/compartment.name: elotl
+      node.info/kubeletVersion: v1.20
+      oci.oraclecloud.com/fault-domain: FAULT-DOMAIN-1
+      oke.oraclecloud.com/node.info.private_subnet: "true"
+      oke.oraclecloud.com/node.info.private_worker: "true"
+      oke.oraclecloud.com/tenant_agent.version: 1.37.0-a82dece76a-549
+    name: 10.0.10.177
+    resourceVersion: "1780002"
+    uid: 00000000-0000-4000-8000-000000000001
+  spec:
+    podCIDR: 10.244.0.0/25
+    podCIDRs:
+    - 10.244.0.0/25
+    providerID: ocid1.instance.oc1.iad.exampleinstance0001
+  status:
+    addresses:
+    - address: 10.0.10.177
+      type: InternalIP
+    - address: 10.0.10.177
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "37070025462"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3368704Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 40223552Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3471104Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2021-09-02T22:49:11Z"
+      lastTransitionTime: "2021-08-27T20:19:07Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2021-09-02T22:49:11Z"
+      lastTransitionTime: "2021-08-27T20:19:07Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2021-09-02T22:49:11Z"
+      lastTransitionTime: "2021-08-27T20:19:07Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2021-09-02T22:49:11Z"
+      lastTransitionTime: "2021-08-27T20:19:08Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    images:
+    - names:
+      - docker.io/ludwigai/ludwig-ray@sha256:71046c7414d2d56d5b544eb5e555ffeffd8445015b7f282052469711f20b15a0
+      - docker.io/ludwigai/ludwig-ray:master
+      sizeBytes: 4442523299
+    - names:
+      - <none>@<none>
+      - docker.io/ludwigai/ludwig-ray:<none>
+      sizeBytes: 4442521255
+    - names:
+      - docker.io/rayproject/ray@sha256:bd2ec96de76d51752de67a20028b63798f4bdcc01c2607446c8c4d2dbb2cfbdf
+      - docker.io/rayproject/ray:latest
+      sizeBytes: 2105971221
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:<none>
+      sizeBytes: 727326708
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:<none>
+      sizeBytes: 709159888
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:<none>
+      sizeBytes: 296125605
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      - iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:9b1e8409e9019b4a349ab8db1d9f8e28f8f187e1e70e0d589a63997a52378c85
+      - iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:<none>
+      sizeBytes: 197546865
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-cluster-proportional-autoscaler-amd64@sha256:5e3af57b43c5b4590f4e70f5a9ea598f3f8abb4d175a8d6323a1755287084031
+      - iad.ocir.io/axoxdievda5j/oke-public-cluster-proportional-autoscaler-amd64@sha256:81c611d16af2aab3c168164c39c8c6074894c13de0ac50e78659903488ee4b54
+      - iad.ocir.io/axoxdievda5j/oke-public-cluster-proportional-autoscaler-amd64@sha256:<none>
+      sizeBytes: 169831087
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:dbd5c4b125a87ac887eeeeee8e70522ed76b8ef729ff1d16f0da0f91d44f0e86
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:<none>
+      sizeBytes: 45288860
+    - names:
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:e1eba6a7a9805b1c0794c5cf557eae24adeb1945602c95429285ef315b248fe0
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:fcaff905397ba63fd376d0c3019f1f1cb6e7506131389edbcb3d22719f1ae54d
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:<none>
+      sizeBytes: 747852
+    nodeInfo:
+      architecture: amd64
+      bootID: 00000000-0000-4000-9000-000000000001
+      containerRuntimeVersion: cri-o://1.20.2
+      kernelVersion: 5.4.17-2102.203.6.el7uek.x86_64
+      kubeProxyVersion: v1.20.8
+      kubeletVersion: v1.20.8
+      machineID: 00000000000000000000000000000001
+      operatingSystem: linux
+      osImage: Oracle Linux Server 7.9
+      systemUUID: 00000000-0000-0000-0000-000000000001
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 10.0.10.185
+      csi.volume.kubernetes.io/nodeid: '{"blockvolume.csi.oraclecloud.com":"10.0.10.185"}'
+      flannel.alpha.coreos.com/backend-data: '{"VtepMAC":"02:00:00:00:00:02"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 10.0.10.185
+      node.alpha.kubernetes.io/ttl: "0"
+      oci.oraclecloud.com/compartment-id: ocid1.tenancy.oc1..aaaaaaaaexampletenancy000000000000000000000000000000000000
+      oci.oraclecloud.com/node-pool-id: ocid1.nodepool.oc1.iad.examplenodepool0001
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2021-09-01T22:27:44Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: VM.Standard.E3.Flex
+      beta.kubernetes.io/os: linux
+      displayName: oke-cexample0000-nexample0000-sexample0000-1
+      failure-domain.beta.kubernetes.io/region: iad
+      failure-domain.beta.kubernetes.io/zone: US-ASHBURN-AD-3
+      hostname: oke-cexample0000-nexample0000-sexample0000-1
+      internal_addr: 10.0.10.185
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: 10.0.10.185
+      kubernetes.io/os: linux
+      name: example-pool
+      node-role.kubernetes.io/node: ""
+      node.info.ds_proxymux_client: "true"
+      node.info/compartment.id_prefix: ocid1.tenancy.oc1
+      node.info/compartment.id_suffix: aaaaaaaaexampletenancy000000000000000000000000000000000000
+      node.info/compartment.name: elotl
+      node.info/kubeletVersion: v1.20
+      oci.oraclecloud.com/fault-domain: FAULT-DOMAIN-2
+      oke.oraclecloud.com/node.info.private_subnet: "true"
+      oke.oraclecloud.com/node.info.private_worker: "true"
+      oke.oraclecloud.com/tenant_agent.version: 1.37.0-a82dece76a-549
+    name: 10.0.10.185
+    resourceVersion: "1779912"
+    uid: 00000000-0000-4000-8000-000000000002
+  spec:
+    podCIDR: 10.244.1.128/25
+    podCIDRs:
+    - 10.244.1.128/25
+    providerID: ocid1.instance.oc1.iad.exampleinstance0002
+  status:
+    addresses:
+    - address: 10.0.10.185
+      type: InternalIP
+    - address: 10.0.10.185
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "37070025462"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3368708Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 40223552Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3471108Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2021-09-02T22:48:44Z"
+      lastTransitionTime: "2021-09-01T22:27:44Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2021-09-02T22:48:44Z"
+      lastTransitionTime: "2021-09-01T22:27:44Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2021-09-02T22:48:44Z"
+      lastTransitionTime: "2021-09-01T22:27:44Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2021-09-02T22:48:44Z"
+      lastTransitionTime: "2021-09-01T22:27:44Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    images:
+    - names:
+      - docker.io/ludwigai/ludwig-ray@sha256:71046c7414d2d56d5b544eb5e555ffeffd8445015b7f282052469711f20b15a0
+      - docker.io/ludwigai/ludwig-ray:master
+      sizeBytes: 4442523299
+    - names:
+      - <none>@<none>
+      - docker.io/ludwigai/ludwig-ray:<none>
+      sizeBytes: 4442521255
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:<none>
+      sizeBytes: 727326708
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:<none>
+      sizeBytes: 709159888
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:<none>
+      sizeBytes: 296125605
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      - iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:9b1e8409e9019b4a349ab8db1d9f8e28f8f187e1e70e0d589a63997a52378c85
+      - iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:<none>
+      sizeBytes: 197546865
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:dbd5c4b125a87ac887eeeeee8e70522ed76b8ef729ff1d16f0da0f91d44f0e86
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:<none>
+      sizeBytes: 45288860
+    - names:
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:e1eba6a7a9805b1c0794c5cf557eae24adeb1945602c95429285ef315b248fe0
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:fcaff905397ba63fd376d0c3019f1f1cb6e7506131389edbcb3d22719f1ae54d
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:<none>
+      sizeBytes: 747852
+    nodeInfo:
+      architecture: amd64
+      bootID: 00000000-0000-4000-9000-000000000002
+      containerRuntimeVersion: cri-o://1.20.2
+      kernelVersion: 5.4.17-2102.203.6.el7uek.x86_64
+      kubeProxyVersion: v1.20.8
+      kubeletVersion: v1.20.8
+      machineID: 00000000000000000000000000000002
+      operatingSystem: linux
+      osImage: Oracle Linux Server 7.9
+      systemUUID: 00000000-0000-0000-0000-000000000002
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 10.0.10.243
+      csi.volume.kubernetes.io/nodeid: '{"blockvolume.csi.oraclecloud.com":"10.0.10.243"}'
+      flannel.alpha.coreos.com/backend-data: '{"VtepMAC":"02:00:00:00:00:03"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 10.0.10.243
+      node.alpha.kubernetes.io/ttl: "0"
+      oci.oraclecloud.com/compartment-id: ocid1.tenancy.oc1..aaaaaaaaexampletenancy000000000000000000000000000000000000
+      oci.oraclecloud.com/node-pool-id: ocid1.nodepool.oc1.iad.examplenodepool0001
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2021-09-01T22:41:34Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: VM.Standard.E3.Flex
+      beta.kubernetes.io/os: linux
+      displayName: oke-cexample0000-nexample0000-sexample0000-3
+      failure-domain.beta.kubernetes.io/region: iad
+      failure-domain.beta.kubernetes.io/zone: US-ASHBURN-AD-1
+      hostname: oke-cexample0000-nexample0000-sexample0000-3
+      internal_addr: 10.0.10.243
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: 10.0.10.243
+      kubernetes.io/os: linux
+      name: example-pool
+      node-role.kubernetes.io/node: ""
+      node.info.ds_proxymux_client: "true"
+      node.info/compartment.id_prefix: ocid1.tenancy.oc1
+      node.info/compartment.id_suffix: aaaaaaaaexampletenancy000000000000000000000000000000000000
+      node.info/compartment.name: elotl
+      node.info/kubeletVersion: v1.20
+      oci.oraclecloud.com/fault-domain: FAULT-DOMAIN-1
+      oke.oraclecloud.com/node.info.private_subnet: "true"
+      oke.oraclecloud.com/node.info.private_worker: "true"
+      oke.oraclecloud.com/tenant_agent.version: 1.37.0-a82dece76a-549
+    name: 10.0.10.243
+    resourceVersion: "1780250"
+    uid: 00000000-0000-4000-8000-000000000003
+  spec:
+    podCIDR: 10.244.2.128/25
+    podCIDRs:
+    - 10.244.2.128/25
+    providerID: ocid1.instance.oc1.iad.exampleinstance0003
+  status:
+    addresses:
+    - address: 10.0.10.243
+      type: InternalIP
+    - address: 10.0.10.243
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "37070025462"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3368696Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 40223552Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3471096Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2021-09-02T22:50:27Z"
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2021-09-02T22:50:27Z"
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2021-09-02T22:50:27Z"
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2021-09-02T22:50:27Z"
+      lastTransitionTime: "2021-09-01T22:41:44Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    images:
+    - names:
+      - docker.io/ludwigai/ludwig-ray@sha256:383d0832c9e213e391cf4e5b4ae03e9929b7a9721edd4decd1dd199366c4f2aa
+      - docker.io/ludwigai/ludwig-ray:master
+      sizeBytes: 4442521255
+    - names:
+      - docker.io/rayproject/ray@sha256:bd2ec96de76d51752de67a20028b63798f4bdcc01c2607446c8c4d2dbb2cfbdf
+      - docker.io/rayproject/ray:latest
+      sizeBytes: 2105971221
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:<none>
+      sizeBytes: 727326708
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:<none>
+      sizeBytes: 709159888
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:<none>
+      sizeBytes: 296125605
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:dbd5c4b125a87ac887eeeeee8e70522ed76b8ef729ff1d16f0da0f91d44f0e86
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:<none>
+      sizeBytes: 45288860
+    - names:
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:e1eba6a7a9805b1c0794c5cf557eae24adeb1945602c95429285ef315b248fe0
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:fcaff905397ba63fd376d0c3019f1f1cb6e7506131389edbcb3d22719f1ae54d
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:<none>
+      sizeBytes: 747852
+    nodeInfo:
+      architecture: amd64
+      bootID: 00000000-0000-4000-9000-000000000003
+      containerRuntimeVersion: cri-o://1.20.2
+      kernelVersion: 5.4.17-2102.203.6.el7uek.x86_64
+      kubeProxyVersion: v1.20.8
+      kubeletVersion: v1.20.8
+      machineID: 00000000000000000000000000000003
+      operatingSystem: linux
+      osImage: Oracle Linux Server 7.9
+      systemUUID: 00000000-0000-0000-0000-000000000003
+- apiVersion: v1
+  kind: Node
+  metadata:
+    annotations:
+      alpha.kubernetes.io/provided-node-ip: 10.0.10.98
+      csi.volume.kubernetes.io/nodeid: '{"blockvolume.csi.oraclecloud.com":"10.0.10.98"}'
+      flannel.alpha.coreos.com/backend-data: '{"VtepMAC":"02:00:00:00:00:04"}'
+      flannel.alpha.coreos.com/backend-type: vxlan
+      flannel.alpha.coreos.com/kube-subnet-manager: "true"
+      flannel.alpha.coreos.com/public-ip: 10.0.10.98
+      node.alpha.kubernetes.io/ttl: "0"
+      oci.oraclecloud.com/compartment-id: ocid1.tenancy.oc1..aaaaaaaaexampletenancy000000000000000000000000000000000000
+      oci.oraclecloud.com/node-pool-id: ocid1.nodepool.oc1.iad.examplenodepool0001
+      volumes.kubernetes.io/controller-managed-attach-detach: "true"
+    creationTimestamp: "2021-09-01T22:41:23Z"
+    labels:
+      beta.kubernetes.io/arch: amd64
+      beta.kubernetes.io/instance-type: VM.Standard.E3.Flex
+      beta.kubernetes.io/os: linux
+      displayName: oke-cexample0000-nexample0000-sexample0000-2
+      failure-domain.beta.kubernetes.io/region: iad
+      failure-domain.beta.kubernetes.io/zone: US-ASHBURN-AD-2
+      hostname: oke-cexample0000-nexample0000-sexample0000-2
+      internal_addr: 10.0.10.98
+      kubernetes.io/arch: amd64
+      kubernetes.io/hostname: 10.0.10.98
+      kubernetes.io/os: linux
+      name: example-pool
+      node-role.kubernetes.io/node: ""
+      node.info.ds_proxymux_client: "true"
+      node.info/compartment.id_prefix: ocid1.tenancy.oc1
+      node.info/compartment.id_suffix: aaaaaaaaexampletenancy000000000000000000000000000000000000
+      node.info/compartment.name: elotl
+      node.info/kubeletVersion: v1.20
+      oci.oraclecloud.com/fault-domain: FAULT-DOMAIN-3
+      oke.oraclecloud.com/node.info.private_subnet: "true"
+      oke.oraclecloud.com/node.info.private_worker: "true"
+      oke.oraclecloud.com/tenant_agent.version: 1.37.0-a82dece76a-549
+    name: 10.0.10.98
+    resourceVersion: "1779683"
+    uid: 00000000-0000-4000-8000-000000000004
+  spec:
+    podCIDR: 10.244.2.0/25
+    podCIDRs:
+    - 10.244.2.0/25
+    providerID: ocid1.instance.oc1.iad.exampleinstance0004
+  status:
+    addresses:
+    - address: 10.0.10.98
+      type: InternalIP
+    - address: 10.0.10.98
+      type: Hostname
+    allocatable:
+      cpu: "2"
+      ephemeral-storage: "37070025462"
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3368700Ki
+      pods: "110"
+    capacity:
+      cpu: "2"
+      ephemeral-storage: 40223552Ki
+      hugepages-1Gi: "0"
+      hugepages-2Mi: "0"
+      memory: 3471100Ki
+      pods: "110"
+    conditions:
+    - lastHeartbeatTime: "2021-09-02T22:47:35Z"
+      lastTransitionTime: "2021-09-01T22:41:23Z"
+      message: kubelet has sufficient memory available
+      reason: KubeletHasSufficientMemory
+      status: "False"
+      type: MemoryPressure
+    - lastHeartbeatTime: "2021-09-02T22:47:35Z"
+      lastTransitionTime: "2021-09-01T22:41:23Z"
+      message: kubelet has no disk pressure
+      reason: KubeletHasNoDiskPressure
+      status: "False"
+      type: DiskPressure
+    - lastHeartbeatTime: "2021-09-02T22:47:35Z"
+      lastTransitionTime: "2021-09-01T22:41:23Z"
+      message: kubelet has sufficient PID available
+      reason: KubeletHasSufficientPID
+      status: "False"
+      type: PIDPressure
+    - lastHeartbeatTime: "2021-09-02T22:47:35Z"
+      lastTransitionTime: "2021-09-01T22:41:33Z"
+      message: kubelet is posting ready status
+      reason: KubeletReady
+      status: "True"
+      type: Ready
+    daemonEndpoints:
+      kubeletEndpoint:
+        Port: 10250
+    images:
+    - names:
+      - docker.io/ludwigai/ludwig-ray@sha256:71046c7414d2d56d5b544eb5e555ffeffd8445015b7f282052469711f20b15a0
+      - docker.io/ludwigai/ludwig-ray:master
+      sizeBytes: 4442523299
+    - names:
+      - <none>@<none>
+      - docker.io/ludwigai/ludwig-ray:<none>
+      sizeBytes: 4442521255
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      - iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:<none>
+      sizeBytes: 727326708
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      - iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:<none>
+      sizeBytes: 709159888
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      - iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:<none>
+      sizeBytes: 296125605
+    - names:
+      - registry.k8s.io/metrics-server/metrics-server@sha256:05bf9f4bf8d9de19da59d3e1543fd5c140a8d42a5e1b92421e36e5c2d74395eb
+      - registry.k8s.io/metrics-server/metrics-server@sha256:6c5603956c0aed6b4087a8716afce8eb22f664b13162346ee852b4fab305ca15
+      - registry.k8s.io/metrics-server/metrics-server:v0.5.0
+      sizeBytes: 64767568
+    - names:
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:dbd5c4b125a87ac887eeeeee8e70522ed76b8ef729ff1d16f0da0f91d44f0e86
+      - iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:<none>
+      sizeBytes: 45288860
+    - names:
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:e1eba6a7a9805b1c0794c5cf557eae24adeb1945602c95429285ef315b248fe0
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:fcaff905397ba63fd376d0c3019f1f1cb6e7506131389edbcb3d22719f1ae54d
+      - us-ashburn-1.ocir.io/axoxdievda5j/oke-public-pause-amd64@sha256:<none>
+      sizeBytes: 747852
+    nodeInfo:
+      architecture: amd64
+      bootID: 00000000-0000-4000-9000-000000000004
+      containerRuntimeVersion: cri-o://1.20.2
+      kernelVersion: 5.4.17-2102.203.6.el7uek.x86_64
+      kubeProxyVersion: v1.20.8
+      kubeletVersion: v1.20.8
+      machineID: 00000000000000000000000000000004
+      operatingSystem: linux
+      osImage: Oracle Linux Server 7.9
+      systemUUID: 00000000-0000-0000-0000-000000000004
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

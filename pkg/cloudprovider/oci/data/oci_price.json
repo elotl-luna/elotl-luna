@@ -1,0 +1,60 @@
+[
+    {
+        "Series": "Compute - Standard - E3",
+        "Price/OCPU": 0.025,
+        "Price/Gb": 0.0015
+    },
+    {
+        "Series": "Compute - Standard - E4",
+        "Price/OCPU": 0.025,
+        "Price/Gb": 0.0015
+    },
+    {
+        "Series": "Compute - Standard - E5",
+        "Price/OCPU": 0.03,
+        "Price/Gb": 0.002
+    },
+    {
+        "Series": "Compute – Ampere A1",
+        "Price/OCPU": 0.01,
+        "Price/Gb": 0.0015
+    },
+    {
+        "Series": "Compute – Ampere A2",
+        "Price/OCPU": 0.014,
+        "Price/Gb": 0.002
+    },
+    {
+        "Series": "Compute - Virtual Machine Standard - X7",
+        "Price/OCPU": 0.0638,
+        "Price/Gb": 0.0
+    },
+    {
+        "Series": "Compute - Virtual Machine Standard - E2 Micro - Free",
+        "Price/OCPU": 0.0,
+        "Price/Gb": 0.0
+    },
+    {
+        "Series": "Compute - Virtual Machine Standard - X9",
+        "Price/OCPU": 0.04,
+        "Price/Gb": 0.0015
+    },
+    {
+        "Series": "Compute - Virtual Machine GPU - X7 - NVIDIA Tesla V100",
+        "Price/OCPU": 0.0,
+        "Price/Gb": 0.0,
+        "Price/GPU": 2.95
+    },
+    {
+        "Series": "Compute - Virtual Machine GPU - X7 - NVIDIA Tesla P100",
+        "Price/OCPU": 0.0,
+        "Price/Gb": 0.0,
+        "Price/GPU": 1.275
+    },
+    {
+        "Series": "Compute - Virtual Machine GPU - X9 - NVIDIA A10",
+        "Price/OCPU": 0.0,
+        "Price/Gb": 0.0,
+        "Price/GPU": 2.0
+    }
+]

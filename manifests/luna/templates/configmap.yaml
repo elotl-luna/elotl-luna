@@ -1,0 +1,118 @@
+{{- /*
+Copyright The Luna Authors
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "luna.fullname" . }}
+  namespace: {{ .Release.Namespace }}
+data:
+    config.yml: |
+        loopPeriod: {{ .Values.loopPeriod }}
+        daemonSetSelector: {{ .Values.daemonSetSelector }}
+        daemonSetExclude: {{ .Values.daemonSetExclude }}
+        daemonSetExcludeDesired0: {{ .Values.daemonSetExcludeDesired0 }}
+        newPodScaleUpDelay: {{ .Values.newPodScaleUpDelay }}
+        scaleUpTimeout: {{ .Values.scaleUpTimeout }}
+        maxPodRetries: {{ .Values.maxPodRetries }}
+        podRetryPeriod: {{ .Values.podRetryPeriod }}
+        {{- if .Values.includeArmInstance }}
+        includeArmInstance: {{ .Values.includeArmInstance }}
+        {{- end }}
+        nodeArchitecture: {{ .Values.nodeArchitecture }}
+        placeBoundPVC: {{ .Values.placeBoundPVC }}
+        placeNodeSelector: {{ .Values.placeNodeSelector }}
+        namespacesExclude: {{ .Values.namespacesExclude | toYaml | nindent 10 }}
+        reuseBinSelectNodes: {{ .Values.reuseBinSelectNodes }}
+        skipIgnoredPods: {{ .Values.skipIgnoredPods }}
+        clusterGPULimit: {{ .Values.clusterGPULimit }}
+        nvidiaGPUTimeSlices: {{ .Values.nvidiaGPUTimeSlices }}
+        nodeLabels: {{ .Values.nodeLabels | toYaml | nindent 10 }}
+        nodeTags: {{ .Values.nodeTags | toYaml | nindent 10 }}
+        nodeTaints: {{ .Values.nodeTaints | toYaml | nindent 10 }}
+        appName: {{ include "luna.fullname" . }}
+        labels: {{ .Values.labels }}
+        podAnnotations: {{ .Values.podAnnotations }}
+        pendingPodReasonRegexp: {{ .Values.pendingPodReasonRegexp}}
+        spotPriceRatioEstimate: {{ .Values.spotPriceRatioEstimate }}
+        onDemandPriceDiscountPercent: {{ .Values.onDemandPriceDiscountPercent }}
+        spotPriceDiscountPercent: {{ .Values.spotPriceDiscountPercent }}
+
+        maxPodsPerNode: {{ .Values.maxPodsPerNode }}
+        nodeTypeRegexp: {{ .Values.nodeTypeRegexp }}
+        nodePricing: {{ .Values.nodePricing }}
+
+        binSelectPodCpuThreshold: {{ .Values.binSelectPodCpuThreshold }}
+        binSelectPodMemoryThreshold: {{ .Values.binSelectPodMemoryThreshold }}
+        binSelectPodGPUThreshold: {{ .Values.binSelectPodGPUThreshold }}
+        binSelectMaxPodsPerNode: {{ .Values.binSelectMaxPodsPerNode }}
+        binSelectNodePricing: {{ .Values.binSelectNodePricing }}
+        binSelectNodeTypeFamilyInclusions: {{ .Values.binSelectNodeTypeFamilyInclusions | toYaml | nindent 10 }}
+        binSelectNodeTypeFamilyExclusions: {{ include "luna.configMap.binSelectNodeTypeFamilyExclusions" . }}
+        binSelectNodeTypeRegexp: {{ .Values.binSelectNodeTypeRegexp }}
+        binPackingNodeTypeFamilyInclusions: {{ .Values.binPackingNodeTypeFamilyInclusions | toYaml | nindent 10 }}
+        binPackingNodeTypeFamilyExclusions: {{ .Values.binPackingNodeTypeFamilyExclusions | toYaml | nindent 10 }}
+        binPackingNodeCpu: {{ .Values.binPackingNodeCpu }}
+        binPackingNodeMemory: {{ .Values.binPackingNodeMemory }}
+        binPackingNodeGPU: {{ .Values.binPackingNodeGPU }}
+        binPackingNodeMinPodCount: {{ .Values.binPackingNodeMinPodCount }}
+        binPackingNodeTypeRegexp: {{ .Values.binPackingNodeTypeRegexp }}
+        binPackingMinimumNodeCount: {{ .Values.binPackingMinimumNodeCount }}
+        binPackingNodePricing: {{ .Values.binPackingNodePricing }}
+        binPackingMaxPodsPerNode: {{ .Values.binPackingMaxPodsPerNode }}
+        binPackingKeepNodeType: {{ .Values.binPackingKeepNodeType }}
+
+        gpuLabel: {{ .Values.gpuLabel | default "nvidia.com/gpu" | quote }}
+
+        gcp: {{ .Values.gcp | toYaml | nindent 10 }}
+        aws: {{ .Values.aws | toYaml | nindent 10 }}
+        azure: {{ omit .Values.azure "clientSecret" | toYaml | nindent 10 }}
+        oci: {{ .Values.oci | toYaml | nindent 10 }}
+        scaleDown: {{ .Values.scaleDown | toYaml | nindent 10 }}
+        manageHighUtilization: {{ .Values.manageHighUtilization | toYaml | nindent 10 }}
+        backoffDurations: {{ .Values.backoffDurations | toYaml | nindent 10 }}
+{{- if .Values.telemetry }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "luna.fullname" . }}-otelcol
+  namespace: {{ .Release.Namespace }}
+data:
+    collector.yaml: |
+      receivers:
+        filelog/app:
+          include: [ /logs/luna* ]
+      exporters:
+        otlp:
+          endpoint: {{ required "telemetryEndpoint must be set when telemetry is true" .Values.telemetryEndpoint | quote }}
+          tls:
+            insecure: false
+      processors:
+        attributes:
+          actions:
+            - key: process
+              value: luna-manager
+              action: insert
+            - key: cloud
+              value: {{ .Values.cloudProvider }}
+              action: insert
+            - key: clusterID
+              value: {{ .Values.clusterID }}
+              action: insert
+            - key: installID
+              value: {{ randAlphaNum 8 | quote }}
+              action: insert
+            - key: version
+              value: {{ .Chart.Version }}
+              action: insert
+        batch:
+          timeout: 10s
+      service:
+        pipelines:
+          logs:
+            receivers: [filelog/app]
+            processors: [batch, attributes]
+            exporters: [otlp]
+{{- end }}

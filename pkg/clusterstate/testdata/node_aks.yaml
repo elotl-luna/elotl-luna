@@ -1,0 +1,114 @@
+apiVersion: v1
+kind: Node
+metadata:
+  annotations:
+    node.alpha.kubernetes.io/ttl: "0"
+    volumes.kubernetes.io/controller-managed-attach-detach: "true"
+  creationTimestamp: "2021-06-28T19:34:49Z"
+  labels:
+    agentpool: nodepool1
+    beta.kubernetes.io/arch: amd64
+    beta.kubernetes.io/instance-type: Standard_E4_v3
+    beta.kubernetes.io/os: linux
+    failure-domain.beta.kubernetes.io/region: southcentralus
+    failure-domain.beta.kubernetes.io/zone: "1"
+    kubernetes.azure.com/cluster: MC_example-rg_example-aks_southcentralus
+    kubernetes.azure.com/node-image-version: AKSUbuntu-1804containerd-2021.06.02
+    kubernetes.azure.com/role: agent
+    kubernetes.io/arch: amd64
+    kubernetes.io/hostname: aks-nodepool1-12345678-vmss0000ad
+    kubernetes.io/os: linux
+    kubernetes.io/role: agent
+    node-role.kubernetes.io/agent: ""
+    node.kubernetes.io/instance-type: Standard_E4_v3
+    storageprofile: managed
+    storagetier: Standard_LRS
+    topology.kubernetes.io/region: southcentralus
+    topology.kubernetes.io/zone: "1"
+  name: aks-nodepool1-12345678-vmss0000ad
+  resourceVersion: "200652694"
+  selfLink: /api/v1/nodes/aks-nodepool1-12345678-vmss0000ad
+  uid: 00000000-0000-4000-8000-000000000001
+spec:
+  podCIDR: 172.17.139.0/24
+  podCIDRs:
+  - 172.17.139.0/24
+  providerID: azure:///subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/mc_example-rg_example-aks_southcentralus/providers/Microsoft.Compute/virtualMachineScaleSets/aks-nodepool1-12345678-vmss/virtualMachines/373
+status:
+  addresses:
+  - address: aks-nodepool1-12345678-vmss0000ad
+    type: Hostname
+  - address: 172.16.0.20
+    type: InternalIP
+  allocatable:
+    attachable-volumes-azure-disk: "8"
+    cpu: 3860m
+    ephemeral-storage: "958885280205"
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 28388268Ki
+    pods: "110"
+  capacity:
+    attachable-volumes-azure-disk: "8"
+    cpu: "4"
+    ephemeral-storage: 1040457120Ki
+    hugepages-1Gi: "0"
+    hugepages-2Mi: "0"
+    memory: 32888748Ki
+    pods: "110"
+  conditions:
+  - lastHeartbeatTime: "2021-06-28T19:35:26Z"
+    lastTransitionTime: "2021-06-28T19:35:26Z"
+    message: RouteController created a route
+    reason: RouteCreated
+    status: "False"
+    type: NetworkUnavailable
+  - lastHeartbeatTime: "2021-09-02T21:16:58Z"
+    lastTransitionTime: "2021-08-23T23:48:22Z"
+    message: kubelet has sufficient memory available
+    reason: KubeletHasSufficientMemory
+    status: "False"
+    type: MemoryPressure
+  - lastHeartbeatTime: "2021-09-02T21:16:58Z"
+    lastTransitionTime: "2021-08-23T23:48:22Z"
+    message: kubelet has no disk pressure
+    reason: KubeletHasNoDiskPressure
+    status: "False"
+    type: DiskPressure
+  - lastHeartbeatTime: "2021-09-02T21:16:58Z"
+    lastTransitionTime: "2021-08-23T23:48:22Z"
+    message: kubelet has sufficient PID available
+    reason: KubeletHasSufficientPID
+    status: "False"
+    type: PIDPressure
+  - lastHeartbeatTime: "2021-09-02T21:16:58Z"
+    lastTransitionTime: "2021-08-23T23:48:22Z"
+    message: kubelet is posting ready status. AppArmor enabled
+    reason: KubeletReady
+    status: "True"
+    type: Ready
+  config: {}
+  daemonEndpoints:
+    kubeletEndpoint:
+      Port: 10250
+  images:
+  - names:
+    - docker.io/library/nginx:1.21.1
+    sizeBytes: 133175493
+  - names:
+    - mcr.microsoft.com/oss/kubernetes/kube-proxy:v1.19.11
+    sizeBytes: 123473622
+  - names:
+    - mcr.microsoft.com/oss/kubernetes/pause:3.2
+    sizeBytes: 299513
+  nodeInfo:
+    architecture: amd64
+    bootID: 00000000-0000-4000-9000-000000000001
+    containerRuntimeVersion: containerd://1.4.4+azure
+    kernelVersion: 5.4.0-1047-azure
+    kubeProxyVersion: v1.19.11
+    kubeletVersion: v1.19.11
+    machineID: 00000000000000000000000000000001
+    operatingSystem: linux
+    osImage: Ubuntu 18.04.5 LTS
+    systemUUID: 00000000-0000-0000-0000-000000000001

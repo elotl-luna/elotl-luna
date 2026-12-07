@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: terminate-node-after-pod-complete
+  labels:
+    luna-e2e-test: "true"
+    luna-e2e-test-gke: "true"
+spec:
+  containers:
+  - image: docker.io/nginx:latest
+    name: nginx
+    resources:
+      requests:
+        cpu: "3.0"
+        memory: "4Gi"
+  restartPolicy: Never

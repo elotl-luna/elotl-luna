@@ -1,0 +1,5584 @@
+{
+	"products": [
+		{
+			"category": "General purpose",
+			"type": "g1-small",
+			"onDemandPrice": 0.0357,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.004744
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.004744
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.004744
+				}
+			],
+			"cpusPerVm": 1,
+			"memPerVm": 1.69921875,
+			"gpusPerVm": 0,
+			"ntwPerf": "2 Gbit/s",
+			"ntwPerfCategory": "low",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "1",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1.69921875",
+				"networkPerfCategory": "low"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m1-ultramem-80",
+			"onDemandPrice": 15.727209750000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 4.050284
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 4.050284
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 4.050284
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 1922,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1922",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-8",
+			"onDemandPrice": 0.406936,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.106256
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.106256
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.106256
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-4",
+			"onDemandPrice": 0.371776,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.098544
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-4",
+			"onDemandPrice": 0.269589,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.07097
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.07097
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.07097
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 15,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "15",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-16",
+			"onDemandPrice": 1.487104,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.394176
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-80",
+			"onDemandPrice": 4.7956,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.45184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.45184
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.45184
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 320,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "General purpose",
+				"memory": "320",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-60",
+			"onDemandPrice": 3.5967000000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.08888
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.08888
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.08888
+				}
+			],
+			"cpusPerVm": 60,
+			"memPerVm": 240,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "60",
+				"instanceTypeCategory": "General purpose",
+				"memory": "240",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-megamem-64",
+			"onDemandPrice": 9.002828592,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.3293120000000003
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.3293120000000003
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.3293120000000003
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 976,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "976",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-48",
+			"onDemandPrice": 2.1242400000000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.637536
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.637536
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.637536
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 48,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "48",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-16",
+			"onDemandPrice": 0.813872,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.212512
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.212512
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.212512
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-32",
+			"onDemandPrice": 1.627744,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.425024
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.425024
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.425024
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-64",
+			"onDemandPrice": 4.313424,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.13552
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.13552
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.13552
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 240,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "240",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-96",
+			"onDemandPrice": 4.883232,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.275072
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.275072
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.275072
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 96,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "96",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-80",
+			"onDemandPrice": 5.5120000000000005,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.45184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.45184
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.45184
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 320,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "General purpose",
+				"memory": "320",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-2",
+			"onDemandPrice": 0.08851,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.026564
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-ultramem-64",
+			"onDemandPrice": 15.222637472,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 3.9123840000000003
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 3.9123840000000003
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 3.9123840000000003
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 1952,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1952",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-2",
+			"onDemandPrice": 0.17383200000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.049272
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-4",
+			"onDemandPrice": 0.190164,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-2",
+			"onDemandPrice": 0.12888,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.036296
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-32",
+			"onDemandPrice": 1.521312,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.580736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-64",
+			"onDemandPrice": 3.217015251953125,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.83966656640625
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.83966656640625
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.83966656640625
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 57.599609375,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "57.599609375",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-224",
+			"onDemandPrice": 9.913120000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.975168
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.975168
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.975168
+				}
+			],
+			"cpusPerVm": 224,
+			"memPerVm": 224,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "224",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "224",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2-standard-8",
+			"onDemandPrice": 0.5512,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-88-lssd",
+			"onDemandPrice": 5.544220000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.5970240000000002
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.5970240000000002
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.5970240000000002
+				}
+			],
+			"cpusPerVm": 88,
+			"memPerVm": 352,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "88",
+				"instanceTypeCategory": "General purpose",
+				"memory": "352",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-4",
+			"onDemandPrice": 0.14039292,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.053128
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.053128
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.053128
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-2",
+			"onDemandPrice": 0.1347945,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.035485
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.035485
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.035485
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 7.5,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "7.5",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-16",
+			"onDemandPrice": 0.9591200000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.290368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-8",
+			"onDemandPrice": 0.28078584,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.106256
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.106256
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.106256
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-80",
+			"onDemandPrice": 4.06936,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.06256
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.06256
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.06256
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 80,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "80",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-2",
+			"onDemandPrice": 0.16173,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.049272
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-8",
+			"onDemandPrice": 0.51552,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-8",
+			"onDemandPrice": 0.51305088,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.197088
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-8",
+			"onDemandPrice": 0.4021283740234375,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.104958716796875
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.104958716796875
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.104958716796875
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 7.2001953125,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "7.2001953125",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2-standard-30",
+			"onDemandPrice": 2.067,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.54444
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.54444
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.54444
+				}
+			],
+			"cpusPerVm": 30,
+			"memPerVm": 120,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "30",
+				"instanceTypeCategory": "General purpose",
+				"memory": "120",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-2",
+			"onDemandPrice": 0.167855,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.044406
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.044406
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.044406
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 13,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "13",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-8",
+			"onDemandPrice": 0.380328,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-96",
+			"onDemandPrice": 4.248480000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.275072
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.275072
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.275072
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 96,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "96",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-8",
+			"onDemandPrice": 0.35404,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.106256
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.106256
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.106256
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-32",
+			"onDemandPrice": 2.974208,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.788352
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.788352
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.788352
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2-standard-4",
+			"onDemandPrice": 0.2756,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-64",
+			"onDemandPrice": 5.17536,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.576704
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.576704
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.576704
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-96",
+			"onDemandPrice": 7.763040000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.365056
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.365056
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.365056
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 768,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "768",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-4",
+			"onDemandPrice": 0.23978000000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m1-ultramem-40",
+			"onDemandPrice": 7.863604875000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.025142
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.025142
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.025142
+				}
+			],
+			"cpusPerVm": 40,
+			"memPerVm": 961,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "40",
+				"instanceTypeCategory": "General purpose",
+				"memory": "961",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-96",
+			"onDemandPrice": 6.6144,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.7422080000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.7422080000000002
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.7422080000000002
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-48",
+			"onDemandPrice": 3.8815200000000005,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.182528
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.182528
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.182528
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-16",
+			"onDemandPrice": 0.9591200000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.290368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-ultramem-128",
+			"onDemandPrice": 30.445274944,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 7.824768000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 7.824768000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 7.824768000000001
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 3904,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "3904",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-96",
+			"onDemandPrice": 4.825528748046875,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.25950143359375
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.25950143359375
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.25950143359375
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 86.400390625,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "86.400390625",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-8",
+			"onDemandPrice": 0.5512,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-32",
+			"onDemandPrice": 2.58768,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.788352
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.788352
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.788352
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-32",
+			"onDemandPrice": 2.7813120000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.788352
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.788352
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.788352
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-2",
+			"onDemandPrice": 0.185888,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.049272
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-2",
+			"onDemandPrice": 0.11989000000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.036296
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-medium",
+			"onDemandPrice": 0.07849164,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.029808
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.029808
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.029808
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-4",
+			"onDemandPrice": 0.25201,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-56",
+			"onDemandPrice": 3.6086400000000003,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.016288
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.016288
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.016288
+				}
+			],
+			"cpusPerVm": 56,
+			"memPerVm": 224,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "56",
+				"instanceTypeCategory": "General purpose",
+				"memory": "224",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-32",
+			"onDemandPrice": 2.156712,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.56776
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.56776
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.56776
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 120,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "120",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-64",
+			"onDemandPrice": 3.8364800000000003,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.161472
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.161472
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.161472
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-4",
+			"onDemandPrice": 0.25776,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-112",
+			"onDemandPrice": 7.217280000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.032576
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.032576
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.032576
+				}
+			],
+			"cpusPerVm": 112,
+			"memPerVm": 448,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "112",
+				"instanceTypeCategory": "General purpose",
+				"memory": "448",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-44-lssd",
+			"onDemandPrice": 2.7721100000000005,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.7985120000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.7985120000000001
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.7985120000000001
+				}
+			],
+			"cpusPerVm": 44,
+			"memPerVm": 176,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "44",
+				"instanceTypeCategory": "General purpose",
+				"memory": "176",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-4",
+			"onDemandPrice": 0.32346,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.098544
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-80",
+			"onDemandPrice": 7.43552,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.9708800000000002
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.9708800000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.9708800000000002
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 640,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "640",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-128",
+			"onDemandPrice": 8.8192,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.322944
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.322944
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.322944
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-2",
+			"onDemandPrice": 0.11989000000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.036296
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-176",
+			"onDemandPrice": 11.088440000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 3.1940480000000004
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 3.1940480000000004
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 3.1940480000000004
+				}
+			],
+			"cpusPerVm": 176,
+			"memPerVm": 704,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "176",
+				"instanceTypeCategory": "General purpose",
+				"memory": "704",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "f1-micro",
+			"onDemandPrice": 0.0106,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.0010760000000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.0010760000000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.0010760000000000001
+				}
+			],
+			"cpusPerVm": 1,
+			"memPerVm": 0.599609375,
+			"gpusPerVm": 0,
+			"ntwPerf": "2 Gbit/s",
+			"ntwPerfCategory": "low",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "1",
+				"instanceTypeCategory": "General purpose",
+				"memory": "0.599609375",
+				"networkPerfCategory": "low"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-2",
+			"onDemandPrice": 0.101734,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.026564
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-16",
+			"onDemandPrice": 1.29384,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.394176
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-80",
+			"onDemandPrice": 3.5404000000000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.06256
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.06256
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.06256
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 80,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "80",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-1",
+			"onDemandPrice": 0.06739725,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.0177425
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.0177425
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.0177425
+				}
+			],
+			"cpusPerVm": 1,
+			"memPerVm": 3.75,
+			"gpusPerVm": 0,
+			"ntwPerf": "2 Gbit/s",
+			"ntwPerfCategory": "low",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "1",
+				"instanceTypeCategory": "General purpose",
+				"memory": "3.75",
+				"networkPerfCategory": "low"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-176-lssd",
+			"onDemandPrice": 11.088440000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 3.1940480000000004
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 3.1940480000000004
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 3.1940480000000004
+				}
+			],
+			"cpusPerVm": 176,
+			"memPerVm": 704,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "176",
+				"instanceTypeCategory": "General purpose",
+				"memory": "704",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-22-lssd",
+			"onDemandPrice": 1.3860550000000003,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.39925600000000006
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.39925600000000006
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.39925600000000006
+				}
+			],
+			"cpusPerVm": 22,
+			"memPerVm": 88,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "22",
+				"instanceTypeCategory": "General purpose",
+				"memory": "88",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-4",
+			"onDemandPrice": 0.203468,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.053128
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.053128
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.053128
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-8",
+			"onDemandPrice": 0.47956000000000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-32",
+			"onDemandPrice": 2.2048,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.580736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-128",
+			"onDemandPrice": 7.672960000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.322944
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.322944
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.322944
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-micro",
+			"onDemandPrice": 0.06604887000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.024942
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.024942
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.024942
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 1,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-16",
+			"onDemandPrice": 0.804256748046875,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.20991743359375
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.20991743359375
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.20991743359375
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 14.400390625,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "14.400390625",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-16",
+			"onDemandPrice": 0.70808,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.212512
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.212512
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.212512
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-16",
+			"onDemandPrice": 1.3906560000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.394176
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2-standard-16",
+			"onDemandPrice": 1.1024,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.290368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-64",
+			"onDemandPrice": 5.37136,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.420992
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.420992
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.420992
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 416,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "416",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-8",
+			"onDemandPrice": 0.67142,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.177624
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.177624
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.177624
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 52,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "52",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-96",
+			"onDemandPrice": 8.05704,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.131488
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.131488
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.131488
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 624,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "624",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-112",
+			"onDemandPrice": 9.734592000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.7592320000000004
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.7592320000000004
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.7592320000000004
+				}
+			],
+			"cpusPerVm": 112,
+			"memPerVm": 896,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "112",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "896",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-4",
+			"onDemandPrice": 0.34766400000000003,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.098544
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-64",
+			"onDemandPrice": 5.948416,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.576704
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.576704
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.576704
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-8",
+			"onDemandPrice": 0.47956000000000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-48",
+			"onDemandPrice": 3.3072,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.8711040000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.8711040000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.8711040000000001
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-80",
+			"onDemandPrice": 6.469200000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.9708800000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.9708800000000002
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.9708800000000002
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 640,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "640",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-48",
+			"onDemandPrice": 2.8773600000000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.8711040000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.8711040000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.8711040000000001
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-8",
+			"onDemandPrice": 0.6953280000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.197088
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-88",
+			"onDemandPrice": 5.544220000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.5970240000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.5970240000000002
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.5970240000000002
+				}
+			],
+			"cpusPerVm": 88,
+			"memPerVm": 352,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "88",
+				"instanceTypeCategory": "General purpose",
+				"memory": "352",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-112",
+			"onDemandPrice": 5.958624,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.669248
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.669248
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.669248
+				}
+			],
+			"cpusPerVm": 112,
+			"memPerVm": 224,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "112",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "224",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-2",
+			"onDemandPrice": 0.07019646,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.026564
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-4",
+			"onDemandPrice": 0.25652544,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.098544
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.098544
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-16",
+			"onDemandPrice": 0.760656,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.290368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-2",
+			"onDemandPrice": 0.1378,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.036296
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-56",
+			"onDemandPrice": 2.979312,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.834624
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.834624
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.834624
+				}
+			],
+			"cpusPerVm": 56,
+			"memPerVm": 112,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "56",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "112",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-8-lssd",
+			"onDemandPrice": 0.50402,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-small",
+			"onDemandPrice": 0.07019646,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.026564
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.026564
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-4",
+			"onDemandPrice": 0.33571,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.088812
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.088812
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.088812
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 26,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "26",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-64",
+			"onDemandPrice": 3.255488,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.850048
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.850048
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.850048
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-8",
+			"onDemandPrice": 0.64692,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.197088
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-32",
+			"onDemandPrice": 1.6085076259765625,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.419833283203125
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.419833283203125
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.419833283203125
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 28.7998046875,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "28.7998046875",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-16",
+			"onDemandPrice": 1.03104,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.290368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-megamem-128",
+			"onDemandPrice": 18.005657184,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 4.6586240000000005
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 4.6586240000000005
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 4.6586240000000005
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 1952,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1952",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-32",
+			"onDemandPrice": 1.9182400000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.580736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-2",
+			"onDemandPrice": 0.095082,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.036296
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.036296
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-16",
+			"onDemandPrice": 1.1024,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.290368
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.290368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-44",
+			"onDemandPrice": 2.7721100000000005,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.7985120000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.7985120000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.7985120000000001
+				}
+			],
+			"cpusPerVm": 44,
+			"memPerVm": 176,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "44",
+				"instanceTypeCategory": "General purpose",
+				"memory": "176",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-2",
+			"onDemandPrice": 0.1005306259765625,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.026239283203125
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.026239283203125
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.026239283203125
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 1.7998046875,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "1.7998046875",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-2",
+			"onDemandPrice": 0.12826272,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.049272
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.049272
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-64",
+			"onDemandPrice": 4.4096,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.161472
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.161472
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.161472
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n1-highcpu-4",
+			"onDemandPrice": 0.201061251953125,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.05247856640625
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.05247856640625
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.05247856640625
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 3.599609375,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "3.599609375",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-128",
+			"onDemandPrice": 5.66464,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.700096
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.700096
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.700096
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-4",
+			"onDemandPrice": 0.17702,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.053128
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.053128
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.053128
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-224",
+			"onDemandPrice": 13.427680000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 4.065152
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 4.065152
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 4.065152
+				}
+			],
+			"cpusPerVm": 224,
+			"memPerVm": 896,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "224",
+				"instanceTypeCategory": "General purpose",
+				"memory": "896",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-4",
+			"onDemandPrice": 0.212808,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.059616
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.059616
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.059616
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-32",
+			"onDemandPrice": 1.702464,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.476928
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.476928
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.476928
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-8",
+			"onDemandPrice": 0.425616,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.119232
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.119232
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.119232
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-48",
+			"onDemandPrice": 2.8773600000000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.8711040000000001
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.8711040000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.8711040000000001
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-16",
+			"onDemandPrice": 1.078356,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.28388
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.28388
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.28388
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 60,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "60",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-48",
+			"onDemandPrice": 2.441616,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.637536
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.637536
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.637536
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 48,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "48",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-128",
+			"onDemandPrice": 10.935072000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.8938880000000005
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.8938880000000005
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.8938880000000005
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 864,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "864",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-ultramem-32",
+			"onDemandPrice": 7.611318736,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.9561920000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.9561920000000002
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.9561920000000002
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 976,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "976",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-4",
+			"onDemandPrice": 0.2756,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-32",
+			"onDemandPrice": 1.9182400000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.580736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-32",
+			"onDemandPrice": 1.12314336,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.425024
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.425024
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.425024
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-16",
+			"onDemandPrice": 0.851232,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.238464
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.238464
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.238464
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2-standard-60",
+			"onDemandPrice": 4.134,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.08888
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.08888
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.08888
+				}
+			],
+			"cpusPerVm": 60,
+			"memPerVm": 240,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "60",
+				"instanceTypeCategory": "General purpose",
+				"memory": "240",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-32",
+			"onDemandPrice": 2.68568,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.710496
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.710496
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.710496
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 208,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "208",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-48",
+			"onDemandPrice": 4.461312,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.182528
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.182528
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.182528
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c2d-highcpu-2",
+			"onDemandPrice": 0.106404,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.029808
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.029808
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.029808
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-4-lssd",
+			"onDemandPrice": 0.25201,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-96",
+			"onDemandPrice": 6.470136,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.7032800000000001
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.7032800000000001
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.7032800000000001
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 360,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "360",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-22",
+			"onDemandPrice": 1.3860550000000003,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.39925600000000006
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.39925600000000006
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.39925600000000006
+				}
+			],
+			"cpusPerVm": 22,
+			"memPerVm": 88,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "22",
+				"instanceTypeCategory": "General purpose",
+				"memory": "88",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n1-highmem-16",
+			"onDemandPrice": 1.34284,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.355248
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.355248
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.355248
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 104,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "104",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-1",
+			"onDemandPrice": 0.059945000000000005,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.018148
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.018148
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.018148
+				}
+			],
+			"cpusPerVm": 1,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "2 Gbit/s",
+			"ntwPerfCategory": "low",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "1",
+				"instanceTypeCategory": "General purpose",
+				"memory": "4",
+				"networkPerfCategory": "low"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c3-standard-8",
+			"onDemandPrice": 0.50402,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.145184
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.145184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-16",
+			"onDemandPrice": 1.02610176,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.394176
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.394176
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-8",
+			"onDemandPrice": 0.743552,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.197088
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.197088
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-4",
+			"onDemandPrice": 0.23978000000000002,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.072592
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.072592
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-96",
+			"onDemandPrice": 5.754720000000001,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.7422080000000002
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.7422080000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.7422080000000002
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-16",
+			"onDemandPrice": 0.56157168,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.212512
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.212512
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.212512
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n1-standard-8",
+			"onDemandPrice": 0.539178,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.14194
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.14194
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.14194
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 30,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "30",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-96",
+			"onDemandPrice": 8.922624,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-c",
+					"price": 2.365056
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 2.365056
+				},
+				{
+					"zone": "australia-southeast1-b",
+					"price": 2.365056
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 768,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "768",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c2d-highmem-56",
+			"onDemandPrice": 4.8672960000000005,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 1.3796160000000002
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 1.3796160000000002
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 1.3796160000000002
+				}
+			],
+			"cpusPerVm": 56,
+			"memPerVm": 448,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "56",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "448",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c2d-standard-32",
+			"onDemandPrice": 2.06208,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.580736
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.580736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m1-ultramem-160",
+			"onDemandPrice": 31.454419500000004,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 8.100568
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 8.100568
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 8.100568
+				}
+			],
+			"cpusPerVm": 160,
+			"memPerVm": 3844,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "160",
+				"instanceTypeCategory": "General purpose",
+				"memory": "3844",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-32",
+			"onDemandPrice": 1.41616,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.425024
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.425024
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.425024
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-64",
+			"onDemandPrice": 2.83232,
+			"spotPrice": [
+				{
+					"zone": "australia-southeast1-b",
+					"price": 0.850048
+				},
+				{
+					"zone": "australia-southeast1-c",
+					"price": 0.850048
+				},
+				{
+					"zone": "australia-southeast1-a",
+					"price": 0.850048
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"australia-southeast1-b",
+				"australia-southeast1-c",
+				"australia-southeast1-a"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		}
+	]
+}

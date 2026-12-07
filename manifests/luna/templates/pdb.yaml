@@ -1,0 +1,14 @@
+{{- /*
+Copyright The Luna Authors
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "luna.webhookFullname" . }}-pdb
+  namespace: {{ .Release.Namespace }}
+spec:
+  minAvailable: {{ .Values.pdb.minAvailable }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}

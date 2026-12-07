@@ -1,0 +1,25 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: "Install cmctl"
+description: "Install cmctl and verify its version"
+author: "Your Name"
+inputs:
+  cmctl-version:
+    description: "Version of cmctl to install"
+    default: "v2.1.0"
+    required: false
+
+runs:
+  using: "composite"
+  steps:
+    - name: Download and Install cmctl
+      shell: bash
+      run: |
+        curl --silent --location "https://github.com/cert-manager/cmctl/releases/download/${{ inputs.cmctl-version }}/cmctl_linux_amd64.tar.gz" | tar xz -C ${HOME}
+        echo "${HOME}" >> $GITHUB_PATH
+
+    - name: Verify cmctl installation
+      shell: bash
+      run: |
+        cmctl version --client

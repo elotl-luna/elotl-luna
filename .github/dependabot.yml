@@ -1,0 +1,68 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# Dependabot opens weekly PRs to update Go modules, GitHub Actions (which
+# are pinned to commit SHAs) and Docker base images. Related dependencies
+# are grouped so that, e.g., the Kubernetes libraries move together.
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    # Kubernetes library minor releases change API types, which can change
+    # the bin-select pod hash and break node reuse after a Luna upgrade (see
+    # TestPodNodeSelector). Upgrade those deliberately; Dependabot only
+    # proposes patch releases.
+    ignore:
+      - dependency-name: "k8s.io/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "sigs.k8s.io/*"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+    groups:
+      kubernetes:
+        patterns:
+          - "k8s.io/*"
+          - "sigs.k8s.io/*"
+      aws:
+        patterns:
+          - "github.com/aws/*"
+      gcp:
+        patterns:
+          - "cloud.google.com/*"
+          - "google.golang.org/*"
+      azure:
+        patterns:
+          - "github.com/Azure/*"
+      oci:
+        patterns:
+          - "github.com/oracle/*"
+      # Everything else in one weekly PR. Groups are matched in order, so the
+      # groups above keep their own PRs; major updates still come one by one.
+      go-other:
+        patterns:
+          - "*"
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    # scorecard-action v2.6.0's image can't be pulled
+    # (https://github.com/ossf/scorecard-action/issues/1752). Remove this
+    # once a fixed release is out.
+    ignore:
+      - dependency-name: "ossf/scorecard-action"
+        versions: ["2.6.0"]
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,4239 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-02T22:24:47Z"
+    generateName: ray-operator-5b985c9d77-
+    labels:
+      cluster.ray.io/component: operator
+      pod-template-hash: 5b985c9d77
+    name: ray-operator-5b985c9d77-msq5w
+    namespace: default
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: ray-operator-5b985c9d77
+      uid: 30335b25-82e0-4004-bbb2-a1cb334f1653
+    resourceVersion: "1775171"
+    uid: 68e69f3b-06e4-49e1-9f72-2af6edeb310d
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: topology.kubernetes.io/zone
+              operator: In
+              values:
+              - us-east-1c
+    topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: "topology.kubernetes.io/zone"
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector:
+        matchLabels:
+          app: busybox-spread
+    containers:
+    - command:
+      - ray-operator
+      env:
+      - name: AUTOSCALER_MAX_NUM_FAILURES
+        value: inf
+      image: docker.io/rayproject/ray:latest
+      imagePullPolicy: Always
+      name: ray
+      resources:
+        limits:
+          cpu: "1"
+          memory: 2Gi
+        requests:
+          cpu: "1"
+          ephemeral-storage: 1Gi
+          memory: 1Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: ray-operator-serviceaccount-token-skb4f
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: 10.0.10.243
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: ray-operator-serviceaccount
+    serviceAccountName: ray-operator-serviceaccount
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: ray-operator-serviceaccount-token-skb4f
+      secret:
+        defaultMode: 420
+        secretName: ray-operator-serviceaccount-token-skb4f
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:24:47Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:24:57Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:24:57Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:24:47Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://1e7a5a9402bbc23cdaeedbba15725642ecbe1e3e62c75667b508bfd80826dbca
+      image: docker.io/rayproject/ray:latest
+      imageID: docker.io/rayproject/ray@sha256:bd2ec96de76d51752de67a20028b63798f4bdcc01c2607446c8c4d2dbb2cfbdf
+      lastState: {}
+      name: ray
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-02T22:24:56Z"
+    hostIP: 10.0.10.243
+    phase: Running
+    podIP: 10.244.2.131
+    podIPs:
+    - ip: 10.244.2.131
+    qosClass: Burstable
+    startTime: "2021-09-02T22:24:47Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-01T22:41:25Z"
+    generateName: coredns-696ddc596b-
+    labels:
+      k8s-app: kube-dns
+      pod-template-hash: 696ddc596b
+    name: coredns-696ddc596b-gfh6s
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: coredns-696ddc596b
+      uid: 3f23f3c8-e8ae-45e0-8a5e-b8ea4c29e323
+    resourceVersion: "1494624"
+    uid: 7cf30930-da7d-424a-83a2-f32bf25dbb33
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: topology.kubernetes.io/zone
+              operator: In
+              values:
+              - us-east-1c
+    topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: "topology.kubernetes.io/zone"
+      whenUnsatisfiable: DoNotSchedule
+      labelSelector:
+        matchLabels:
+          app: busybox-spread
+    containers:
+    - args:
+      - -conf
+      - /etc/coredns/Corefile
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /health
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: coredns
+      ports:
+      - containerPort: 53
+        name: dns
+        protocol: UDP
+      - containerPort: 53
+        name: dns-tcp
+        protocol: TCP
+      - containerPort: 9153
+        name: metrics
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /ready
+          port: 8181
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          memory: 170Mi
+        requests:
+          cpu: 100m
+          memory: 70Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - all
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/coredns
+        name: config-volume
+        readOnly: true
+      - mountPath: /etc/coredns/custom
+        name: custom-config-volume
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: coredns-token-p7dj5
+        readOnly: true
+    dnsPolicy: Default
+    enableServiceLinks: true
+    nodeName: 10.0.10.177
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: coredns
+    serviceAccountName: coredns
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: Corefile
+          path: Corefile
+        name: coredns
+      name: config-volume
+    - configMap:
+        defaultMode: 420
+        name: coredns-custom
+        optional: true
+      name: custom-config-volume
+    - name: coredns-token-p7dj5
+      secret:
+        defaultMode: 420
+        secretName: coredns-token-p7dj5
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:25Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:25Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://c274a91200942650bd824e3ad5085faee3294d9e905c646e93e990d8e2d7d7b8
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      lastState: {}
+      name: coredns
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:41:26Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.244.0.23
+    podIPs:
+    - ip: 10.244.0.23
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:25Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-01T22:41:35Z"
+    generateName: coredns-696ddc596b-
+    labels:
+      k8s-app: kube-dns
+      pod-template-hash: 696ddc596b
+    name: coredns-696ddc596b-hvj98
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: coredns-696ddc596b
+      uid: 3f23f3c8-e8ae-45e0-8a5e-b8ea4c29e323
+    resourceVersion: "1494670"
+    uid: bd761877-bfe4-4c73-9602-79807072c519
+  spec:
+    containers:
+    - args:
+      - -conf
+      - /etc/coredns/Corefile
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /health
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: coredns
+      ports:
+      - containerPort: 53
+        name: dns
+        protocol: UDP
+      - containerPort: 53
+        name: dns-tcp
+        protocol: TCP
+      - containerPort: 9153
+        name: metrics
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /ready
+          port: 8181
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          memory: 170Mi
+        requests:
+          cpu: 100m
+          memory: 70Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - all
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/coredns
+        name: config-volume
+        readOnly: true
+      - mountPath: /etc/coredns/custom
+        name: custom-config-volume
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: coredns-token-p7dj5
+        readOnly: true
+    dnsPolicy: Default
+    enableServiceLinks: true
+    nodeName: 10.0.10.185
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: coredns
+    serviceAccountName: coredns
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: Corefile
+          path: Corefile
+        name: coredns
+      name: config-volume
+    - configMap:
+        defaultMode: 420
+        name: coredns-custom
+        optional: true
+      name: custom-config-volume
+    - name: coredns-token-p7dj5
+      secret:
+        defaultMode: 420
+        secretName: coredns-token-p7dj5
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:35Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:37Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:37Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:35Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://e2c6e0923d475ba6d397e694e54a1cea937dd3642084ecc293ba0d27aa8e6fa5
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      lastState: {}
+      name: coredns
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:41:36Z"
+    hostIP: 10.0.10.185
+    phase: Running
+    podIP: 10.244.1.132
+    podIPs:
+    - ip: 10.244.1.132
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:35Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-08-27T20:14:55Z"
+    generateName: coredns-696ddc596b-
+    labels:
+      k8s-app: kube-dns
+      pod-template-hash: 696ddc596b
+    name: coredns-696ddc596b-l9lnq
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: coredns-696ddc596b
+      uid: 3f23f3c8-e8ae-45e0-8a5e-b8ea4c29e323
+    resourceVersion: "1846"
+    uid: 53ea20c0-8cbd-495e-816e-9949e71c7a3f
+  spec:
+    containers:
+    - args:
+      - -conf
+      - /etc/coredns/Corefile
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /health
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: coredns
+      ports:
+      - containerPort: 53
+        name: dns
+        protocol: UDP
+      - containerPort: 53
+        name: dns-tcp
+        protocol: TCP
+      - containerPort: 9153
+        name: metrics
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /ready
+          port: 8181
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          memory: 170Mi
+        requests:
+          cpu: 100m
+          memory: 70Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - all
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/coredns
+        name: config-volume
+        readOnly: true
+      - mountPath: /etc/coredns/custom
+        name: custom-config-volume
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: coredns-token-p7dj5
+        readOnly: true
+    dnsPolicy: Default
+    enableServiceLinks: true
+    nodeName: 10.0.10.177
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: coredns
+    serviceAccountName: coredns
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: Corefile
+          path: Corefile
+        name: coredns
+      name: config-volume
+    - configMap:
+        defaultMode: 420
+        name: coredns-custom
+        optional: true
+      name: custom-config-volume
+    - name: coredns-token-p7dj5
+      secret:
+        defaultMode: 420
+        secretName: coredns-token-p7dj5
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:18Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:21:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:21:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:18Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://349090d9ebc6aa10e12f890dfd407ca8ffb4fb6e455d8724bc3feafcc0d965e5
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      lastState: {}
+      name: coredns
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-08-27T20:21:17Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.244.0.3
+    podIPs:
+    - ip: 10.244.0.3
+    qosClass: Burstable
+    startTime: "2021-08-27T20:19:18Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-01T22:27:45Z"
+    generateName: coredns-696ddc596b-
+    labels:
+      k8s-app: kube-dns
+      pod-template-hash: 696ddc596b
+    name: coredns-696ddc596b-xclc4
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: coredns-696ddc596b
+      uid: 3f23f3c8-e8ae-45e0-8a5e-b8ea4c29e323
+    resourceVersion: "1492422"
+    uid: 920fd9a3-9865-4197-8df6-ef1b796e2c87
+  spec:
+    containers:
+    - args:
+      - -conf
+      - /etc/coredns/Corefile
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 5
+        httpGet:
+          path: /health
+          port: 8080
+          scheme: HTTP
+        initialDelaySeconds: 60
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 5
+      name: coredns
+      ports:
+      - containerPort: 53
+        name: dns
+        protocol: UDP
+      - containerPort: 53
+        name: dns-tcp
+        protocol: TCP
+      - containerPort: 9153
+        name: metrics
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /ready
+          port: 8181
+          scheme: HTTP
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        limits:
+          memory: 170Mi
+        requests:
+          cpu: 100m
+          memory: 70Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          add:
+          - NET_BIND_SERVICE
+          drop:
+          - all
+        readOnlyRootFilesystem: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/coredns
+        name: config-volume
+        readOnly: true
+      - mountPath: /etc/coredns/custom
+        name: custom-config-volume
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: coredns-token-p7dj5
+        readOnly: true
+    dnsPolicy: Default
+    enableServiceLinks: true
+    nodeName: 10.0.10.185
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: coredns
+    serviceAccountName: coredns
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - configMap:
+        defaultMode: 420
+        items:
+        - key: Corefile
+          path: Corefile
+        name: coredns
+      name: config-volume
+    - configMap:
+        defaultMode: 420
+        name: coredns-custom
+        optional: true
+      name: custom-config-volume
+    - name: coredns-token-p7dj5
+      secret:
+        defaultMode: 420
+        secretName: coredns-token-p7dj5
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:30:30Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:30:30Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://daa2f02a16d1e13ae9e64ba1342860d2fa952458d37d18444826438468c29504
+      image: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-coredns@sha256:47ceb671d5be898e7016e581a0ccf794e9f0ec0d90985e7241670adf69619f45
+      lastState: {}
+      name: coredns
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:30:20Z"
+    hostIP: 10.0.10.185
+    phase: Running
+    podIP: 10.244.1.131
+    podIPs:
+    - ip: 10.244.1.131
+    qosClass: Burstable
+    startTime: "2021-09-01T22:27:45Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 25f27f7b10d980d2
+    creationTimestamp: "2021-09-01T22:41:24Z"
+    generateName: csi-oci-node-
+    labels:
+      app: csi-oci-node
+      controller-revision-hash: 5875bcfb47
+      pod-template-generation: "1"
+      role: csi-oci
+    name: csi-oci-node-2txb7
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: csi-oci-node
+      uid: 9d25b430-776e-498b-8418-d16a408f101a
+    resourceVersion: "1494886"
+    uid: 9e04a9d2-8e07-473d-b510-805404c48fc2
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.98
+    containers:
+    - args:
+      - --v=2
+      - --csi-address=/csi/csi.sock
+      - --kubelet-registration-path=/var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com/csi.sock
+      - --endpoint=unix:///csi/csi.sock
+      - --nodeid=$(KUBE_NODE_NAME)
+      - --loglevel=debug
+      command:
+      - /usr/local/bin/oci-csi-node-driver
+      env:
+      - name: KUBE_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: PATH
+        value: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/host/usr/bin:/host/sbin
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci:oke-multiarch-070e73f-1411@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imagePullPolicy: Always
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - rm -rf /registration/blockvolume.csi.oraclecloud.com /registration/blockvolume.csi.oraclecloud.com-reg.sock
+      name: csi-node-driver
+      resources:
+        limits:
+          cpu: 500m
+          memory: 300Mi
+        requests:
+          cpu: 30m
+          memory: 70Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /csi
+        name: plugin-dir
+      - mountPath: /var/lib/kubelet
+        mountPropagation: Bidirectional
+        name: pods-mount-dir
+      - mountPath: /dev
+        name: device-dir
+      - mountPath: /registration
+        name: registration-dir
+      - mountPath: /host
+        name: host-root
+      - mountPath: /sbin/iscsiadm
+        name: chroot-iscsiadm
+        subPath: iscsiadm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: csi-oci-node-sa-token-bw48s
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.98
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: csi-oci-node-sa
+    serviceAccountName: csi-oci-node-sa
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /var/lib/kubelet/plugins_registry/
+        type: DirectoryOrCreate
+      name: registration-dir
+    - hostPath:
+        path: /var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com
+        type: DirectoryOrCreate
+      name: plugin-dir
+    - hostPath:
+        path: /var/lib/kubelet
+        type: Directory
+      name: pods-mount-dir
+    - hostPath:
+        path: /dev
+        type: ""
+      name: device-dir
+    - hostPath:
+        path: /
+        type: Directory
+      name: host-root
+    - configMap:
+        defaultMode: 493
+        items:
+        - key: iscsiadm
+          path: iscsiadm
+        name: oci-csi-iscsiadm
+      name: chroot-iscsiadm
+    - name: csi-oci-node-sa-token-bw48s
+      secret:
+        defaultMode: 420
+        secretName: csi-oci-node-sa-token-bw48s
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://a5ff534f55cf569112a5ecc879d937f83aac1196511ce2fa533050e29919e496
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      lastState: {}
+      name: csi-node-driver
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:42:25Z"
+    hostIP: 10.0.10.98
+    phase: Running
+    podIP: 10.0.10.98
+    podIPs:
+    - ip: 10.0.10.98
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 25f27f7b10d980d2
+    creationTimestamp: "2021-09-01T22:41:34Z"
+    generateName: csi-oci-node-
+    labels:
+      app: csi-oci-node
+      controller-revision-hash: 5875bcfb47
+      pod-template-generation: "1"
+      role: csi-oci
+    name: csi-oci-node-75kss
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: csi-oci-node
+      uid: 9d25b430-776e-498b-8418-d16a408f101a
+    resourceVersion: "1494925"
+    uid: dc7686b1-38d2-40f4-b598-ebf3bdf55d7e
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.243
+    containers:
+    - args:
+      - --v=2
+      - --csi-address=/csi/csi.sock
+      - --kubelet-registration-path=/var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com/csi.sock
+      - --endpoint=unix:///csi/csi.sock
+      - --nodeid=$(KUBE_NODE_NAME)
+      - --loglevel=debug
+      command:
+      - /usr/local/bin/oci-csi-node-driver
+      env:
+      - name: KUBE_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: PATH
+        value: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/host/usr/bin:/host/sbin
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci:oke-multiarch-070e73f-1411@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imagePullPolicy: Always
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - rm -rf /registration/blockvolume.csi.oraclecloud.com /registration/blockvolume.csi.oraclecloud.com-reg.sock
+      name: csi-node-driver
+      resources:
+        limits:
+          cpu: 500m
+          memory: 300Mi
+        requests:
+          cpu: 30m
+          memory: 70Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /csi
+        name: plugin-dir
+      - mountPath: /var/lib/kubelet
+        mountPropagation: Bidirectional
+        name: pods-mount-dir
+      - mountPath: /dev
+        name: device-dir
+      - mountPath: /registration
+        name: registration-dir
+      - mountPath: /host
+        name: host-root
+      - mountPath: /sbin/iscsiadm
+        name: chroot-iscsiadm
+        subPath: iscsiadm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: csi-oci-node-sa-token-bw48s
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.243
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: csi-oci-node-sa
+    serviceAccountName: csi-oci-node-sa
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /var/lib/kubelet/plugins_registry/
+        type: DirectoryOrCreate
+      name: registration-dir
+    - hostPath:
+        path: /var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com
+        type: DirectoryOrCreate
+      name: plugin-dir
+    - hostPath:
+        path: /var/lib/kubelet
+        type: Directory
+      name: pods-mount-dir
+    - hostPath:
+        path: /dev
+        type: ""
+      name: device-dir
+    - hostPath:
+        path: /
+        type: Directory
+      name: host-root
+    - configMap:
+        defaultMode: 493
+        items:
+        - key: iscsiadm
+          path: iscsiadm
+        name: oci-csi-iscsiadm
+      name: chroot-iscsiadm
+    - name: csi-oci-node-sa-token-bw48s
+      secret:
+        defaultMode: 420
+        secretName: csi-oci-node-sa-token-bw48s
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:31Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:31Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://c86f9f5b97487be564cd597a9140f052186667fc77025047d953c71201470616
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      lastState: {}
+      name: csi-node-driver
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:42:30Z"
+    hostIP: 10.0.10.243
+    phase: Running
+    podIP: 10.0.10.243
+    podIPs:
+    - ip: 10.0.10.243
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:34Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 25f27f7b10d980d2
+    creationTimestamp: "2021-08-27T20:19:08Z"
+    generateName: csi-oci-node-
+    labels:
+      app: csi-oci-node
+      controller-revision-hash: 5875bcfb47
+      pod-template-generation: "1"
+      role: csi-oci
+    name: csi-oci-node-t7tlk
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: csi-oci-node
+      uid: 9d25b430-776e-498b-8418-d16a408f101a
+    resourceVersion: "1597"
+    uid: 1fcc3c69-dfb2-4182-9957-7ca2fe1697b6
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.177
+    containers:
+    - args:
+      - --v=2
+      - --csi-address=/csi/csi.sock
+      - --kubelet-registration-path=/var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com/csi.sock
+      - --endpoint=unix:///csi/csi.sock
+      - --nodeid=$(KUBE_NODE_NAME)
+      - --loglevel=debug
+      command:
+      - /usr/local/bin/oci-csi-node-driver
+      env:
+      - name: KUBE_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: PATH
+        value: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/host/usr/bin:/host/sbin
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci:oke-multiarch-070e73f-1411@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imagePullPolicy: Always
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - rm -rf /registration/blockvolume.csi.oraclecloud.com /registration/blockvolume.csi.oraclecloud.com-reg.sock
+      name: csi-node-driver
+      resources:
+        limits:
+          cpu: 500m
+          memory: 300Mi
+        requests:
+          cpu: 30m
+          memory: 70Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /csi
+        name: plugin-dir
+      - mountPath: /var/lib/kubelet
+        mountPropagation: Bidirectional
+        name: pods-mount-dir
+      - mountPath: /dev
+        name: device-dir
+      - mountPath: /registration
+        name: registration-dir
+      - mountPath: /host
+        name: host-root
+      - mountPath: /sbin/iscsiadm
+        name: chroot-iscsiadm
+        subPath: iscsiadm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: csi-oci-node-sa-token-bw48s
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.177
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: csi-oci-node-sa
+    serviceAccountName: csi-oci-node-sa
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /var/lib/kubelet/plugins_registry/
+        type: DirectoryOrCreate
+      name: registration-dir
+    - hostPath:
+        path: /var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com
+        type: DirectoryOrCreate
+      name: plugin-dir
+    - hostPath:
+        path: /var/lib/kubelet
+        type: Directory
+      name: pods-mount-dir
+    - hostPath:
+        path: /dev
+        type: ""
+      name: device-dir
+    - hostPath:
+        path: /
+        type: Directory
+      name: host-root
+    - configMap:
+        defaultMode: 493
+        items:
+        - key: iscsiadm
+          path: iscsiadm
+        name: oci-csi-iscsiadm
+      name: chroot-iscsiadm
+    - name: csi-oci-node-sa-token-bw48s
+      secret:
+        defaultMode: 420
+        secretName: csi-oci-node-sa-token-bw48s
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:09Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:17Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:17Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:09Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://9a17797fdd0da9aa498a89a2ff5bd3dda47ae8a7e9ffd621a043ba605646cb82
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      lastState: {}
+      name: csi-node-driver
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-08-27T20:20:17Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.0.10.177
+    podIPs:
+    - ip: 10.0.10.177
+    qosClass: Burstable
+    startTime: "2021-08-27T20:19:09Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 25f27f7b10d980d2
+    creationTimestamp: "2021-09-01T22:27:44Z"
+    generateName: csi-oci-node-
+    labels:
+      app: csi-oci-node
+      controller-revision-hash: 5875bcfb47
+      pod-template-generation: "1"
+      role: csi-oci
+    name: csi-oci-node-twd52
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: csi-oci-node
+      uid: 9d25b430-776e-498b-8418-d16a408f101a
+    resourceVersion: "1492086"
+    uid: 87225353-7b29-48c5-ac5a-eb38b67e0526
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.185
+    containers:
+    - args:
+      - --v=2
+      - --csi-address=/csi/csi.sock
+      - --kubelet-registration-path=/var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com/csi.sock
+      - --endpoint=unix:///csi/csi.sock
+      - --nodeid=$(KUBE_NODE_NAME)
+      - --loglevel=debug
+      command:
+      - /usr/local/bin/oci-csi-node-driver
+      env:
+      - name: KUBE_NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      - name: PATH
+        value: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/host/usr/bin:/host/sbin
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci:oke-multiarch-070e73f-1411@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imagePullPolicy: Always
+      lifecycle:
+        preStop:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - rm -rf /registration/blockvolume.csi.oraclecloud.com /registration/blockvolume.csi.oraclecloud.com-reg.sock
+      name: csi-node-driver
+      resources:
+        limits:
+          cpu: 500m
+          memory: 300Mi
+        requests:
+          cpu: 30m
+          memory: 70Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /csi
+        name: plugin-dir
+      - mountPath: /var/lib/kubelet
+        mountPropagation: Bidirectional
+        name: pods-mount-dir
+      - mountPath: /dev
+        name: device-dir
+      - mountPath: /registration
+        name: registration-dir
+      - mountPath: /host
+        name: host-root
+      - mountPath: /sbin/iscsiadm
+        name: chroot-iscsiadm
+        subPath: iscsiadm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: csi-oci-node-sa-token-bw48s
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.185
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: csi-oci-node-sa
+    serviceAccountName: csi-oci-node-sa
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /var/lib/kubelet/plugins_registry/
+        type: DirectoryOrCreate
+      name: registration-dir
+    - hostPath:
+        path: /var/lib/kubelet/plugins/blockvolume.csi.oraclecloud.com
+        type: DirectoryOrCreate
+      name: plugin-dir
+    - hostPath:
+        path: /var/lib/kubelet
+        type: Directory
+      name: pods-mount-dir
+    - hostPath:
+        path: /dev
+        type: ""
+      name: device-dir
+    - hostPath:
+        path: /
+        type: Directory
+      name: host-root
+    - configMap:
+        defaultMode: 493
+        items:
+        - key: iscsiadm
+          path: iscsiadm
+        name: oci-csi-iscsiadm
+      name: chroot-iscsiadm
+    - name: csi-oci-node-sa-token-bw48s
+      secret:
+        defaultMode: 420
+        secretName: csi-oci-node-sa-token-bw48s
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:28:53Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:28:53Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://67c69d0733c297e7fe201846d45566fa5e23ba8182fb3989a60b3927bf59a988
+      image: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:dc10ace70978e349456cd02a47cbd812cc5a5f76de46a347ce2025fbeebb60ea
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-cloud-provider-oci@sha256:a35a017b3a80641628755d6c189883a50709663c3d1e35fc4e19ee242c213fd9
+      lastState: {}
+      name: csi-node-driver
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:28:52Z"
+    hostIP: 10.0.10.185
+    phase: Running
+    podIP: 10.0.10.185
+    podIPs:
+    - ip: 10.0.10.185
+    qosClass: Burstable
+    startTime: "2021-09-01T22:27:45Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-08-27T20:14:55Z"
+    generateName: kube-dns-autoscaler-6ccd9d7c55-
+    labels:
+      k8s-app: kube-dns-autoscaler
+      pod-template-hash: 6ccd9d7c55
+    name: kube-dns-autoscaler-6ccd9d7c55-4zx28
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: kube-dns-autoscaler-6ccd9d7c55
+      uid: 26760121-f32c-4fd4-8116-3a65b8c09a77
+    resourceVersion: "1773"
+    uid: 11fec34b-c7b6-4ddc-8a32-ebfbc062cd1a
+  spec:
+    containers:
+    - command:
+      - /cluster-proportional-autoscaler
+      - --namespace=kube-system
+      - --configmap=kube-dns-autoscaler
+      - --target=deployment/coredns
+      - --logtostderr=true
+      - --v=2
+      image: iad.ocir.io/axoxdievda5j/oke-public-cluster-proportional-autoscaler-amd64@sha256:5e3af57b43c5b4590f4e70f5a9ea598f3f8abb4d175a8d6323a1755287084031
+      imagePullPolicy: Always
+      name: autoscaler
+      resources:
+        requests:
+          cpu: 20m
+          memory: 10Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: dns-autoscaler-token-6mkp9
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: 10.0.10.177
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: dns-autoscaler
+    serviceAccountName: dns-autoscaler
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - name: dns-autoscaler-token-6mkp9
+      secret:
+        defaultMode: 420
+        secretName: dns-autoscaler-token-6mkp9
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:19Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:21:05Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:21:05Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:19Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://a6803cffb9239bd438aa37f8b810e35666ce094d877e2f202456e7190d4f755b
+      image: iad.ocir.io/axoxdievda5j/oke-public-cluster-proportional-autoscaler-amd64@sha256:5e3af57b43c5b4590f4e70f5a9ea598f3f8abb4d175a8d6323a1755287084031
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-cluster-proportional-autoscaler-amd64@sha256:5e3af57b43c5b4590f4e70f5a9ea598f3f8abb4d175a8d6323a1755287084031
+      lastState: {}
+      name: autoscaler
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-08-27T20:21:05Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.244.0.2
+    podIPs:
+    - ip: 10.244.0.2
+    qosClass: Burstable
+    startTime: "2021-08-27T20:19:19Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: b1655542c5171d68
+    creationTimestamp: "2021-09-01T22:41:34Z"
+    generateName: kube-flannel-ds-
+    labels:
+      app: flannel
+      controller-revision-hash: 6675987df6
+      pod-template-generation: "1"
+      tier: node
+    name: kube-flannel-ds-2246r
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-flannel-ds
+      uid: 893936c7-59e1-4762-8569-b64cc888f863
+    resourceVersion: "1495101"
+    uid: b0c70b8f-6d35-4853-944e-2631c19265bd
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.243
+    containers:
+    - args:
+      - --ip-masq
+      - --kube-subnet-mgr
+      command:
+      - /opt/bin/flanneld
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: kube-flannel
+      resources:
+        limits:
+          cpu: "1"
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 50Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /run
+        name: run
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    initContainers:
+    - args:
+      - -f
+      - /etc/kube-flannel/cni-conf.json
+      - /etc/cni/net.d/10-flannel.conflist
+      command:
+      - cp
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: install-cni
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/cni/net.d
+        name: cni
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    nodeName: 10.0.10.243
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: flannel
+    serviceAccountName: flannel
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /run
+        type: ""
+      name: run
+    - hostPath:
+        path: /etc/cni/net.d
+        type: ""
+      name: cni
+    - configMap:
+        defaultMode: 420
+        name: kube-flannel-cfg
+      name: flannel-cfg
+    - name: flannel-token-rzd9l
+      secret:
+        defaultMode: 420
+        secretName: flannel-token-rzd9l
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:44Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:43:15Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:43:15Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://f748ccf98fed4dfd29f97cb947e856541f8685f2055d50fbee508a5cc420df4e
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState:
+        terminated:
+          containerID: cri-o://abd10cb457fc9af1785f37eda738af30a279a27523816c7305f9a30c149bba9e
+          exitCode: 1
+          finishedAt: "2021-09-01T22:43:00Z"
+          reason: Error
+          startedAt: "2021-09-01T22:42:30Z"
+      name: kube-flannel
+      ready: true
+      restartCount: 2
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:43:14Z"
+    hostIP: 10.0.10.243
+    initContainerStatuses:
+    - containerID: cri-o://67d09d4c2317bc21dd3f489355ca504dc3fb2869229f30bb1ba9b99e0eeea221
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState: {}
+      name: install-cni
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          containerID: cri-o://67d09d4c2317bc21dd3f489355ca504dc3fb2869229f30bb1ba9b99e0eeea221
+          exitCode: 0
+          finishedAt: "2021-09-01T22:41:43Z"
+          reason: Completed
+          startedAt: "2021-09-01T22:41:43Z"
+    phase: Running
+    podIP: 10.0.10.243
+    podIPs:
+    - ip: 10.0.10.243
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:34Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: b1655542c5171d68
+    creationTimestamp: "2021-09-01T22:41:23Z"
+    generateName: kube-flannel-ds-
+    labels:
+      app: flannel
+      controller-revision-hash: 6675987df6
+      pod-template-generation: "1"
+      tier: node
+    name: kube-flannel-ds-6vsrn
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-flannel-ds
+      uid: 893936c7-59e1-4762-8569-b64cc888f863
+    resourceVersion: "1495073"
+    uid: fd517e44-d56b-4f2a-8d5c-4560aaa3e4ce
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.98
+    containers:
+    - args:
+      - --ip-masq
+      - --kube-subnet-mgr
+      command:
+      - /opt/bin/flanneld
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: kube-flannel
+      resources:
+        limits:
+          cpu: "1"
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 50Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /run
+        name: run
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    initContainers:
+    - args:
+      - -f
+      - /etc/kube-flannel/cni-conf.json
+      - /etc/cni/net.d/10-flannel.conflist
+      command:
+      - cp
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: install-cni
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/cni/net.d
+        name: cni
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    nodeName: 10.0.10.98
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: flannel
+    serviceAccountName: flannel
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /run
+        type: ""
+      name: run
+    - hostPath:
+        path: /etc/cni/net.d
+        type: ""
+      name: cni
+    - configMap:
+        defaultMode: 420
+        name: kube-flannel-cfg
+      name: flannel-cfg
+    - name: flannel-token-rzd9l
+      secret:
+        defaultMode: 420
+        secretName: flannel-token-rzd9l
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:38Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:43:08Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:43:08Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://4d6325a9b6e2ed85f7f471c8a9e6ed1d753854e005c130bfa50093993b2b00d1
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState:
+        terminated:
+          containerID: cri-o://0075a6298dafcdf9e5e0cde36e27fc2b0ba477fb64a592791a107da8327f2263
+          exitCode: 1
+          finishedAt: "2021-09-01T22:42:56Z"
+          reason: Error
+          startedAt: "2021-09-01T22:42:25Z"
+      name: kube-flannel
+      ready: true
+      restartCount: 2
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:43:07Z"
+    hostIP: 10.0.10.98
+    initContainerStatuses:
+    - containerID: cri-o://9ec12f134554f1ad09fde3e246aa0dd52e7d69a2c4da595eca586476414b0214
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState: {}
+      name: install-cni
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          containerID: cri-o://9ec12f134554f1ad09fde3e246aa0dd52e7d69a2c4da595eca586476414b0214
+          exitCode: 0
+          finishedAt: "2021-09-01T22:41:36Z"
+          reason: Completed
+          startedAt: "2021-09-01T22:41:36Z"
+    phase: Running
+    podIP: 10.0.10.98
+    podIPs:
+    - ip: 10.0.10.98
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: b1655542c5171d68
+    creationTimestamp: "2021-09-01T22:27:44Z"
+    generateName: kube-flannel-ds-
+    labels:
+      app: flannel
+      controller-revision-hash: 6675987df6
+      pod-template-generation: "1"
+      tier: node
+    name: kube-flannel-ds-pbc6m
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-flannel-ds
+      uid: 893936c7-59e1-4762-8569-b64cc888f863
+    resourceVersion: "1492240"
+    uid: 3a6f751b-a6ae-4ca2-a74c-4998839246bf
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.185
+    containers:
+    - args:
+      - --ip-masq
+      - --kube-subnet-mgr
+      command:
+      - /opt/bin/flanneld
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: kube-flannel
+      resources:
+        limits:
+          cpu: "1"
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 50Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /run
+        name: run
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    initContainers:
+    - args:
+      - -f
+      - /etc/kube-flannel/cni-conf.json
+      - /etc/cni/net.d/10-flannel.conflist
+      command:
+      - cp
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: install-cni
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/cni/net.d
+        name: cni
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    nodeName: 10.0.10.185
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: flannel
+    serviceAccountName: flannel
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /run
+        type: ""
+      name: run
+    - hostPath:
+        path: /etc/cni/net.d
+        type: ""
+      name: cni
+    - configMap:
+        defaultMode: 420
+        name: kube-flannel-cfg
+      name: flannel-cfg
+    - name: flannel-token-rzd9l
+      secret:
+        defaultMode: 420
+        secretName: flannel-token-rzd9l
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:53Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:29:35Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:29:35Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://6c2d7b00e9f54035a6619bdec924d3d401bd2140b032f0bb30f50f84db163654
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState:
+        terminated:
+          containerID: cri-o://12c6bc394f1fac63944f35a9596c8de924fbc13952445b714911ef9bd23b6de4
+          exitCode: 1
+          finishedAt: "2021-09-01T22:29:22Z"
+          reason: Error
+          startedAt: "2021-09-01T22:28:52Z"
+      name: kube-flannel
+      ready: true
+      restartCount: 2
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:29:34Z"
+    hostIP: 10.0.10.185
+    initContainerStatuses:
+    - containerID: cri-o://9b712b9c44bec4bc6b3f46faeb256710bbcdd06d35649a1443e19cd187967db2
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState: {}
+      name: install-cni
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          containerID: cri-o://9b712b9c44bec4bc6b3f46faeb256710bbcdd06d35649a1443e19cd187967db2
+          exitCode: 0
+          finishedAt: "2021-09-01T22:27:52Z"
+          reason: Completed
+          startedAt: "2021-09-01T22:27:52Z"
+    phase: Running
+    podIP: 10.0.10.185
+    podIPs:
+    - ip: 10.0.10.185
+    qosClass: Burstable
+    startTime: "2021-09-01T22:27:45Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: b1655542c5171d68
+    creationTimestamp: "2021-08-27T20:19:08Z"
+    generateName: kube-flannel-ds-
+    labels:
+      app: flannel
+      controller-revision-hash: 6675987df6
+      pod-template-generation: "1"
+      tier: node
+    name: kube-flannel-ds-tpc4t
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-flannel-ds
+      uid: 893936c7-59e1-4762-8569-b64cc888f863
+    resourceVersion: "1742"
+    uid: 563d0d9f-68fe-422e-ba59-464fe6e96b67
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.177
+    containers:
+    - args:
+      - --ip-masq
+      - --kube-subnet-mgr
+      command:
+      - /opt/bin/flanneld
+      env:
+      - name: POD_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.name
+      - name: POD_NAMESPACE
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: metadata.namespace
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: kube-flannel
+      resources:
+        limits:
+          cpu: "1"
+          memory: 500Mi
+        requests:
+          cpu: 100m
+          memory: 50Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /run
+        name: run
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    initContainers:
+    - args:
+      - -f
+      - /etc/kube-flannel/cni-conf.json
+      - /etc/cni/net.d/10-flannel.conflist
+      command:
+      - cp
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imagePullPolicy: IfNotPresent
+      name: install-cni
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/cni/net.d
+        name: cni
+      - mountPath: /etc/kube-flannel/
+        name: flannel-cfg
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: flannel-token-rzd9l
+        readOnly: true
+    nodeName: 10.0.10.177
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: flannel
+    serviceAccountName: flannel
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /run
+        type: ""
+      name: run
+    - hostPath:
+        path: /etc/cni/net.d
+        type: ""
+      name: cni
+    - configMap:
+        defaultMode: 420
+        name: kube-flannel-cfg
+      name: flannel-cfg
+    - name: flannel-token-rzd9l
+      secret:
+        defaultMode: 420
+        secretName: flannel-token-rzd9l
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:22Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:58Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:58Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:08Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://c165c521e8acd52a04b035628a0163f7a8c94c705bfd4d1a8a0304722d32ba01
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState:
+        terminated:
+          containerID: cri-o://0f51e4619830e78654a7ddfc66573c8645fed9bc7d3255a2b06590c695785d8c
+          exitCode: 1
+          finishedAt: "2021-08-27T20:20:47Z"
+          reason: Error
+          startedAt: "2021-08-27T20:20:17Z"
+      name: kube-flannel
+      ready: true
+      restartCount: 2
+      started: true
+      state:
+        running:
+          startedAt: "2021-08-27T20:20:58Z"
+    hostIP: 10.0.10.177
+    initContainerStatuses:
+    - containerID: cri-o://e3148cc304ed20cd3c5cf9beac45dd62962e160fc0edee85fa6d9fe98e3dd988
+      image: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-flannel@sha256:55313d3e6cede61f343ef18f94e29282f14198e5624f145758bcb8768c3e49c3
+      lastState: {}
+      name: install-cni
+      ready: true
+      restartCount: 0
+      state:
+        terminated:
+          containerID: cri-o://e3148cc304ed20cd3c5cf9beac45dd62962e160fc0edee85fa6d9fe98e3dd988
+          exitCode: 0
+          finishedAt: "2021-08-27T20:19:20Z"
+          reason: Completed
+          startedAt: "2021-08-27T20:19:20Z"
+    phase: Running
+    podIP: 10.0.10.177
+    podIPs:
+    - ip: 10.0.10.177
+    qosClass: Burstable
+    startTime: "2021-08-27T20:19:08Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 45f65ccca804c7e1
+    creationTimestamp: "2021-08-27T20:19:08Z"
+    generateName: kube-proxy-
+    labels:
+      controller-revision-hash: 6d975b6f47
+      k8s-app: kube-proxy
+      pod-template-generation: "1"
+    name: kube-proxy-8sjs8
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-proxy
+      uid: 45083970-60cd-493b-906e-001bd6a9fda4
+    resourceVersion: "1601"
+    uid: 7026d940-7885-4f91-9509-03f93fae4316
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.177
+    containers:
+    - command:
+      - /usr/local/bin/kube-proxy
+      - --config=/var/lib/kube-proxy/config.conf
+      - --hostname-override=$(NODE_NAME)
+      env:
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imagePullPolicy: Always
+      name: kube-proxy
+      resources: {}
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/kube-proxy
+        name: kube-proxy
+      - mountPath: /run/xtables.lock
+        name: xtables-lock
+      - mountPath: /lib/modules
+        name: lib-modules
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-proxy-token-bkzt6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.177
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: kube-proxy
+    serviceAccountName: kube-proxy
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: kube-proxy
+      name: kube-proxy
+    - hostPath:
+        path: /run/xtables.lock
+        type: FileOrCreate
+      name: xtables-lock
+    - hostPath:
+        path: /lib/modules
+        type: ""
+      name: lib-modules
+    - name: kube-proxy-token-bkzt6
+      secret:
+        defaultMode: 420
+        secretName: kube-proxy-token-bkzt6
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:08Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:17Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:17Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:08Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://3c6b48bf7ef69044f94de55304a8aa49f2e225c3afc44e138934cd42db700d2b
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      lastState: {}
+      name: kube-proxy
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-08-27T20:20:17Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.0.10.177
+    podIPs:
+    - ip: 10.0.10.177
+    qosClass: BestEffort
+    startTime: "2021-08-27T20:19:08Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 45f65ccca804c7e1
+    creationTimestamp: "2021-09-01T22:27:45Z"
+    generateName: kube-proxy-
+    labels:
+      controller-revision-hash: 6d975b6f47
+      k8s-app: kube-proxy
+      pod-template-generation: "1"
+    name: kube-proxy-cfh64
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-proxy
+      uid: 45083970-60cd-493b-906e-001bd6a9fda4
+    resourceVersion: "1492088"
+    uid: 1b472cad-8ea2-48e9-ab36-d933ee1c396a
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.185
+    containers:
+    - command:
+      - /usr/local/bin/kube-proxy
+      - --config=/var/lib/kube-proxy/config.conf
+      - --hostname-override=$(NODE_NAME)
+      env:
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imagePullPolicy: Always
+      name: kube-proxy
+      resources: {}
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/kube-proxy
+        name: kube-proxy
+      - mountPath: /run/xtables.lock
+        name: xtables-lock
+      - mountPath: /lib/modules
+        name: lib-modules
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-proxy-token-bkzt6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.185
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: kube-proxy
+    serviceAccountName: kube-proxy
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: kube-proxy
+      name: kube-proxy
+    - hostPath:
+        path: /run/xtables.lock
+        type: FileOrCreate
+      name: xtables-lock
+    - hostPath:
+        path: /lib/modules
+        type: ""
+      name: lib-modules
+    - name: kube-proxy-token-bkzt6
+      secret:
+        defaultMode: 420
+        secretName: kube-proxy-token-bkzt6
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:28:53Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:28:53Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:45Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://fe5e433f384a1978f718588270b7d1cb45e91f02b80c4f68b09d33df7ed07c5e
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      lastState: {}
+      name: kube-proxy
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:28:52Z"
+    hostIP: 10.0.10.185
+    phase: Running
+    podIP: 10.0.10.185
+    podIPs:
+    - ip: 10.0.10.185
+    qosClass: BestEffort
+    startTime: "2021-09-01T22:27:45Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 45f65ccca804c7e1
+    creationTimestamp: "2021-09-01T22:41:34Z"
+    generateName: kube-proxy-
+    labels:
+      controller-revision-hash: 6d975b6f47
+      k8s-app: kube-proxy
+      pod-template-generation: "1"
+    name: kube-proxy-jdwpm
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-proxy
+      uid: 45083970-60cd-493b-906e-001bd6a9fda4
+    resourceVersion: "1494927"
+    uid: b7957c53-ca93-4a33-aab1-10720f1622ca
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.243
+    containers:
+    - command:
+      - /usr/local/bin/kube-proxy
+      - --config=/var/lib/kube-proxy/config.conf
+      - --hostname-override=$(NODE_NAME)
+      env:
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imagePullPolicy: Always
+      name: kube-proxy
+      resources: {}
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/kube-proxy
+        name: kube-proxy
+      - mountPath: /run/xtables.lock
+        name: xtables-lock
+      - mountPath: /lib/modules
+        name: lib-modules
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-proxy-token-bkzt6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.243
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: kube-proxy
+    serviceAccountName: kube-proxy
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: kube-proxy
+      name: kube-proxy
+    - hostPath:
+        path: /run/xtables.lock
+        type: FileOrCreate
+      name: xtables-lock
+    - hostPath:
+        path: /lib/modules
+        type: ""
+      name: lib-modules
+    - name: kube-proxy-token-bkzt6
+      secret:
+        defaultMode: 420
+        secretName: kube-proxy-token-bkzt6
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:31Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:31Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://e54acbae17ccb8f892714e2c03b77cc3eb053986956f242afa82c8d7005d8716
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      lastState: {}
+      name: kube-proxy
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:42:30Z"
+    hostIP: 10.0.10.243
+    phase: Running
+    podIP: 10.0.10.243
+    podIPs:
+    - ip: 10.0.10.243
+    qosClass: BestEffort
+    startTime: "2021-09-01T22:41:34Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    annotations:
+      checksum/config: 45f65ccca804c7e1
+    creationTimestamp: "2021-09-01T22:41:23Z"
+    generateName: kube-proxy-
+    labels:
+      controller-revision-hash: 6d975b6f47
+      k8s-app: kube-proxy
+      pod-template-generation: "1"
+    name: kube-proxy-mfzj6
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: kube-proxy
+      uid: 45083970-60cd-493b-906e-001bd6a9fda4
+    resourceVersion: "1494884"
+    uid: cd43be8f-3cfd-486b-aa01-6c01c5fc20a9
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.98
+    containers:
+    - command:
+      - /usr/local/bin/kube-proxy
+      - --config=/var/lib/kube-proxy/config.conf
+      - --hostname-override=$(NODE_NAME)
+      env:
+      - name: NODE_NAME
+        valueFrom:
+          fieldRef:
+            apiVersion: v1
+            fieldPath: spec.nodeName
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imagePullPolicy: Always
+      name: kube-proxy
+      resources: {}
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/kube-proxy
+        name: kube-proxy
+      - mountPath: /run/xtables.lock
+        name: xtables-lock
+      - mountPath: /lib/modules
+        name: lib-modules
+        readOnly: true
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-proxy-token-bkzt6
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.98
+    nodeSelector:
+      beta.kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: kube-proxy
+    serviceAccountName: kube-proxy
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - configMap:
+        defaultMode: 420
+        name: kube-proxy
+      name: kube-proxy
+    - hostPath:
+        path: /run/xtables.lock
+        type: FileOrCreate
+      name: xtables-lock
+    - hostPath:
+        path: /lib/modules
+        type: ""
+      name: lib-modules
+    - name: kube-proxy-token-bkzt6
+      secret:
+        defaultMode: 420
+        secretName: kube-proxy-token-bkzt6
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://2051de0d34e92bd068df2edcf04c55f8c6a357fd18b84ff7f480ea8ab5c7e13c
+      image: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:7391179196da687d571fda2ae5bb55d863edde691e4291914b4f744a5252b11b
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-kube-proxy@sha256:66abb2bec328460f302272132d19ec37c3ee39d7a8cc163f2ce288a27e299070
+      lastState: {}
+      name: kube-proxy
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:42:25Z"
+    hostIP: 10.0.10.98
+    phase: Running
+    podIP: 10.0.10.98
+    podIPs:
+    - ip: 10.0.10.98
+    qosClass: BestEffort
+    startTime: "2021-09-01T22:41:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-02T22:08:40Z"
+    generateName: metrics-server-9f459d97b-
+    labels:
+      k8s-app: metrics-server
+      pod-template-hash: 9f459d97b
+    name: metrics-server-9f459d97b-jrb59
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: ReplicaSet
+      name: metrics-server-9f459d97b
+      uid: 947e52cb-316d-4d08-bd70-74e5f72ecf0e
+    resourceVersion: "1771978"
+    uid: f918f320-de80-437f-882f-8c8cabca508a
+  spec:
+    containers:
+    - args:
+      - --cert-dir=/tmp
+      - --secure-port=443
+      - --kubelet-preferred-address-types=InternalIP,ExternalIP,Hostname
+      - --kubelet-use-node-status-port
+      - --metric-resolution=15s
+      image: registry.k8s.io/metrics-server/metrics-server:v0.5.0
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /livez
+          port: https
+          scheme: HTTPS
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      name: metrics-server
+      ports:
+      - containerPort: 443
+        name: https
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /readyz
+          port: https
+          scheme: HTTPS
+        initialDelaySeconds: 20
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 1
+      resources:
+        requests:
+          cpu: 100m
+          memory: 200Mi
+      securityContext:
+        readOnlyRootFilesystem: true
+        runAsNonRoot: true
+        runAsUser: 1000
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /tmp
+        name: tmp-dir
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: metrics-server-token-gxkwf
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: 10.0.10.98
+    nodeSelector:
+      kubernetes.io/os: linux
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000000000
+    priorityClassName: system-cluster-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: metrics-server
+    serviceAccountName: metrics-server
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir: {}
+      name: tmp-dir
+    - name: metrics-server-token-gxkwf
+      secret:
+        defaultMode: 420
+        secretName: metrics-server-token-gxkwf
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:08:40Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:09:08Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:09:08Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:08:40Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://1e3ce4015fab27e39d8a7c51cfcd7e9cd868086804144c823e456b259a246aa8
+      image: registry.k8s.io/metrics-server/metrics-server:v0.5.0
+      imageID: registry.k8s.io/metrics-server/metrics-server@sha256:05bf9f4bf8d9de19da59d3e1543fd5c140a8d42a5e1b92421e36e5c2d74395eb
+      lastState: {}
+      name: metrics-server
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-02T22:08:44Z"
+    hostIP: 10.0.10.98
+    phase: Running
+    podIP: 10.244.2.3
+    podIPs:
+    - ip: 10.244.2.3
+    qosClass: Burstable
+    startTime: "2021-09-02T22:08:40Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-08-27T20:19:08Z"
+    generateName: proxymux-client-
+    labels:
+      controller-revision-hash: 7b6657d547
+      oke-app: proxymux-client-ds
+      pod-template-generation: "1"
+    name: proxymux-client-mr7p4
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: proxymux-client
+      uid: dde1e809-a00f-4343-82ee-06c6bc4d90d1
+    resourceVersion: "1603"
+    uid: 337343f1-f88a-4d6a-914f-903db911675a
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.177
+    containers:
+    - args:
+      - --config=/mnt/etc/proxymux/config.yaml
+      - --verbosity=info
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imagePullPolicy: IfNotPresent
+      name: proxymux-client
+      resources:
+        limits:
+          cpu: 500m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/etc/proxymux/
+        name: proxymux-cfg
+      - mountPath: /etc/kubernetes/
+        name: kubernetes-cfg
+      - mountPath: /run/systemd/
+        name: systemd
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: proxymux-client-token-9wvlz
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.177
+    nodeSelector:
+      node.info.ds_proxymux_client: "true"
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: proxymux-client
+    serviceAccountName: proxymux-client
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/proxymux/
+        type: ""
+      name: proxymux-cfg
+    - hostPath:
+        path: /etc/kubernetes/
+        type: ""
+      name: kubernetes-cfg
+    - hostPath:
+        path: /run/systemd/
+        type: ""
+      name: systemd
+    - name: proxymux-client-token-9wvlz
+      secret:
+        defaultMode: 420
+        secretName: proxymux-client-token-9wvlz
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:09Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:17Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:20:17Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-08-27T20:19:09Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://88d62358b880dd4151a2203bb6df9a72de5f0121647bc40548dcfa5c5d410a6e
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      lastState: {}
+      name: proxymux-client
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-08-27T20:20:17Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.0.10.177
+    podIPs:
+    - ip: 10.0.10.177
+    qosClass: Burstable
+    startTime: "2021-08-27T20:19:09Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-01T22:41:24Z"
+    generateName: proxymux-client-
+    labels:
+      controller-revision-hash: 7b6657d547
+      oke-app: proxymux-client-ds
+      pod-template-generation: "1"
+    name: proxymux-client-sf5x6
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: proxymux-client
+      uid: dde1e809-a00f-4343-82ee-06c6bc4d90d1
+    resourceVersion: "1494888"
+    uid: 611cb2c7-7e84-4243-999d-05a2dfc30c02
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.98
+    containers:
+    - args:
+      - --config=/mnt/etc/proxymux/config.yaml
+      - --verbosity=info
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imagePullPolicy: IfNotPresent
+      name: proxymux-client
+      resources:
+        limits:
+          cpu: 500m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/etc/proxymux/
+        name: proxymux-cfg
+      - mountPath: /etc/kubernetes/
+        name: kubernetes-cfg
+      - mountPath: /run/systemd/
+        name: systemd
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: proxymux-client-token-9wvlz
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.98
+    nodeSelector:
+      node.info.ds_proxymux_client: "true"
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: proxymux-client
+    serviceAccountName: proxymux-client
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/proxymux/
+        type: ""
+      name: proxymux-cfg
+    - hostPath:
+        path: /etc/kubernetes/
+        type: ""
+      name: kubernetes-cfg
+    - hostPath:
+        path: /run/systemd/
+        type: ""
+      name: systemd
+    - name: proxymux-client-token-9wvlz
+      secret:
+        defaultMode: 420
+        secretName: proxymux-client-token-9wvlz
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:26Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:26Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:24Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://c25e10ed9f359eaa4fc397d89ac1e2cabe5b048b3b27094b4076069ef9feaab8
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      lastState: {}
+      name: proxymux-client
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:42:25Z"
+    hostIP: 10.0.10.98
+    phase: Running
+    podIP: 10.0.10.98
+    podIPs:
+    - ip: 10.0.10.98
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:24Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-01T22:41:34Z"
+    generateName: proxymux-client-
+    labels:
+      controller-revision-hash: 7b6657d547
+      oke-app: proxymux-client-ds
+      pod-template-generation: "1"
+    name: proxymux-client-x6l25
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: proxymux-client
+      uid: dde1e809-a00f-4343-82ee-06c6bc4d90d1
+    resourceVersion: "1494922"
+    uid: c13755a6-df9a-4c19-b7d9-b5b7d9507d66
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.243
+    containers:
+    - args:
+      - --config=/mnt/etc/proxymux/config.yaml
+      - --verbosity=info
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imagePullPolicy: IfNotPresent
+      name: proxymux-client
+      resources:
+        limits:
+          cpu: 500m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/etc/proxymux/
+        name: proxymux-cfg
+      - mountPath: /etc/kubernetes/
+        name: kubernetes-cfg
+      - mountPath: /run/systemd/
+        name: systemd
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: proxymux-client-token-9wvlz
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.243
+    nodeSelector:
+      node.info.ds_proxymux_client: "true"
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: proxymux-client
+    serviceAccountName: proxymux-client
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/proxymux/
+        type: ""
+      name: proxymux-cfg
+    - hostPath:
+        path: /etc/kubernetes/
+        type: ""
+      name: kubernetes-cfg
+    - hostPath:
+        path: /run/systemd/
+        type: ""
+      name: systemd
+    - name: proxymux-client-token-9wvlz
+      secret:
+        defaultMode: 420
+        secretName: proxymux-client-token-9wvlz
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:31Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:42:31Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:41:34Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://5e23431672f94d2334224a383b6a5dca75698c23b997d8a50b5e4c50e29db55e
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      lastState: {}
+      name: proxymux-client
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:42:30Z"
+    hostIP: 10.0.10.243
+    phase: Running
+    podIP: 10.0.10.243
+    podIPs:
+    - ip: 10.0.10.243
+    qosClass: Burstable
+    startTime: "2021-09-01T22:41:34Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-01T22:27:44Z"
+    generateName: proxymux-client-
+    labels:
+      controller-revision-hash: 7b6657d547
+      oke-app: proxymux-client-ds
+      pod-template-generation: "1"
+    name: proxymux-client-zrcxh
+    namespace: kube-system
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: DaemonSet
+      name: proxymux-client
+      uid: dde1e809-a00f-4343-82ee-06c6bc4d90d1
+    resourceVersion: "1492084"
+    uid: 68fb7d8c-7be6-4638-9125-0811e92c55b5
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchFields:
+            - key: metadata.name
+              operator: In
+              values:
+              - 10.0.10.185
+    containers:
+    - args:
+      - --config=/mnt/etc/proxymux/config.yaml
+      - --verbosity=info
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imagePullPolicy: IfNotPresent
+      name: proxymux-client
+      resources:
+        limits:
+          cpu: 500m
+          memory: 256Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        privileged: true
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /mnt/etc/proxymux/
+        name: proxymux-cfg
+      - mountPath: /etc/kubernetes/
+        name: kubernetes-cfg
+      - mountPath: /run/systemd/
+        name: systemd
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: proxymux-client-token-9wvlz
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostNetwork: true
+    nodeName: 10.0.10.185
+    nodeSelector:
+      node.info.ds_proxymux_client: "true"
+    preemptionPolicy: PreemptLowerPriority
+    priority: 2000001000
+    priorityClassName: system-node-critical
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: proxymux-client
+    serviceAccountName: proxymux-client
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - key: CriticalAddonsOnly
+      operator: Exists
+    - operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/disk-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/memory-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/pid-pressure
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/unschedulable
+      operator: Exists
+    - effect: NoSchedule
+      key: node.kubernetes.io/network-unavailable
+      operator: Exists
+    volumes:
+    - hostPath:
+        path: /etc/proxymux/
+        type: ""
+      name: proxymux-cfg
+    - hostPath:
+        path: /etc/kubernetes/
+        type: ""
+      name: kubernetes-cfg
+    - hostPath:
+        path: /run/systemd/
+        type: ""
+      name: systemd
+    - name: proxymux-client-token-9wvlz
+      secret:
+        defaultMode: 420
+        secretName: proxymux-client-token-9wvlz
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:44Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:28:53Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:28:53Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-01T22:27:44Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://bf07121cf6222f96772685c86f7e41d371c9c474acc54f7cd06327a2500539b6
+      image: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:8c17900c130224ed6a9d8f2a8dd4aa87b83d7061afffaca5222404e083ce3d22
+      imageID: iad.ocir.io/axoxdievda5j/oke-public-proxymux-cli@sha256:76d9c6aab54d22a25d9d81c67470a653a541cfec530b3acc82416b930d2edaf7
+      lastState: {}
+      name: proxymux-client
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-01T22:28:52Z"
+    hostIP: 10.0.10.185
+    phase: Running
+    podIP: 10.0.10.185
+    podIPs:
+    - ip: 10.0.10.185
+    qosClass: Burstable
+    startTime: "2021-09-01T22:27:44Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-02T22:24:58Z"
+    generateName: example-cluster-ray-head-type-
+    labels:
+      cluster.ray.io/component: example-cluster-ray-head
+      ray-cluster-name: example-cluster
+      ray-file-mounts-contents: da39a3ee5e6b4b0d3255bfef95601890afd80709
+      ray-launch-config: a6c62072f3dbc85d17c1f45d25ae315a3f582bd9
+      ray-node-name: ray-example-cluster-head
+      ray-node-status: up-to-date
+      ray-node-type: head
+      ray-node-uuid: 70fcaa3b-a71a-4435-bc85-63e9e697877f
+      ray-runtime-config: 4811bd9aa370cf06a5784c8f8b82b83f542cddca
+      ray-user-node-type: rayHeadType
+    name: example-cluster-ray-head-type-bhhr8
+    namespace: ray
+    ownerReferences:
+    - apiVersion: cluster.ray.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: RayCluster
+      name: example-cluster
+      uid: 930c17f4-2ede-4357-936c-3a3b54c9e7e6
+    resourceVersion: "1775624"
+    uid: 8d2b9919-120c-4647-af5f-f7a242def269
+  spec:
+    containers:
+    - args:
+      - 'trap : TERM INT; sleep infinity & wait;'
+      command:
+      - /bin/bash
+      - -c
+      - --
+      image: docker.io/ludwigai/ludwig-ray:master
+      imagePullPolicy: Always
+      name: ray-node
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      - containerPort: 10001
+        protocol: TCP
+      - containerPort: 8265
+        protocol: TCP
+      - containerPort: 8000
+        protocol: TCP
+      resources:
+        limits:
+          cpu: "1"
+          memory: 1Gi
+        requests:
+          cpu: "1"
+          memory: 1Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /dev/shm
+        name: dshm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: default-token-klcgf
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: 10.0.10.98
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir:
+        medium: Memory
+      name: dshm
+    - name: default-token-klcgf
+      secret:
+        defaultMode: 420
+        secretName: default-token-klcgf
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:24:59Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:26:53Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:26:53Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:24:59Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://bf49243ed2ec2c3770b58d2e0c10d93583e8074fc6a0106294dfa703e3872e19
+      image: docker.io/ludwigai/ludwig-ray:master
+      imageID: docker.io/ludwigai/ludwig-ray@sha256:71046c7414d2d56d5b544eb5e555ffeffd8445015b7f282052469711f20b15a0
+      lastState: {}
+      name: ray-node
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-02T22:26:52Z"
+    hostIP: 10.0.10.98
+    phase: Running
+    podIP: 10.244.2.4
+    podIPs:
+    - ip: 10.244.2.4
+    qosClass: Guaranteed
+    startTime: "2021-09-02T22:24:59Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-02T22:27:05Z"
+    generateName: example-cluster-ray-worker-type-
+    labels:
+      ray-cluster-name: example-cluster
+      ray-launch-config: 99efd0af3628665fc39467fb5744d7b772f6b747
+      ray-node-name: ray-example-cluster-worker
+      ray-node-status: up-to-date
+      ray-node-type: worker
+      ray-node-uuid: e79c807f-7055-45f7-9ce2-c5874566df3e
+      ray-runtime-config: 0d401350c9968c33dbe0351af981ff97a7206a30
+      ray-user-node-type: rayWorkerType
+    name: example-cluster-ray-worker-type-7b8j2
+    namespace: ray
+    ownerReferences:
+    - apiVersion: cluster.ray.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: RayCluster
+      name: example-cluster
+      uid: 930c17f4-2ede-4357-936c-3a3b54c9e7e6
+    resourceVersion: "1775952"
+    uid: 8a684f7a-00c7-4f3d-9a0c-824cb8788131
+  spec:
+    containers:
+    - args:
+      - 'trap : TERM INT; sleep infinity & wait;'
+      command:
+      - /bin/bash
+      - -c
+      - --
+      image: docker.io/ludwigai/ludwig-ray:master
+      imagePullPolicy: Always
+      name: ray-node
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      - containerPort: 10001
+        protocol: TCP
+      - containerPort: 8265
+        protocol: TCP
+      - containerPort: 8000
+        protocol: TCP
+      resources:
+        limits:
+          cpu: "1"
+          memory: 1Gi
+        requests:
+          cpu: "1"
+          memory: 1Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /dev/shm
+        name: dshm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: default-token-klcgf
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: 10.0.10.185
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir:
+        medium: Memory
+      name: dshm
+    - name: default-token-klcgf
+      secret:
+        defaultMode: 420
+        secretName: default-token-klcgf
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:27:05Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:28:24Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:28:24Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:27:05Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://30c0f8d71980318b32a353f097216dadf64263975943d176037ea53453cef406
+      image: docker.io/ludwigai/ludwig-ray:master
+      imageID: docker.io/ludwigai/ludwig-ray@sha256:71046c7414d2d56d5b544eb5e555ffeffd8445015b7f282052469711f20b15a0
+      lastState: {}
+      name: ray-node
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-02T22:28:24Z"
+    hostIP: 10.0.10.185
+    phase: Running
+    podIP: 10.244.1.133
+    podIPs:
+    - ip: 10.244.1.133
+    qosClass: Guaranteed
+    startTime: "2021-09-02T22:27:05Z"
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: "2021-09-02T22:27:05Z"
+    generateName: example-cluster-ray-worker-type-
+    labels:
+      ray-cluster-name: example-cluster
+      ray-launch-config: 99efd0af3628665fc39467fb5744d7b772f6b747
+      ray-node-name: ray-example-cluster-worker
+      ray-node-status: up-to-date
+      ray-node-type: worker
+      ray-node-uuid: e79c807f-7055-45f7-9ce2-c5874566df3e
+      ray-runtime-config: 0d401350c9968c33dbe0351af981ff97a7206a30
+      ray-user-node-type: rayWorkerType
+    name: example-cluster-ray-worker-type-dnb8c
+    namespace: ray
+    ownerReferences:
+    - apiVersion: cluster.ray.io/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: RayCluster
+      name: example-cluster
+      uid: 930c17f4-2ede-4357-936c-3a3b54c9e7e6
+    resourceVersion: "1776022"
+    uid: 6a0280de-fe17-4571-9578-4cbdb25d7465
+  spec:
+    containers:
+    - args:
+      - 'trap : TERM INT; sleep infinity & wait;'
+      command:
+      - /bin/bash
+      - -c
+      - --
+      image: docker.io/ludwigai/ludwig-ray:master
+      imagePullPolicy: Always
+      name: ray-node
+      ports:
+      - containerPort: 6379
+        protocol: TCP
+      - containerPort: 10001
+        protocol: TCP
+      - containerPort: 8265
+        protocol: TCP
+      - containerPort: 8000
+        protocol: TCP
+      resources:
+        limits:
+          cpu: "1"
+          memory: 1Gi
+        requests:
+          cpu: "1"
+          memory: 1Gi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /dev/shm
+        name: dshm
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: default-token-klcgf
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    nodeName: 10.0.10.177
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Never
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: default
+    serviceAccountName: default
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+    volumes:
+    - emptyDir:
+        medium: Memory
+      name: dshm
+    - name: default-token-klcgf
+      secret:
+        defaultMode: 420
+        secretName: default-token-klcgf
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:27:05Z"
+      status: "True"
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:28:44Z"
+      status: "True"
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:28:44Z"
+      status: "True"
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: "2021-09-02T22:27:05Z"
+      status: "True"
+      type: PodScheduled
+    containerStatuses:
+    - containerID: cri-o://fd2587033fd24a302ad0be12f99bb1e2ee419c8967bdbb010268eca9dda5656d
+      image: docker.io/ludwigai/ludwig-ray:master
+      imageID: docker.io/ludwigai/ludwig-ray@sha256:71046c7414d2d56d5b544eb5e555ffeffd8445015b7f282052469711f20b15a0
+      lastState: {}
+      name: ray-node
+      ready: true
+      restartCount: 0
+      started: true
+      state:
+        running:
+          startedAt: "2021-09-02T22:28:43Z"
+    hostIP: 10.0.10.177
+    phase: Running
+    podIP: 10.244.0.24
+    podIPs:
+    - ip: 10.244.0.24
+    qosClass: Guaranteed
+    startTime: "2021-09-02T22:27:05Z"
+kind: List
+metadata:
+  resourceVersion: ""
+  selfLink: ""

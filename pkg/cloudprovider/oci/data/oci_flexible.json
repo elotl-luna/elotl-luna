@@ -1,0 +1,80 @@
+[
+    {
+        "Shape": "VM.Standard.E3.Flex",
+        "Min_OCPU": 1,
+        "Max_OCPU": 64,
+        "Min_Memory": 1,
+        "Max_Memory": 1024,
+        "Memory/OCPU": null,
+        "Local Disk (TB)": "Block storage only",
+        "Network/OCPU": "1 Gbps",
+        "Max Network Bandwidth": "40 Gbps",
+        "Processor": "AMD",
+        "Series": "Compute - Standard - E3"
+    },
+    {
+        "Shape": "VM.Standard.E4.Flex",
+        "Min_OCPU": 1,
+        "Max_OCPU": 64,
+        "Min_Memory": 1,
+        "Max_Memory": 1024,
+        "Memory/OCPU": null,
+        "Local Disk (TB)": "Block storage only",
+        "Network/OCPU": "1 Gbps",
+        "Max Network Bandwidth": "40 Gbps",
+        "Processor": "AMD",
+        "Series": "Compute - Standard - E4"
+    },
+    {
+        "Shape": "VM.Standard.E5.Flex",
+        "Min_OCPU": 1,
+        "Max_OCPU": 94,
+        "Min_Memory": 1,
+        "Max_Memory": 1049,
+        "Memory/OCPU": null,
+        "Local Disk (TB)": "Block storage only",
+        "Network/OCPU": "1 Gbps",
+        "Max Network Bandwidth": "40 Gbps",
+        "Processor": "AMD",
+        "Series": "Compute - Standard - E5"
+    },
+    {
+        "Shape": "VM.Standard3.Flex",
+        "Min_OCPU": 1,
+        "Max_OCPU": 32,
+        "Min_Memory": 1,
+        "Max_Memory": 512,
+        "Memory/OCPU": null,
+        "Local Disk (TB)": "Block storage only",
+        "Network/OCPU": "1 Gbps",
+        "Max Network Bandwidth": "32 Gbps",
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X9"
+    },
+    {
+        "Shape": "VM.Standard.A1.Flex",
+        "Min_OCPU": 1,
+        "Max_OCPU": 64,
+        "Min_Memory": 1,
+        "Max_Memory": 512,
+        "Memory/OCPU": null,
+        "Local Disk (TB)": "Block storage only",
+        "Network/OCPU": "1 Gbps",
+        "Max Network Bandwidth": "40 Gbps",
+        "Processor": "ARM_A1",
+        "Series": "Compute – Ampere A1"
+    },
+    {
+        "Shape": "VM.Standard.A2.Flex",
+        "Min_OCPU": 1,
+        "Max_OCPU": 78,
+        "Min_Memory": 1,
+        "Max_Memory": 946,
+        "Memory/OCPU": null,
+        "Local Disk (TB)": "Block storage only",
+        "Network/OCPU": "1 Gbps",
+        "Max Network Bandwidth": "78 Gbps",
+        "Processor": "ARM_A2",
+        "Series": "Compute – Ampere A2"
+    }
+]

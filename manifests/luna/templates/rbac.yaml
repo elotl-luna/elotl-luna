@@ -1,0 +1,131 @@
+{{- /*
+Copyright The Luna Authors
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+{{- if .Values.serviceAccount.create }}
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.serviceAccount.prefix }}-manager
+  namespace: {{ .Release.Namespace }}
+  labels:
+{{- if .Values.azure.managedIdentity }}
+    azure.workload.identity/use: "true"
+{{- end }}
+  annotations:
+{{- if .Values.aws.lunaManagerRoleArn }}
+    eks.amazonaws.com/role-arn: {{ .Values.aws.lunaManagerRoleArn }}
+    eks.amazonaws.com/sts-regional-endpoints: "true"
+{{- end }}
+{{- if .Values.gcp.serviceAccount }}
+    iam.gke.io/gcp-service-account: {{ .Values.gcp.serviceAccount }}
+{{- end }}
+{{- if .Values.azure.managedIdentity }}
+    azure.workload.identity/client-id: {{ .Values.azure.clientId }}
+    azure.workload.identity/tenant-id: {{ .Values.azure.tenantId }}
+{{- end }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Namespace }}-{{ .Values.serviceAccount.prefix }}-manager
+rules:
+- apiGroups: ["apps"]
+  resources: ["statefulsets", "replicasets", "daemonsets"]
+  verbs: ["list", "get", "watch"]
+- apiGroups: ["policy"]
+  resources: ["poddisruptionbudgets"]
+  verbs: ["list", "get", "watch"]
+- apiGroups: ["batch"]
+  resources: ["jobs"]
+  verbs: ["list", "get", "watch"]
+- apiGroups: [""]
+  resources: ["events"]
+  verbs: ["create", "patch", "update", "list", "get"]
+- apiGroups: [""]
+  resources: ["replicationcontrollers", "pods", "nodes"]
+  verbs: ["get", "list", "watch", "patch", "update"]
+- apiGroups: [""]
+  resources: ["pods", "nodes"]
+  verbs: ["delete"]
+- apiGroups: [""]
+  resources: ["pods/eviction"]
+  verbs: ["create"]
+- apiGroups: ["extensions"]
+  resources: ["daemonsets"]
+  verbs: ["watch", "list", "get"]
+- apiGroups: ["coordination.k8s.io"]
+  resources: ["leases"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: [""]
+  resources: ["configmaps"]
+  verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+- apiGroups: [""]
+  resources: ["persistentvolumeclaims"]
+  verbs: ["list", "watch"]
+- apiGroups: [""]
+  resources: ["persistentvolumes"]
+  verbs: ["list", "watch", "get"]
+- apiGroups: ["storage.k8s.io"]
+  resources: ["storageclasses"]
+  verbs: ["list", "watch", "get"]
+- apiGroups: ["metrics.k8s.io"]
+  resources: ["nodes", "pods"]
+  verbs: ["get"]
+- apiGroups: [""]
+  resources: ["services"]
+  verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Namespace }}-{{ .Values.serviceAccount.prefix }}-manager
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Release.Namespace }}-{{ .Values.serviceAccount.prefix }}-manager
+subjects:
+- kind: ServiceAccount
+  name: {{ .Values.serviceAccount.prefix }}-manager
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.serviceAccount.prefix }}-webhook
+  namespace: {{ .Release.Namespace }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: {{ .Release.Namespace }}-{{ .Values.serviceAccount.prefix }}-webhook
+rules:
+  - apiGroups: [""]
+    resources: ["persistentvolumeclaims"]
+    verbs: ["list", "watch"]
+  - apiGroups: [""]
+    resources: ["persistentvolumes"]
+    verbs: ["list", "watch", "get"]
+  - apiGroups: ["storage.k8s.io"]
+    resources: ["storageclasses"]
+    verbs: ["list", "watch", "get"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch", "update", "list", "get"]
+  - apiGroups: [ "" ]
+    resources: [ "nodes" ]
+    verbs: [ "get", "list", "watch" ]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: {{ .Release.Namespace }}-{{ .Values.serviceAccount.prefix }}-webhook
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: {{ .Release.Namespace }}-{{ .Values.serviceAccount.prefix }}-webhook
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.serviceAccount.prefix }}-webhook
+    namespace: {{ .Release.Namespace }}
+{{ end }}

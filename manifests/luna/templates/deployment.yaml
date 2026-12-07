@@ -1,0 +1,400 @@
+{{- /*
+Copyright The Luna Authors
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "luna.managerFullname" . }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    rollme: {{ randAlphaNum 5 | quote }}
+{{- if .Values.annotations }}
+{{ toYaml .Values.annotations | indent 4 }}
+{{- end }}
+spec:
+{{- if .Values.manager.leaderElection.enabled }}
+  replicas: {{ .Values.manager.leaderElection.replicas }}
+{{- else }}
+  replicas: 1
+{{- end }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "luna.managerFullname" . }}
+      app.kubernetes.io/part-of: {{ include "luna.fullname" . }}
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "luna.managerFullname" . }}
+        app.kubernetes.io/part-of: {{ include "luna.fullname" . }}
+        app.kubernetes.io/managed-by: "luna"
+        app.kubernetes.io/component: "luna-manager"
+{{- if .Values.azure.managedIdentity }}
+        azure.workload.identity/use: "true"
+{{- end }}
+      annotations:
+        rollme: {{ randAlphaNum 5 | quote }}
+        prometheus.io/port: "{{ .Values.prometheusListenPort }}"
+        prometheus.io/scrape: "true"
+{{- if .Values.annotations }}
+{{ toYaml .Values.annotations | indent 8 }}
+{{- end }}
+{{- if .Values.azure.managedIdentity }}
+        azure.workload.identity/skip-containers: "promtail"
+{{- end }}
+    spec:
+      serviceAccountName: {{ .Values.serviceAccount.prefix }}-manager
+{{- if or .Values.manager.nodeSelector .Values.gcp.serviceAccount }}
+      nodeSelector:
+{{- if .Values.manager.nodeSelector }}
+{{ toYaml .Values.manager.nodeSelector | indent 8 }}
+{{- end }}
+{{- if .Values.gcp.serviceAccount }}
+        iam.gke.io/gke-metadata-server-enabled: "true"
+{{- end }}
+{{- end }}
+{{- if .Values.imagePullSecretName }}
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecretName }}
+{{- end }}
+      affinity:
+{{- if .Values.affinity }}
+{{ .Values.affinity | toYaml | indent 8 }}
+{{- else }}
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node.{{ include "luna.labelDomain" . }}/managed-by
+                operator: DoesNotExist
+{{- end }}
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: "OnRootMismatch"
+      containers:
+      - name: luna-manager
+        image: {{ .Values.imageRepo }}:{{ .Chart.Version }}
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+          seccompProfile:
+            type: RuntimeDefault
+        {{- with .Values.manager }}
+        {{- include "luna.resources" . | nindent 8 }}
+        {{- end }}
+        command:
+          - /luna-manager
+          - --cloud-provider={{ .Values.cloudProvider }}
+          - --cluster-id={{ .Values.clusterID }}
+          - --namespace={{ .Values.namespace }}
+          - --prometheus-address=:{{ .Values.prometheusListenPort }}
+{{- if .Values.telemetry }}
+          - --logtostderr=false
+          - --alsologtostderr=true
+          - --log_dir=/logs
+          - --log_file_max_size=400
+{{- end }}
+{{- if .Values.manager.leaderElection.enabled }}
+  {{- with .Values.manager.leaderElection }}
+          - --lease-name={{ .leaseName }}
+    {{- if .leaseDuration }}
+          - --lease-duration={{ .leaseDuration }}
+    {{- end }}
+    {{- if .renewDeadline }}
+          - --lease-renew-deadline={{ .renewDeadline }}
+    {{- end }}
+    {{- if .retryPeriod }}
+          - --lease-retry-period={{ .retryPeriod }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if .Values.loggingVerbosity }}
+          - -v={{ .Values.loggingVerbosity }}
+{{- end }}
+        ports:
+        - containerPort: {{ .Values.prometheusListenPort }}
+          name: metrics
+          protocol: TCP
+{{- if .Values.manager.envFrom }}
+        envFrom:
+{{ toYaml .Values.manager.envFrom | nindent 8 }}
+{{- end }}
+        env:
+{{- if .Values.manager.leaderElection.enabled }}
+          - name: POD_NAME
+            valueFrom:
+              fieldRef:
+                fieldPath: metadata.name
+{{- end }}
+{{- if .Values.azure.tenantId }}
+          - name: AZURE_TENANT_ID
+            value: {{ .Values.azure.tenantId }}
+          - name: AZURE_USERNAME
+            value: ""
+          - name: AZURE_PASSWORD
+            value: ""
+{{- end }}
+{{- if .Values.aws.clusterLocation }}
+          - name: AWS_STS_REGIONAL_ENDPOINTS
+            value: "regional"
+          - name: AWS_REGION
+            value: {{ .Values.aws.clusterLocation }}
+          - name: AWS_DEFAULT_REGION
+            value: {{ .Values.aws.clusterLocation }}
+{{- end }}
+{{- if .Values.azure.clientId }}
+          - name: AZURE_CLIENT_ID
+            value: {{ .Values.azure.clientId }}
+{{- end }}
+{{- if .Values.azure.clientSecret}}
+          - name: AZURE_CLIENT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: {{ include "luna.fullname" . }}-azure-client-secret
+                key: clientSecret
+{{- end }}
+{{- if .Values.oci.configFile }}
+          - name: OCI_CONFIG_FILE
+            value: /home/atlas/.oci/config
+{{- end }}
+{{- if .Values.manager.extraEnv }}
+{{ toYaml .Values.manager.extraEnv | nindent 10 }}
+{{- end }}
+        volumeMounts:
+          - name: config
+            mountPath: /luna
+{{- if .Values.oci.configFile }}
+          - name: oci-config
+            mountPath: /home/atlas/.oci
+{{- end }}
+{{- if .Values.telemetry }}
+          - name: logs
+            mountPath: /logs
+{{- end }}
+        readinessProbe:
+          httpGet:
+            path: /live
+            port: {{ .Values.prometheusListenPort }}
+{{- if .Values.telemetry }}
+      # Logs collector sidecar
+      - name: otelcol
+        image: docker.io/otel/opentelemetry-collector-contrib:0.111.0
+        args:
+        - --config=/conf/collector.yaml
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+          - name: logs
+            mountPath: /logs
+          - name: otelcol-config
+            mountPath: /conf
+{{- end }}
+      volumes:
+        - name: config
+          configMap:
+            name: {{ include "luna.fullname" . }}
+{{- if .Values.oci.configFile }}
+        - name: oci-config
+          secret:
+            secretName: oci-config
+            defaultMode: 0644
+            items:
+            - key: config
+              path: config
+            - key: oci.pem
+              path: oci.pem
+{{- end }}
+{{- if .Values.telemetry }}
+        - name: otelcol-config
+          configMap:
+            name: {{ include "luna.fullname" . }}-otelcol
+        - name: logs
+          emptyDir:
+            sizeLimit: 500Mi
+{{- end }}
+      restartPolicy: Always
+{{- if .Values.tolerations }}
+      tolerations:
+{{ toYaml .Values.tolerations | indent 8 }}
+{{- end }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "luna.webhookFullname" . }}
+  namespace: {{ .Release.Namespace }}
+  annotations:
+    checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+    rollme: {{ randAlphaNum 5 | quote }}
+{{- if .Values.annotations }}
+{{ toYaml .Values.annotations | indent 4 }}
+{{- end }}
+spec:
+  replicas: {{ .Values.webhook.replicas | default 2 }}
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}
+      app.kubernetes.io/part-of: {{ include "luna.fullname" . }}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}
+        app.kubernetes.io/part-of: {{ include "luna.fullname" . }}
+        app.kubernetes.io/managed-by: "luna"
+        app.kubernetes.io/component: "luna-webhook"
+      annotations:
+        rollme: {{ randAlphaNum 5 | quote }}
+{{- if .Values.annotations }}
+{{ toYaml .Values.annotations | indent 8 }}
+{{- end }}
+    spec:
+{{- if .Values.webhook.nodeSelector }}
+      nodeSelector:
+{{ toYaml .Values.webhook.nodeSelector | indent 8 }}
+{{- end }}
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              podAffinityTerm:
+                labelSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}
+                topologyKey: kubernetes.io/hostname
+{{- if .Values.affinity }}
+{{ .Values.affinity | toYaml | indent 8 }}
+{{- else }}
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: node.{{ include "luna.labelDomain" . }}/managed-by
+                operator: DoesNotExist
+{{- end }}
+      serviceAccountName: {{ .Values.serviceAccount.prefix }}-webhook
+{{- if .Values.imagePullSecretName }}
+      imagePullSecrets:
+        - name: {{ .Values.imagePullSecretName }}
+{{- end }}
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: "OnRootMismatch"
+      containers:
+      - name: luna-webhook
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+          seccompProfile:
+            type: RuntimeDefault
+        image: {{ .Values.webhookRepo }}:{{ .Chart.Version }}
+        {{- with .Values.webhook }}
+        {{- include "luna.resources" . | nindent 8 }}
+        {{- end }}
+        args:
+          - -cert-dir=/etc/webhook/certs
+          - -port={{ .Values.webhookPort }}
+          - -prometheus-address=:{{ .Values.prometheusListenPort }}
+          - -cloud-provider={{ .Values.cloudProvider }}
+          - -v=5
+{{- if .Values.telemetry }}
+          - -logtostderr=false
+          - -alsologtostderr=true
+          - -log_dir=/logs
+          - -log_file_max_size=400
+{{- end }}
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: {{ .Values.prometheusListenPort }}
+          periodSeconds: 2
+          failureThreshold: 15
+{{- if .Values.webhook.extraEnv }}
+        env:
+{{ toYaml .Values.webhook.extraEnv | nindent 10 }}
+{{- end }}
+        volumeMounts:
+          - name: webhook-certs
+            mountPath: /etc/webhook/certs
+            readOnly: true
+          - name: config
+            mountPath: /luna
+{{- if .Values.telemetry }}
+          - name: logs
+            mountPath: /logs
+      # Logs collector sidecar
+      - name: otelcol
+        image: docker.io/otel/opentelemetry-collector-contrib:0.111.0
+        args:
+        - --config=/conf/collector.yaml
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+          - name: logs
+            mountPath: /logs
+          - name: otelcol-config
+            mountPath: /conf
+{{- end }}
+      volumes:
+        - name: webhook-certs
+          secret:
+            secretName: {{ include "luna.webhookFullname" . }}-certs
+        - name: config
+          configMap:
+            name: {{ include "luna.fullname" . }}
+{{- if .Values.telemetry }}
+        - name: otelcol-config
+          configMap:
+            name: {{ include "luna.fullname" . }}-otelcol
+        - name: logs
+          emptyDir:
+            sizeLimit: 500Mi
+{{- end }}
+{{- if .Values.tolerations }}
+      tolerations:
+{{ toYaml .Values.tolerations | indent 8 }}
+{{- end }}

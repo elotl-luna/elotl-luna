@@ -1,0 +1,69 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Bug report
+description: Report something that isn't working as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug.
+
+        **Security issues:** please don't report them here. Follow [SECURITY.md](https://github.com/elotl-luna/elotl-luna/blob/main/SECURITY.md) instead.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did Luna do, and what did you expect it to do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can we reproduce it?
+      description: The steps, and the workload (pod or deployment spec) that shows the problem, as small as possible.
+    validations:
+      required: true
+  - type: input
+    id: luna-version
+    attributes:
+      label: Luna version
+      placeholder: e.g. 1.6.5
+    validations:
+      required: true
+  - type: dropdown
+    id: cloud
+    attributes:
+      label: Cloud provider
+      options:
+        - Amazon EKS
+        - Google GKE
+        - Microsoft AKS
+        - Oracle OKE
+    validations:
+      required: true
+  - type: input
+    id: k8s-version
+    attributes:
+      label: Kubernetes version
+      placeholder: e.g. 1.36.2
+    validations:
+      required: true
+  - type: textarea
+    id: config
+    attributes:
+      label: Luna configuration
+      description: The Helm values you changed from the defaults. Remove any secrets.
+      render: yaml
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Luna manager or webhook logs from around the time of the problem. Remove any secrets.
+      render: shell
+  - type: textarea
+    id: context
+    attributes:
+      label: Anything else?
+      description: Workarounds you found, related issues, or other context.

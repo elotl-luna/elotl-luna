@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: single-deployment-node-reuse
+  labels:
+    luna-e2e-test: "true"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: single-deployment-node-reuse
+  template:
+    metadata:
+      labels:
+        app: single-deployment-node-reuse
+        elotl-systest: "true"
+        luna-e2e-test: "true"
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app
+                operator: In
+                values:
+                - single-deployment-node-reuse
+            topologyKey: "kubernetes.io/hostname"
+      containers:
+      - name: single-deployment-node-reuse
+        image: docker.io/nginx
+        resources:
+          limits:
+            cpu: "0.75"
+            memory: "2.5G"
+        ports:
+        - containerPort: 80

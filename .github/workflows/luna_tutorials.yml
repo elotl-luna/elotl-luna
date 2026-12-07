@@ -1,0 +1,148 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Luna Tutorials tests
+# Ensure we only run one Luna E2E or tutorials workflow at a time
+concurrency: luna_e2e
+on:
+  workflow_call:
+    inputs:
+      ref:
+        description: "git reference to checkout"
+        type: "string"
+        default: ""
+      cloud:
+        description: "Cloud to run the systests on. Possible values are gcp, azure, oci, or empty"
+        type: "string"
+        default: ""
+    outputs:
+      build_job_status:
+        description: "The build job's status: success, failure, or cancelled"
+        value: ${{ jobs.build.outputs.job_status }}
+      gcp_tutorials_job_status:
+        description: "The GCP tutorials job's status: success, failure, or cancelled"
+        value: ${{ jobs.run-tutorials-gke.outputs.job_status }}
+
+env:
+  GKE_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.E2E_GKE_WORKLOAD_IDENTITY_PROVIDER }}
+  GKE_CLUSTER_NAME: ${{ vars.E2E_GKE_CLUSTER_NAME }}
+  GKE_CLUSTER_REGION: ${{ vars.E2E_GKE_CLUSTER_REGION }}
+  GCP_PROJECT_ID: ${{ vars.E2E_GCP_PROJECT_ID }}
+  SYSTEST_INSTANCE_ID: ${{ format('pr{0}-{1}', github.event.number, github.run_id) }}
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs without secrets (forks, Dependabot) can't push images or log in to
+  # the clouds. Skip the tutorial jobs with a notice instead of failing.
+  secrets-check:
+    runs-on: ubuntu-latest
+    outputs:
+      available: ${{ steps.check.outputs.available }}
+    steps:
+      - id: check
+        env:
+          AVAILABLE: ${{ secrets.DOCKER_USERNAME != '' && secrets.DOCKER_PASSWORD != '' }}
+        run: |
+          echo "available=${AVAILABLE}" >> "$GITHUB_OUTPUT"
+          if [ "${AVAILABLE}" != "true" ]; then
+            echo "::notice::E2E secrets are not available to this run; skipping the tutorial jobs."
+          fi
+      - name: Check e2e repository variables
+        if: ${{ steps.check.outputs.available == 'true' }}
+        run: |
+          missing=""
+          for v in GKE_WORKLOAD_IDENTITY_PROVIDER GKE_CLUSTER_NAME GKE_CLUSTER_REGION GCP_PROJECT_ID; do
+            val=$(printenv "$v" || true)
+            [ -n "$val" ] || missing="$missing E2E_$v"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Set these repository variables:$missing (see systest/README.md)"
+            exit 1
+          fi
+
+  build:
+    needs: secrets-check
+    if: ${{ needs.secrets-check.outputs.available == 'true' }}
+    outputs:
+      job_status: ${{ job.status }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: '0'
+          fetch-tags: true
+          show-progress: false
+
+      - name: Set up Docker
+        uses: ./.github/actions/setup-docker
+        with:
+          docker-username: ${{ secrets.DOCKER_USERNAME }}
+          docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Upload images
+        run: |
+          make luna-images
+          make push-luna-images
+
+  run-tutorials-gke:
+    if: ${{ inputs.cloud == '' || inputs.cloud == 'gcp' }}
+    runs-on: ubuntu-latest
+    needs: build
+    outputs:
+      job_status: ${{ job.status }}
+    permissions:
+      contents: 'read'
+      id-token: 'write'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: '0'
+          fetch-tags: true
+          show-progress: false
+
+      - id: 'auth'
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          token_format: 'access_token'
+          workload_identity_provider: ${{ env.GKE_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ secrets.LUNA_E2E_SERVICE_ACCOUNT_OAUTH2_EMAIL }}
+          access_token_lifetime: '7200s' # 2 hours
+
+      - name: 'Set up Cloud SDK'
+        uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
+        with:
+          project_id: ${{ env.GCP_PROJECT_ID }}
+
+      - id: 'get-credentials'
+        uses: google-github-actions/get-gke-credentials@3da1e46a907576cefaa90c484278bb5b259dd395 # v3.0.0
+        with:
+          cluster_name: ${{ env.GKE_CLUSTER_NAME }}
+          location: ${{ env.GKE_CLUSTER_REGION }}
+      
+      - name: Install cmctl
+        uses: ./.github/actions/install-cmctl
+
+      - name: Create chart
+        run:
+          make manifests/luna/Chart.yaml
+
+      - name: Append to path
+        run: echo "/usr/local/bin:$PWD/systest/luna/" >> $GITHUB_PATH
+
+      - name: Systests
+        env:
+          LUNA_CLUSTER_NAMESPACE: gcp-${{ env.SYSTEST_INSTANCE_ID }}
+          LUNA_RELEASE_NAME: luna-${{ env.SYSTEST_INSTANCE_ID }}
+          CHART_PATH: ${{ github.workspace }}/manifests/luna
+          DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+          DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+          ENABLE_WORKLOAD_IDENTITY: "true"
+          LUNA_KUBECONFIG: ${{ env.KUBECONFIG }}
+          LUNA_NODEPOOL: default
+          PROJECT_NAME: ${{ env.GCP_PROJECT_ID }}
+        run: |
+          ./systest/luna/run_tutorials.sh gke ${{ env.GKE_CLUSTER_NAME }} ${{ env.GKE_CLUSTER_REGION }} false

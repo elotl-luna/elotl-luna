@@ -1,0 +1,19 @@
+{{- /*
+Copyright The Luna Authors
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "luna.managerFullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ include "luna.managerFullname" . }}
+spec:
+  ports:
+    - port: {{ .Values.prometheusListenPort }}
+      targetPort: {{ .Values.prometheusListenPort }}
+      name: readiness
+  selector:
+    app.kubernetes.io/name: {{ include "luna.managerFullname" . }}
