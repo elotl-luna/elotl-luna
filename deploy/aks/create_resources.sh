@@ -24,7 +24,8 @@ DOCKER_USERNAME=${DOCKER_USERNAME:-"@@DOCKER_PULL_USERNAME@@"}
 DOCKER_PASSWORD=${DOCKER_PASSWORD:-"@@DOCKER_PULL_PASSWORD@@"}
 # The release packaging (package_luna.sh) fills in these defaults with the
 # read-only customer pull credentials. From a source checkout, set
-# DOCKER_USERNAME and DOCKER_PASSWORD in the environment.
+# DOCKER_USERNAME and DOCKER_PASSWORD in the environment, and DOCKER_SERVER for
+# a registry other than docker.io.
 case "${DOCKER_USERNAME}${DOCKER_PASSWORD}" in
   ""|*@@DOCKER_PULL_*)
     echo "ERROR: DOCKER_USERNAME and DOCKER_PASSWORD must be set" >&2
@@ -43,7 +44,7 @@ function create_namespace_if_not_exist() {
 
 function create_docker_secret_if_not_exist() {
   kubectl create secret docker-registry -n "$NAMESPACE" "$DOCKER_SECRET_NAME" \
-    --docker-server=docker.io \
+    --docker-server="${DOCKER_SERVER:-docker.io}" \
     --docker-username="$DOCKER_USERNAME" \
     --docker-password="$DOCKER_PASSWORD" \
     --dry-run=client -o yaml | kubectl apply -f -

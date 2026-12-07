@@ -19,8 +19,9 @@ Create a script with the following:
     clusterRegion=<cluster region>
 
     export \
-        DOCKER_USERNAME=<your-docker-username> \
-        DOCKER_PASSWORD=<your-docker-token> \
+        DOCKER_SERVER=ghcr.io \
+        DOCKER_USERNAME=<your-github-username> \
+        DOCKER_PASSWORD=<github-token-with-read:packages> \
         CHART_PATH=$PWD/manifests/luna/ \
         CLUSTER_NAME=$clusterName \
         AWS_REGION=$clusterRegion \

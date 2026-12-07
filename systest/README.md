@@ -38,11 +38,16 @@ ones, if the secrets are available but a variable is not set.
 | `E2E_AKS_MANAGED_IDENTITY` | Name of that managed identity |
 | `E2E_OCI_CLUSTER_ID` | OKE test cluster OCID (the OKE jobs are currently disabled) |
 
-Credentials stay in repository secrets: `DOCKER_USERNAME` and
-`DOCKER_PASSWORD` (push test images), `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`
-and `AZURE_SUBSCRIPTION_ID` (Azure login), and the `OCI_CLI_*` secrets. Runs
-without the secrets, such as pull requests from forks and Dependabot, skip
-the tests.
+Credentials stay in repository secrets: `LUNA_E2E_SERVICE_ACCOUNT_OAUTH2_EMAIL`
+(GCP login), `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`
+(Azure login), and the `OCI_CLI_*` secrets. Runs without the secrets, such as
+pull requests from forks and Dependabot, skip the tests.
+
+The test images are pushed to `ghcr.io/elotl-luna/luna-dev` and
+`ghcr.io/elotl-luna/luna-admission-webhook-dev` with the workflow's
+`GITHUB_TOKEN`, so no registry secret is needed. The test clusters pull them
+with an image pull secret built from the same token (`DOCKER_SERVER=ghcr.io`),
+which expires when the job ends.
 
 To get a kubeconfig for a test cluster:
 
@@ -223,8 +228,8 @@ Deploy Luna on the cluster(make sure your kube context is pointing to the right 
 AWS:
 
 	$ ./deploy.sh <cluster-name> <region> \
-        --set imageRepo=docker.io/elotl/luna-dev \
-        --set webhookRepo=docker.io/elotl/luna-admission-webhook-dev \
+        --set imageRepo=ghcr.io/elotl-luna/luna-dev \
+        --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook-dev \
         --set labels=elotl-systest-instance=$(whoami) \
         --set nodeTags.testTag=$(whoami) \
         --wait \
@@ -233,8 +238,8 @@ AWS:
 GKE:
 
     $ ./deploy.sh <project-id> <cluster-name> <zone> <nodepool> \
-        --set imageRepo=docker.io/elotl/luna-dev \
-        --set webhookRepo=docker.io/elotl/luna-admission-webhook-dev \
+        --set imageRepo=ghcr.io/elotl-luna/luna-dev \
+        --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook-dev \
         --set labels=elotl-systest-instance=$(whoami) \
         --set nodeTags.testTag=$(whoami) \
         --wait \

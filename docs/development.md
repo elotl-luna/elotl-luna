@@ -7,8 +7,11 @@ build of Luna in a real cluster. To add support for another cloud, see
 
 ## Build and push development images
 
-Log in to your registry (for Docker Hub, `docker login -u <username>` and
-enter an access token when prompted), then build and push:
+The development images go to `ghcr.io/elotl-luna/luna-dev` and
+`ghcr.io/elotl-luna/luna-admission-webhook-dev`. Log in with a GitHub token
+that can write packages (`docker login ghcr.io -u <github-user>`, then paste
+the token), then build and push. To use another registry, set
+`LUNA_MANAGER_REPO` and `LUNA_WEBHOOK_REPO` on the `make` command line.
 
 ```shell
 make luna-images
@@ -36,20 +39,21 @@ make package-luna
 Unpack the `.tar.gz`, `cd` into the directory for your cloud, and run
 `deploy.sh`. A locally built package has no default pull credentials (see
 [docs/releasing.md](releasing.md#pull-credentials-in-the-package)), so set
-`DOCKER_USERNAME` and `DOCKER_PASSWORD`.
+`DOCKER_USERNAME` and `DOCKER_PASSWORD`. For the GHCR development images, also
+set `DOCKER_SERVER=ghcr.io` and use a GitHub token that can read packages.
 
 GKE zonal cluster:
 
 ```shell
 ./deploy.sh --name $CLUSTER_NAME --zone $CLUSTER_ZONE --project $GCP_PROJECT_ID --node-pool default-pool \
-  --additional-helm-values "--set loggingVerbosity=4 --set imageRepo=docker.io/elotl/luna-dev --set webhookRepo=docker.io/elotl/luna-admission-webhook-dev --set telemetry=false --debug"
+  --additional-helm-values "--set loggingVerbosity=4 --set imageRepo=ghcr.io/elotl-luna/luna-dev --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook-dev --set telemetry=false --debug"
 ```
 
 EKS:
 
 ```shell
 ./deploy.sh --name $CLUSTER_NAME --region $CLUSTER_REGION \
-  --additional-helm-values "--set loggingVerbosity=5 --set imageRepo=docker.io/elotl/luna-dev --set webhookRepo=docker.io/elotl/luna-admission-webhook-dev --set telemetry=false --debug"
+  --additional-helm-values "--set loggingVerbosity=5 --set imageRepo=ghcr.io/elotl-luna/luna-dev --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook-dev --set telemetry=false --debug"
 ```
 
 ### Without a package
@@ -61,8 +65,9 @@ from your checkout:
 make clean luna-images push-luna-images manifests/luna/Chart.yaml
 cd deploy/gke
 env \
-    DOCKER_USERNAME=<your-docker-username> \
-    DOCKER_PASSWORD=<your-docker-token> \
+    DOCKER_SERVER=ghcr.io \
+    DOCKER_USERNAME=<your-github-username> \
+    DOCKER_PASSWORD=<github-token-with-read:packages> \
     CHART_PATH=$(git rev-parse --show-toplevel)/manifests/luna/ \
   bash -ex ./deploy.sh \
     --project $GCP_PROJECT_ID \
@@ -70,8 +75,8 @@ env \
     --region $REGION \
     --node-pool default-pool \
     --additional-helm-values '
-      --set imageRepo=docker.io/elotl/luna-dev
-      --set webhookRepo=docker.io/elotl/luna-admission-webhook-dev
+      --set imageRepo=ghcr.io/elotl-luna/luna-dev
+      --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook-dev
       --set loggingVerbosity=5
       --set telemetry=false
       --wait

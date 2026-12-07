@@ -8,7 +8,7 @@
 4. Create tarball: `make package-luna`
 5. Decompress: `tar -xvzf luna-< ... >.tar.gz`
 6. Open tarball: `cd luna-< ... >/eks`
-7. Deploy luna: `./deploy.sh <cluster name> <region> --set imageRepo=docker.io/elotl/luna-dev --set webhookRepo=docker.io/elotl/luna-admission-webhook-dev`
+7. Deploy luna: `./deploy.sh <cluster name> <region> --set imageRepo=ghcr.io/elotl-luna/luna-dev --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook-dev`
 
 ## Build and run locally
 
