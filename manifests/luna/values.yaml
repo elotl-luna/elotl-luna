@@ -414,9 +414,10 @@ webhook:
     egress: []
   extraEnv: []
 
-imageRepo: docker.io/elotl/luna
-webhookRepo: docker.io/elotl/luna-admission-webhook
-# Name of the secret docker credentials used to pull the images
+imageRepo: ghcr.io/elotl-luna/luna
+webhookRepo: ghcr.io/elotl-luna/luna-admission-webhook
+# Name of a docker-registry secret for pulling the images. The release images
+# are public, so this is only needed for a private registry.
 imagePullSecretName:
 # When true, an OpenTelemetry collector sidecar sends logs from the Luna pods
 # over OTLP/gRPC with TLS to telemetryEndpoint, which must then be set to the

@@ -20,23 +20,18 @@ readonly IDENTITY_NAME=${8}
 readonly service_account_prefix=${9}
 readonly helm_initial_values_filename=${10}
 
-DOCKER_USERNAME=${DOCKER_USERNAME:-"@@DOCKER_PULL_USERNAME@@"}
-DOCKER_PASSWORD=${DOCKER_PASSWORD:-"@@DOCKER_PULL_PASSWORD@@"}
-# The release packaging (package_luna.sh) fills in these defaults with the
-# read-only customer pull credentials. From a source checkout, set
-# DOCKER_USERNAME and DOCKER_PASSWORD in the environment, and DOCKER_SERVER for
-# a registry other than docker.io.
-case "${DOCKER_USERNAME}${DOCKER_PASSWORD}" in
-  ""|*@@DOCKER_PULL_*)
-    echo "ERROR: DOCKER_USERNAME and DOCKER_PASSWORD must be set" >&2
-    exit 1
-    ;;
-esac
-readonly DOCKER_SECRET_NAME="dockerhub"
+# The release images are public, so no pull secret is needed. To pull from a
+# private registry, such as the GHCR development images, set DOCKER_USERNAME
+# and DOCKER_PASSWORD, and DOCKER_SERVER for a registry other than ghcr.io: a
+# pull secret named dockerhub is then created and used.
+DOCKER_SECRET_NAME=""
+if [ -n "${DOCKER_USERNAME}" ] && [ -n "${DOCKER_PASSWORD}" ]; then
+  DOCKER_SECRET_NAME="dockerhub"
+fi
 
 : \
-  ${LUNA_MANAGER_REPO:="docker.io/elotl/luna"} \
-  ${LUNA_WEBHOOK_REPO:="docker.io/elotl/luna-admission-webhook"}
+  ${LUNA_MANAGER_REPO:="ghcr.io/elotl-luna/luna"} \
+  ${LUNA_WEBHOOK_REPO:="ghcr.io/elotl-luna/luna-admission-webhook"}
 
 function create_namespace_if_not_exist() {
   kubectl create namespace "$NAMESPACE" --dry-run=client -o yaml | kubectl apply -f -
@@ -44,14 +39,14 @@ function create_namespace_if_not_exist() {
 
 function create_docker_secret_if_not_exist() {
   kubectl create secret docker-registry -n "$NAMESPACE" "$DOCKER_SECRET_NAME" \
-    --docker-server="${DOCKER_SERVER:-docker.io}" \
+    --docker-server="${DOCKER_SERVER:-ghcr.io}" \
     --docker-username="$DOCKER_USERNAME" \
     --docker-password="$DOCKER_PASSWORD" \
     --dry-run=client -o yaml | kubectl apply -f -
 }
 
 create_namespace_if_not_exist
-create_docker_secret_if_not_exist
+[ -z "$DOCKER_SECRET_NAME" ] || create_docker_secret_if_not_exist
 
 # Double any single quotes in the Azure client secret so it survives
 # being embedded inside the single-quoted YAML value below.

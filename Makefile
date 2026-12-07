@@ -22,9 +22,9 @@ GOOS=$(shell $(GOCMD) env GOOS)
 GOARCH=$(shell $(GOCMD) env GOARCH)
 
 LUNA_MANAGER_REPO=ghcr.io/elotl-luna/luna-dev
-LUNA_MANAGER_RELEASE_REPO=docker.io/elotl/luna
+LUNA_MANAGER_RELEASE_REPO=ghcr.io/elotl-luna/luna
 LUNA_WEBHOOK_REPO=ghcr.io/elotl-luna/luna-admission-webhook-dev
-LUNA_WEBHOOK_RELEASE_REPO=docker.io/elotl/luna-admission-webhook
+LUNA_WEBHOOK_RELEASE_REPO=ghcr.io/elotl-luna/luna-admission-webhook
 
 DOCKER_BUILD_EXTRA_ARGS?=--platform=linux/amd64
 

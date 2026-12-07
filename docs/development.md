@@ -37,10 +37,10 @@ make package-luna
 ```
 
 Unpack the `.tar.gz`, `cd` into the directory for your cloud, and run
-`deploy.sh`. A locally built package has no default pull credentials (see
-[docs/releasing.md](releasing.md#pull-credentials-in-the-package)), so set
-`DOCKER_USERNAME` and `DOCKER_PASSWORD`. For the GHCR development images, also
-set `DOCKER_SERVER=ghcr.io` and use a GitHub token that can read packages.
+`deploy.sh`. The release images are public and need no credentials. The GHCR
+development images are private: set `DOCKER_USERNAME` to your GitHub username
+and `DOCKER_PASSWORD` to a GitHub token that can read packages, and
+`deploy.sh` creates a pull secret from them.
 
 GKE zonal cluster:
 

@@ -56,28 +56,6 @@ do
     cp "deploy/oke/$f" "$pkg_dir/oke"
 done
 
-# Fill in the default image pull credentials for customers. Without them the
-# placeholders stay, and create_resources.sh requires DOCKER_USERNAME and
-# DOCKER_PASSWORD from the environment.
-sed_escape() { printf '%s\n' "$1" | sed -e 's/[\\|&]/\\&/g'; }
-set +x # keep the credentials out of the build log
-if [ -n "$DOCKER_PULL_USERNAME" ] && [ -n "$DOCKER_PULL_PASSWORD" ]
-then
-	pull_username=$(sed_escape "$DOCKER_PULL_USERNAME")
-	pull_password=$(sed_escape "$DOCKER_PULL_PASSWORD")
-	for dir in eks gke aks oke
-	do
-		f="$pkg_dir/$dir/create_resources.sh"
-		sed -e "s|@@DOCKER_PULL_USERNAME@@|$pull_username|g" \
-		    -e "s|@@DOCKER_PULL_PASSWORD@@|$pull_password|g" "$f" > "$f.tmp"
-		cat "$f.tmp" > "$f" # keeps the file mode
-		rm "$f.tmp"
-	done
-else
-	echo "WARNING: DOCKER_PULL_USERNAME/DOCKER_PULL_PASSWORD not set; package has no default pull credentials" >&2
-fi
-set -x
-
 for dir in eks gke aks oke
 do
 	helm package manifests/luna/ --destination "$pkg_dir/$dir/"

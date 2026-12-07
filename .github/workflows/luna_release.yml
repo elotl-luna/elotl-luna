@@ -21,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      packages: write # push the release images to GHCR
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
@@ -30,8 +31,9 @@ jobs:
     - name: Set up Docker
       uses: ./.github/actions/setup-docker
       with:
-        docker-username: ${{ secrets.DOCKER_USERNAME }}
-        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+        registry: ghcr.io
+        docker-username: ${{ github.actor }}
+        docker-password: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Build
       run: |
@@ -42,15 +44,7 @@ jobs:
       run: make release-luna-images
 
     - name: Package luna artifacts
-      env:
-        DOCKER_PULL_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
-        DOCKER_PULL_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
-      run: |
-        if [ -z "$DOCKER_PULL_USERNAME" ] || [ -z "$DOCKER_PULL_PASSWORD" ]; then
-          echo "::error::DOCKER_PULL_USERNAME/DOCKER_PULL_PASSWORD secrets are not set"
-          exit 1
-        fi
-        make package-luna
+      run: make package-luna
 
     - name: Set previous tag for release candidate
       if: ${{ contains(github.ref_name, '-rc') }}
