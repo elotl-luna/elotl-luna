@@ -1,0 +1,6016 @@
+{
+	"products": [
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-48",
+			"onDemandPrice": 1.8928320000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.277104
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.277104
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.277104
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 48,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "48",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-32",
+			"onDemandPrice": 1.0978560000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.184736
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.184736
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.184736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-144-lssd",
+			"onDemandPrice": 7.835557680000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.10178
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.10178
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.10178
+				}
+			],
+			"cpusPerVm": 144,
+			"memPerVm": 540,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "144",
+				"instanceTypeCategory": "General purpose",
+				"memory": "540",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-24",
+			"onDemandPrice": 1.30592628,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.18363000000000002
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.18363000000000002
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.18363000000000002
+				}
+			],
+			"cpusPerVm": 24,
+			"memPerVm": 90,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "24",
+				"instanceTypeCategory": "General purpose",
+				"memory": "90",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-4",
+			"onDemandPrice": 0.21765438,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.030605
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.030605
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.030605
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 15,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "15",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-224",
+			"onDemandPrice": 7.684992,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.293152
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.293152
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.293152
+				}
+			],
+			"cpusPerVm": 224,
+			"memPerVm": 224,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "224",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "224",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-4",
+			"onDemandPrice": 0.16855636000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.025824
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.025824
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.025824
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-4",
+			"onDemandPrice": 0.26210572,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.042216000000000004
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-96",
+			"onDemandPrice": 6.888779808000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.996792
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.996792
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.996792
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 744,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "744",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-2",
+			"onDemandPrice": 0.05441892,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.011546
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-32",
+			"onDemandPrice": 1.17944736,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.25030399999999997
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-8",
+			"onDemandPrice": 0.29486184,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06257599999999999
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-8",
+			"onDemandPrice": 0.31547200000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.046184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.046184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.046184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-8",
+			"onDemandPrice": 0.371784,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06257599999999999
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-32",
+			"onDemandPrice": 2.2962599360000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.332264
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.332264
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.332264
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 248,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "248",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-8",
+			"onDemandPrice": 0.5740649840000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.083066
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.083066
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.083066
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 62,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "62",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-192",
+			"onDemandPrice": 10.44741024,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 1.4690400000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.4690400000000001
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 1.4690400000000001
+				}
+			],
+			"cpusPerVm": 192,
+			"memPerVm": 720,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "192",
+				"instanceTypeCategory": "General purpose",
+				"memory": "720",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-4",
+			"onDemandPrice": 0.13723200000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.023092
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.023092
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.023092
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-96",
+			"onDemandPrice": 3.2935680000000005,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.554208
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.554208
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.554208
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 96,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "96",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-64",
+			"onDemandPrice": 4.611904000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.6754560000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.6754560000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.6754560000000001
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-16",
+			"onDemandPrice": 1.003088,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.16886400000000001
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-8",
+			"onDemandPrice": 0.501544,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.08443200000000001
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-64",
+			"onDemandPrice": 2.974272,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.5006079999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.5006079999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.5006079999999999
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-16",
+			"onDemandPrice": 0.6742254400000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.103296
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.103296
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.103296
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-2",
+			"onDemandPrice": 0.08427818000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.012912
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.012912
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.012912
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-16",
+			"onDemandPrice": 0.7989579200000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12515199999999999
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-24",
+			"onDemandPrice": 1.123808736,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.154944
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.154944
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.154944
+				}
+			],
+			"cpusPerVm": 24,
+			"memPerVm": 48,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "24",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "48",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-2",
+			"onDemandPrice": 0.10665912400000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.014961
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.014961
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.014961
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 7,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "7",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-48",
+			"onDemandPrice": 2.61185256,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.36726000000000003
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.36726000000000003
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.36726000000000003
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 180,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "180",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-4",
+			"onDemandPrice": 0.185892,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.031287999999999996
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-96",
+			"onDemandPrice": 4.4614080000000005,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.750912
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.750912
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.750912
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-32",
+			"onDemandPrice": 1.3484508800000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.206592
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.206592
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.206592
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-32",
+			"onDemandPrice": 2.09684576,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.33772800000000003
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.33772800000000003
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.33772800000000003
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-192",
+			"onDemandPrice": 13.777559616000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.993584
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.993584
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.993584
+				}
+			],
+			"cpusPerVm": 192,
+			"memPerVm": 1488,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "192",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "1488",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-megamem-128",
+			"onDemandPrice": 15.8663936,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.9847359999999998
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.9847359999999998
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.9847359999999998
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 1952,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1952",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-32",
+			"onDemandPrice": 1.7093440000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.25030399999999997
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-8",
+			"onDemandPrice": 0.42733600000000005,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06257599999999999
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-96",
+			"onDemandPrice": 6.018528000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.013184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.013184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.013184
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 768,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "768",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-2",
+			"onDemandPrice": 0.092946,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.015643999999999998
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-16",
+			"onDemandPrice": 1.04842288,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.16886400000000001
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-2",
+			"onDemandPrice": 0.14134818,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.020425
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.020425
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.020425
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 15,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "15",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-8-lssd",
+			"onDemandPrice": 0.5740649840000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.083066
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.083066
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.083066
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 62,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "62",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-16",
+			"onDemandPrice": 0.6309440000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.092368
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.092368
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.092368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-32",
+			"onDemandPrice": 2.006176,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.33772800000000003
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.33772800000000003
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.33772800000000003
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-4",
+			"onDemandPrice": 0.250772,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.042216000000000004
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-8",
+			"onDemandPrice": 0.39947896000000005,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06257599999999999
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-48",
+			"onDemandPrice": 2.247617472,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.309888
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.309888
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.309888
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 96,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "96",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-8",
+			"onDemandPrice": 0.374602912,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.051648
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.051648
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.051648
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-24-lssd",
+			"onDemandPrice": 1.7221949520000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.249198
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.249198
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.249198
+				}
+			],
+			"cpusPerVm": 24,
+			"memPerVm": 186,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "24",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "186",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-24-lssd",
+			"onDemandPrice": 1.30592628,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.18363000000000002
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.18363000000000002
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.18363000000000002
+				}
+			],
+			"cpusPerVm": 24,
+			"memPerVm": 90,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "24",
+				"instanceTypeCategory": "General purpose",
+				"memory": "90",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-96",
+			"onDemandPrice": 3.7856640000000006,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.554208
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.554208
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.554208
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 96,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "96",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-80",
+			"onDemandPrice": 5.01544,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.84432
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.84432
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.84432
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 640,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "640",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-16",
+			"onDemandPrice": 0.743568,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12515199999999999
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-16-lssd",
+			"onDemandPrice": 0.87061752,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12242
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12242
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12242
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 60,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "60",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-8",
+			"onDemandPrice": 0.43530876,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06121
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06121
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06121
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 30,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "30",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-32",
+			"onDemandPrice": 2.3059520000000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.33772800000000003
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.33772800000000003
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.33772800000000003
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-32",
+			"onDemandPrice": 1.487136,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.25030399999999997
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-8",
+			"onDemandPrice": 0.371784,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06257599999999999
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06257599999999999
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-64",
+			"onDemandPrice": 2.6969017600000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.413184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.413184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.413184
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-144",
+			"onDemandPrice": 6.742852416000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.9296639999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.9296639999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.9296639999999999
+				}
+			],
+			"cpusPerVm": 144,
+			"memPerVm": 288,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "144",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "288",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-micro",
+			"onDemandPrice": 0.05120283,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.010863
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.010863
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.010863
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 1,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-64",
+			"onDemandPrice": 2.1957120000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.369472
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.369472
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.369472
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-288-lssd",
+			"onDemandPrice": 20.666339424000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 2.990376
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 2.990376
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 2.990376
+				}
+			],
+			"cpusPerVm": 288,
+			"memPerVm": 2232,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "288",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "2232",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-32-lssd",
+			"onDemandPrice": 2.2962599360000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.332264
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.332264
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.332264
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 248,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "248",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-16",
+			"onDemandPrice": 0.43535136,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.092368
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.092368
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.092368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-16",
+			"onDemandPrice": 0.79555344,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.16886400000000001
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-48",
+			"onDemandPrice": 2.5640160000000005,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.375456
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-32",
+			"onDemandPrice": 1.487136,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.25030399999999997
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-192",
+			"onDemandPrice": 8.990469888,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.239552
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.239552
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.239552
+				}
+			],
+			"cpusPerVm": 192,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "192",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-80",
+			"onDemandPrice": 2.7446400000000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.46184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.46184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.46184
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 80,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "80",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-48",
+			"onDemandPrice": 2.39687376,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.375456
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-4",
+			"onDemandPrice": 0.185892,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.031287999999999996
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-16",
+			"onDemandPrice": 1.1481299680000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.166132
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.166132
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.166132
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 124,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "124",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-16",
+			"onDemandPrice": 0.87061752,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12242
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12242
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12242
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 60,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "60",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-48-lssd",
+			"onDemandPrice": 2.61185256,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.36726000000000003
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.36726000000000003
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.36726000000000003
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 180,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "180",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-96",
+			"onDemandPrice": 5.22370512,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.7345200000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.7345200000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.7345200000000001
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 360,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "360",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-2",
+			"onDemandPrice": 0.09944418,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.021108000000000002
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-16",
+			"onDemandPrice": 1.1529760000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.16886400000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.16886400000000001
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-16",
+			"onDemandPrice": 0.8546720000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12515199999999999
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-48",
+			"onDemandPrice": 3.4443899040000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.498396
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.498396
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.498396
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 372,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "372",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-8-lssd",
+			"onDemandPrice": 0.43530876,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.06121
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.06121
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.06121
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 30,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "General purpose",
+				"memory": "30",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-8",
+			"onDemandPrice": 0.27446400000000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.046184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.046184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.046184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-48",
+			"onDemandPrice": 3.0092640000000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.506592
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.506592
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.506592
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-48",
+			"onDemandPrice": 2.2307040000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.375456
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-48",
+			"onDemandPrice": 2.02267632,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.309888
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.309888
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.309888
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 96,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "96",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-2",
+			"onDemandPrice": 0.093650728,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.012912
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.012912
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.012912
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-96-lssd",
+			"onDemandPrice": 6.888779808000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.996792
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.996792
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.996792
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 744,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "744",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-2",
+			"onDemandPrice": 0.10683400000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.015643999999999998
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-32",
+			"onDemandPrice": 1.5979158400000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.25030399999999997
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.25030399999999997
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-32-lssd",
+			"onDemandPrice": 1.74123504,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.24484
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.24484
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.24484
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 120,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "120",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-32",
+			"onDemandPrice": 0.87070272,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.184736
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.184736
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.184736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-64",
+			"onDemandPrice": 3.4186880000000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.5006079999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.5006079999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.5006079999999999
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-96",
+			"onDemandPrice": 5.128032000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.750912
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.750912
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.750912
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-64",
+			"onDemandPrice": 3.1958316800000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.5006079999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.5006079999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.5006079999999999
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 256,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "256",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-288",
+			"onDemandPrice": 13.485704832000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.8593279999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.8593279999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.8593279999999999
+				}
+			],
+			"cpusPerVm": 288,
+			"memPerVm": 576,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "288",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "576",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-288-lssd",
+			"onDemandPrice": 15.671115360000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 2.20356
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 2.20356
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 2.20356
+				}
+			],
+			"cpusPerVm": 288,
+			"memPerVm": 1080,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "288",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1080",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-ultramem-128",
+			"onDemandPrice": 26.8280448,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 3.317952
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 3.317952
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 3.317952
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 3904,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "3904",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-2",
+			"onDemandPrice": 0.06861600000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.011546
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-48",
+			"onDemandPrice": 1.6467840000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.277104
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.277104
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.277104
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 48,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "48",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-16",
+			"onDemandPrice": 0.749205824,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.103296
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.103296
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.103296
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-32",
+			"onDemandPrice": 1.498411648,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.206592
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.206592
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.206592
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-ultramem-32",
+			"onDemandPrice": 6.7070112,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.829488
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.829488
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.829488
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 976,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "976",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-64",
+			"onDemandPrice": 2.5237760000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.369472
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.369472
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.369472
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-2",
+			"onDemandPrice": 0.14412200000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.021108000000000002
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-128",
+			"onDemandPrice": 6.837376000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.0012159999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.0012159999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.0012159999999999
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-48",
+			"onDemandPrice": 3.1452686400000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.506592
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.506592
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.506592
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-32",
+			"onDemandPrice": 1.74123504,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.24484
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.24484
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.24484
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 120,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "General purpose",
+				"memory": "120",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-96-lssd",
+			"onDemandPrice": 5.22370512,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.7345200000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.7345200000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.7345200000000001
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 360,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "General purpose",
+				"memory": "360",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-4",
+			"onDemandPrice": 0.19888836,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.042216000000000004
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-96",
+			"onDemandPrice": 6.9178560000000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.013184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.013184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.013184
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 768,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "768",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-80",
+			"onDemandPrice": 3.9947896000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.62576
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.62576
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.62576
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 320,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "General purpose",
+				"memory": "320",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-small",
+			"onDemandPrice": 0.05441892,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.011546
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-2",
+			"onDemandPrice": 0.09986974000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.015643999999999998
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-60",
+			"onDemandPrice": 2.78838,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.46932
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.46932
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.46932
+				}
+			],
+			"cpusPerVm": 60,
+			"memPerVm": 240,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "60",
+				"instanceTypeCategory": "General purpose",
+				"memory": "240",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-8",
+			"onDemandPrice": 0.21767568,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.046184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.046184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.046184
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-4",
+			"onDemandPrice": 0.21366800000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.031287999999999996
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-128",
+			"onDemandPrice": 4.391424000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.738944
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.738944
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.738944
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 128,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "128",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2d-highcpu-16",
+			"onDemandPrice": 0.5489280000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.092368
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.092368
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.092368
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-16",
+			"onDemandPrice": 0.743568,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12515199999999999
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-8",
+			"onDemandPrice": 0.33711272000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.051648
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.051648
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.051648
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "16",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-8",
+			"onDemandPrice": 0.52421144,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.08443200000000001
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "e2-highmem-8",
+			"onDemandPrice": 0.39777672,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.08443200000000001
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-2",
+			"onDemandPrice": 0.07371546,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.015643999999999998
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-128",
+			"onDemandPrice": 8.478048000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 1.241632
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 1.241632
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.241632
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 864,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "864",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-224",
+			"onDemandPrice": 10.409952,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.7521280000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.7521280000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.7521280000000001
+				}
+			],
+			"cpusPerVm": 224,
+			"memPerVm": 896,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "224",
+				"instanceTypeCategory": "General purpose",
+				"memory": "896",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n4-standard-4",
+			"onDemandPrice": 0.19973948000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.031287999999999996
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-144-lssd",
+			"onDemandPrice": 10.333169712000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.495188
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.495188
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.495188
+				}
+			],
+			"cpusPerVm": 144,
+			"memPerVm": 1116,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "144",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "1116",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-80",
+			"onDemandPrice": 3.15472,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.46184
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.46184
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.46184
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 80,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "80",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-80",
+			"onDemandPrice": 5.764880000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.84432
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.84432
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.84432
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 640,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "640",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-80",
+			"onDemandPrice": 5.2421144,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.84432
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.84432
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.84432
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 640,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "640",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-4-lssd",
+			"onDemandPrice": 0.28703249200000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.041533
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.041533
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.041533
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 31,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "31",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-2",
+			"onDemandPrice": 0.07886800000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.011546
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.011546
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 2,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "2",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-4",
+			"onDemandPrice": 0.15773600000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.023092
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.023092
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.023092
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n4-highcpu-80",
+			"onDemandPrice": 3.3711272,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.51648
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.51648
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.51648
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 160,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "160",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-1",
+			"onDemandPrice": 0.046473,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.007821999999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.007821999999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.007821999999999999
+				}
+			],
+			"cpusPerVm": 1,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "2 Gbit/s",
+			"ntwPerfCategory": "low",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "1",
+				"instanceTypeCategory": "General purpose",
+				"memory": "4",
+				"networkPerfCategory": "low"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-16-lssd",
+			"onDemandPrice": 1.1481299680000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.166132
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.166132
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.166132
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 124,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "124",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-2",
+			"onDemandPrice": 0.13105286,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.021108000000000002
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-2",
+			"onDemandPrice": 0.092946,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.015643999999999998
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.015643999999999998
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "t2d-standard-48",
+			"onDemandPrice": 2.2307040000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.375456
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.375456
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "General purpose",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-144",
+			"onDemandPrice": 7.835557680000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.10178
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.10178
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.10178
+				}
+			],
+			"cpusPerVm": 144,
+			"memPerVm": 540,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "144",
+				"instanceTypeCategory": "General purpose",
+				"memory": "540",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-16",
+			"onDemandPrice": 0.58972368,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.12515199999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.12515199999999999
+				}
+			],
+			"cpusPerVm": 16,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "16",
+				"instanceTypeCategory": "General purpose",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "n2-highcpu-32",
+			"onDemandPrice": 1.2618880000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.184736
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.184736
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.184736
+				}
+			],
+			"cpusPerVm": 32,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "32",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "32",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-4",
+			"onDemandPrice": 0.28824400000000006,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.042216000000000004
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.042216000000000004
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 32,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "32",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-144",
+			"onDemandPrice": 10.333169712000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 1.495188
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 1.495188
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.495188
+				}
+			],
+			"cpusPerVm": 144,
+			"memPerVm": 1116,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "144",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "1116",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-standard-4",
+			"onDemandPrice": 0.14743092,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.031287999999999996
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.031287999999999996
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-4",
+			"onDemandPrice": 0.187301456,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.025824
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.025824
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.025824
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 8,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "8",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-192-lssd",
+			"onDemandPrice": 13.777559616000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.993584
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.993584
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.993584
+				}
+			],
+			"cpusPerVm": 192,
+			"memPerVm": 1488,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "192",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "1488",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-4",
+			"onDemandPrice": 0.28703249200000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.041533
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.041533
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.041533
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 31,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "31",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "e2-medium",
+			"onDemandPrice": 0.0608511,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-b",
+					"price": 0.012912
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.012912
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.012912
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "General purpose",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-megamem-64",
+			"onDemandPrice": 7.9331968,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.9923679999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.9923679999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.9923679999999999
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 976,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "976",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-24",
+			"onDemandPrice": 1.7221949520000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.249198
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.249198
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.249198
+				}
+			],
+			"cpusPerVm": 24,
+			"memPerVm": 186,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "24",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "186",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-288",
+			"onDemandPrice": 20.666339424000004,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 2.990376
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 2.990376
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 2.990376
+				}
+			],
+			"cpusPerVm": 288,
+			"memPerVm": 2232,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "288",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "2232",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-192-lssd",
+			"onDemandPrice": 10.44741024,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.4690400000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.4690400000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.4690400000000001
+				}
+			],
+			"cpusPerVm": 192,
+			"memPerVm": 720,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "192",
+				"instanceTypeCategory": "General purpose",
+				"memory": "720",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "m3-ultramem-64",
+			"onDemandPrice": 13.4140224,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.658976
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.658976
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.658976
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 1952,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1952",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-8",
+			"onDemandPrice": 0.5764880000000001,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.08443200000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.08443200000000001
+				}
+			],
+			"cpusPerVm": 8,
+			"memPerVm": 64,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "8",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "64",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-2",
+			"onDemandPrice": 0.125386,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-c",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-a",
+					"price": 0.021108000000000002
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.021108000000000002
+				}
+			],
+			"cpusPerVm": 2,
+			"memPerVm": 16,
+			"gpusPerVm": 0,
+			"ntwPerf": "4 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "2",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "16",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-128",
+			"onDemandPrice": 5.948544,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 1.0012159999999999
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 1.0012159999999999
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 1.0012159999999999
+				}
+			],
+			"cpusPerVm": 128,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "128",
+				"instanceTypeCategory": "General purpose",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-288",
+			"onDemandPrice": 15.671115360000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 2.20356
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 2.20356
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 2.20356
+				}
+			],
+			"cpusPerVm": 288,
+			"memPerVm": 1080,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "288",
+				"instanceTypeCategory": "General purpose",
+				"memory": "1080",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2d-standard-80",
+			"onDemandPrice": 3.7178400000000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.62576
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.62576
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.62576
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 320,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "General purpose",
+				"memory": "320",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n4-highmem-64",
+			"onDemandPrice": 4.19369152,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.6754560000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.6754560000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.6754560000000001
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "c4-highcpu-96",
+			"onDemandPrice": 4.495234944,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.619776
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.619776
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.619776
+				}
+			],
+			"cpusPerVm": 96,
+			"memPerVm": 192,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "96",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "192",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "c4-highmem-48-lssd",
+			"onDemandPrice": 3.4443899040000003,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.498396
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.498396
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.498396
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 372,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "372",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Compute optimized",
+			"type": "e2-highcpu-4",
+			"onDemandPrice": 0.10883784,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.023092
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.023092
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.023092
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 4,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "Compute optimized",
+				"memory": "4",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2-highmem-48",
+			"onDemandPrice": 3.4589280000000002,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.506592
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.506592
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.506592
+				}
+			],
+			"cpusPerVm": 48,
+			"memPerVm": 384,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "48",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "384",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "n2-standard-80",
+			"onDemandPrice": 4.27336,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.62576
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.62576
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.62576
+				}
+			],
+			"cpusPerVm": 80,
+			"memPerVm": 320,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "80",
+				"instanceTypeCategory": "General purpose",
+				"memory": "320",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "Memory optimized",
+			"type": "n2d-highmem-64",
+			"onDemandPrice": 4.012352,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.6754560000000001
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.6754560000000001
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.6754560000000001
+				}
+			],
+			"cpusPerVm": 64,
+			"memPerVm": 512,
+			"gpusPerVm": 0,
+			"ntwPerf": "16 Gbit/s",
+			"ntwPerfCategory": "extra",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "64",
+				"instanceTypeCategory": "Memory optimized",
+				"memory": "512",
+				"networkPerfCategory": "extra"
+			},
+			"currentGen": false
+		},
+		{
+			"category": "General purpose",
+			"type": "c4-standard-4-lssd",
+			"onDemandPrice": 0.21765438,
+			"spotPrice": [
+				{
+					"zone": "africa-south1-a",
+					"price": 0.030605
+				},
+				{
+					"zone": "africa-south1-b",
+					"price": 0.030605
+				},
+				{
+					"zone": "africa-south1-c",
+					"price": 0.030605
+				}
+			],
+			"cpusPerVm": 4,
+			"memPerVm": 15,
+			"gpusPerVm": 0,
+			"ntwPerf": "8 Gbit/s",
+			"ntwPerfCategory": "medium",
+			"zones": [
+				"africa-south1-a",
+				"africa-south1-b",
+				"africa-south1-c"
+			],
+			"attributes": {
+				"cpu": "4",
+				"instanceTypeCategory": "General purpose",
+				"memory": "15",
+				"networkPerfCategory": "medium"
+			},
+			"currentGen": false
+		}
+	]
+}

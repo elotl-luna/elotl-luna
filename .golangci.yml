@@ -1,0 +1,55 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+version: "2"
+run:
+  issues-exit-code: 1
+  tests: true
+output:
+  formats:
+    text:
+      path: stdout
+linters:
+  enable:
+    - copyloopvar
+    - cyclop
+    - gocritic
+    - makezero
+    - prealloc
+    - promlinter
+    - wastedassign
+  settings:
+    cyclop:
+      max-complexity: 15
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    paths:
+      - pkg/cloudprovider/aws/instance_types_data.go
+      - pkg/cloudprovider/gcp/machine_types_data.go
+      - pkg/cloudprovider/oci/vmshapes_data.go
+      - pkg/cloudprovider/aws/data
+      - pkg/cloudprovider/gcp/data
+      - pkg/cloudprovider/oci/data
+      - third_party$
+      - builtin$
+      - examples$
+formatters:
+  enable:
+    - goimports
+  exclusions:
+    generated: lax
+    paths:
+      - pkg/cloudprovider/aws/instance_types_data.go
+      - pkg/cloudprovider/gcp/machine_types_data.go
+      - pkg/cloudprovider/oci/vmshapes_data.go
+      - pkg/cloudprovider/aws/data
+      - pkg/cloudprovider/gcp/data
+      - pkg/cloudprovider/oci/data
+      - third_party$
+      - builtin$
+      - examples$

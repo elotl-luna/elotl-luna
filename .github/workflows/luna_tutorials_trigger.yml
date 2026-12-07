@@ -1,0 +1,80 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Luna Tutorials trigger
+on:
+    issue_comment:
+        types: [created]
+permissions:
+  contents: read
+
+jobs:
+    trigger:
+        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'tutorials luna') }}
+        runs-on: ubuntu-latest
+        # pull-requests: write lets the trigger action react to the comment.
+        permissions:
+            contents: read
+            pull-requests: write
+        outputs:
+            ref: ${{ fromJson(steps.request.outputs.data).head.sha }}
+        steps:
+            - name: Require write access
+              # Comment-triggered runs get cloud credentials, so only people
+              # with write access to this repo may start them.
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+                  COMMENTER: ${{ github.event.comment.user.login }}
+              run: |
+                  perm=$(gh api "repos/${{ github.repository }}/collaborators/${COMMENTER}/permission" --jq .permission)
+                  case "$perm" in
+                    admin|maintain|write) echo "${COMMENTER} has ${perm} access" ;;
+                    *) echo "::error::${COMMENTER} has '${perm}' access; write access is required to trigger this workflow"; exit 1 ;;
+                  esac
+            - uses: khan/pull-request-comment-trigger@edab8d9ba7759221187ef7120592a6fbfada0d18 # v1.1.0
+              id: check
+              with:
+                trigger: 'tutorials luna'
+                reaction: rocket
+              env:
+                  GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+            - name: Github API Request
+              if: steps.check.outputs.triggered == 'true'
+              id: request
+              uses: octokit/request-action@02f5e7c637a73a3b12ed81015fa7fb5f11cc5d7d # v2.x
+              with:
+                  route: ${{ github.event.issue.pull_request.url }}
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              if: steps.check.outputs.triggered == 'true'
+              with:
+                  fetch-depth: '0'
+                  ref: ${{ fromJson(steps.request.outputs.data).head.sha }}
+    call_luna_tutorials:
+        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'tutorials luna') }}
+        needs: [trigger]
+        # The called workflow logs in to the clouds with OIDC.
+        permissions:
+            contents: read
+            id-token: write
+        uses: ./.github/workflows/luna_tutorials.yml
+        with:
+            ref: ${{ needs.trigger.outputs.ref }}
+            # Only GKE tutorials are implemented.
+            cloud: gcp
+        secrets: inherit
+    post_result_to_pr:
+        if: ${{ always() && github.event.issue.pull_request && contains(github.event.comment.body, 'tutorials luna') }}
+        needs: ["trigger", "call_luna_tutorials"]
+        permissions:
+            pull-requests: write
+        runs-on: ubuntu-latest
+        steps:
+          - uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3.12.0
+            with:
+                issue: ${{ github.event.issue.number }}
+                allow-repeats: true
+                message: |
+                    BUILD: ${{ needs.call_luna_tutorials.outputs.build_job_status }}
+                    GCP tutorials: ${{ needs.call_luna_tutorials.outputs.gcp_tutorials_job_status }}

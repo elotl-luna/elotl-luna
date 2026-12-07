@@ -1,0 +1,57 @@
+{{- /*
+Copyright The Luna Authors
+SPDX-License-Identifier: Apache-2.0
+*/ -}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "luna.webhookFullname" . }}
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}
+spec:
+  ports:
+    - port: {{ .Values.webhookPort }}
+      name: webhook
+  selector:
+    app.kubernetes.io/name: {{ include "luna.webhookFullname" . }}
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: {{ .Values.webhookConfigPrefix }}-{{ include "luna.webhookFullname" . }}
+{{- if not .Values.webhook.caBundle }}
+  annotations:
+    cert-manager.io/inject-ca-from: {{ .Release.Namespace }}/{{ include "luna.webhookFullname" . }}-selfsigned-cert
+{{- end }}
+webhooks:
+  - name: nodeassigner.{{ include "luna.labelDomain" . }}
+    clientConfig:
+{{- if .Values.webhook.caBundle }}
+      caBundle: {{ .Values.webhook.caBundle }}
+{{- end }}
+      service:
+        name: {{ include "luna.webhookFullname" . }}
+        path: /mutate
+        port: {{ .Values.webhookPort }}
+        namespace: {{ .Release.Namespace }}
+    sideEffects: None
+    admissionReviewVersions: ["v1"]
+    failurePolicy: {{ .Values.webhook.failurePolicy | default "Ignore" }}
+    objectSelector:
+{{- if .Values.webhook.objectSelector }}
+{{ .Values.webhook.objectSelector | toYaml | indent 6 }}
+{{- else }}
+      matchExpressions:
+        - key: app.kubernetes.io/component
+          operator: NotIn
+          values:
+            - "luna-webhook"
+            - "luna-manager"
+{{- end }}
+    rules:
+      - operations: [ "CREATE" ]
+        apiGroups: [""]
+        apiVersions: ["v1"]
+        resources: ["pods"]

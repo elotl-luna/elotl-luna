@@ -1,0 +1,79 @@
+[
+    {
+        "Shape": "VM.Standard2.1",
+        "OCPU": 1,
+        "Memory": 15,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "1 Gbps",
+        "Max VNICs Total: Linux": 2,
+        "Max VNICs Total: Windows": 2,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X7"
+    },
+    {
+        "Shape": "VM.Standard2.2",
+        "OCPU": 2,
+        "Memory": 30,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "2 Gbps",
+        "Max VNICs Total: Linux": 2,
+        "Max VNICs Total: Windows": 2,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X7"
+    },
+    {
+        "Shape": "VM.Standard2.4",
+        "OCPU": 4,
+        "Memory": 60,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "4.1 Gbps",
+        "Max VNICs Total: Linux": 4,
+        "Max VNICs Total: Windows": 4,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X7"
+    },
+    {
+        "Shape": "VM.Standard2.8",
+        "OCPU": 8,
+        "Memory": 120,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "8.2 Gbps",
+        "Max VNICs Total: Linux": 8,
+        "Max VNICs Total: Windows": 8,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X7"
+    },
+    {
+        "Shape": "VM.Standard2.16",
+        "OCPU": 16,
+        "Memory": 240,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "16.4 Gbps",
+        "Max VNICs Total: Linux": 16,
+        "Max VNICs Total: Windows": 16,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X7"
+    },
+    {
+        "Shape": "VM.Standard2.24",
+        "OCPU": 24,
+        "Memory": 320,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "24.6 Gbps",
+        "Max VNICs Total: Linux": 24,
+        "Max VNICs Total: Windows": 24,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine Standard - X7"
+    },
+    {
+        "Shape": "VM.Standard.E2.1.Micro",
+        "OCPU": 1,
+        "Memory": 1,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "480 Mbps",
+        "Max VNICs Total: Linux": 1,
+        "Max VNICs Total: Windows": null,
+        "Processor": "AMD",
+        "Series": "Compute - Virtual Machine Standard - E2 Micro - Free"
+    }
+]

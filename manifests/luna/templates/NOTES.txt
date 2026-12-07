@@ -1,0 +1,8 @@
+{{- /*
+Post-install notes with deprecation warning.
+*/ -}}
+{{- if and (not .Values.binSelectNodeTypeFamilyExclusions) .Values.binSelectInstanceFamilyExclusions -}}
+WARNING: Deprecated value binSelectInstanceFamilyExclusions={{ .Values.binSelectInstanceFamilyExclusions }} is in use.
+Please migrate to binSelectNodeTypeFamilyExclusions in your values.yaml or --set override during re-install or upgrade.
+
+{{- end -}}

@@ -1,0 +1,62 @@
+# syntax=docker/dockerfile:1.4
+
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+FROM golang:1.26@sha256:4165ee6bf3b7811fd7b40373290405c83d0167dcb87ee5f29c427cdcef45ff8f as base
+
+# Move to working directory /build
+WORKDIR /build
+
+# Copy and download dependency using go mod
+COPY go.* .
+RUN go mod download
+
+# Tool used to collect third-party license and NOTICE files
+RUN go install github.com/google/go-licenses/v2@v2.0.1
+
+FROM base as builder
+ARG MAKE_TARGET
+
+# Move to working directory /build
+WORKDIR /build
+
+COPY --link . .
+
+# Run test & build binary
+RUN --mount=type=cache,target=/root/.cache/go-build \
+  make clean ${MAKE_TARGET} third-party-licenses
+
+FROM ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
+ARG BIN_NAME
+ENV BIN_NAME=${BIN_NAME}
+ARG DEBIAN_FRONTEND=noninteractive
+
+RUN rm -f /etc/apt/apt.conf.d/docker-clean
+RUN --mount=type=cache,target=/var/cache/apt apt-get update -y && \
+        apt-get upgrade -y && \
+        apt-get install -y ca-certificates iptables curl \
+        && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /build/${BIN_NAME} .
+
+# Create a new user with a specific UID
+RUN useradd -u 10001 -m atlas
+
+# Copy the binary and set permissions
+COPY --from=builder /build/${BIN_NAME} /usr/local/bin/${BIN_NAME}
+RUN chmod 755 /usr/local/bin/${BIN_NAME}
+
+# Luna LICENSE and NOTICE, plus third-party license and NOTICE files for
+# dependencies in the binary
+COPY --from=builder /build/LICENSE /licenses/LICENSE
+COPY --from=builder /build/NOTICE /licenses/NOTICE
+COPY --from=builder /build/third_party_licenses /licenses/third_party
+
+RUN mkdir -m 755 /logs
+RUN chown atlas:atlas /logs
+
+# Switch to the new user
+USER atlas
+
+ENTRYPOINT /${BIN_NAME} "$0" "$@"

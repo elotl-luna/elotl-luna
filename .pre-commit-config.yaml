@@ -1,0 +1,11 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# Optional local hooks, run by https://pre-commit.com:
+#   pip install pre-commit && pre-commit install
+# CI runs the same secret scan (make secret-scan) on every pull request.
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: 39947b0b0d3f1829438000819c1ba9dbeb023a89 # frozen: v8.18.3
+    hooks:
+      - id: gitleaks

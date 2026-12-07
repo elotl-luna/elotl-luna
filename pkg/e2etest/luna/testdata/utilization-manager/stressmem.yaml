@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mem-stress-deployment
+  labels:
+    app: mem-stress
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mem-stress
+  template:
+    metadata:
+      labels:
+        app: mem-stress
+        elotl-luna: "true"
+    spec:
+      containers:
+        - name: stress-ng
+          image: docker.io/litmuschaos/stress-ng:latest
+          args:
+            - "--vm"
+            - "1" # Run 1 VM stress worker
+            - "--vm-bytes"
+            - "40%" # Use 40% of memory
+            - "-t"
+            - "600s" # Run for 600 seconds (10 minutes)

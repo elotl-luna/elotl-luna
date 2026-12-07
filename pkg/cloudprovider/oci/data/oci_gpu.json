@@ -1,0 +1,74 @@
+[
+    {
+        "Shape": "VM.GPU2.1",
+        "OCPU": 12,
+        "Memory": 72,
+        "GPU": 1,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "8 Gbps",
+        "Max VNICs Total: Linux": 12,
+        "Max VNICs Total: Windows": 12,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine GPU - X7 - NVIDIA Tesla P100"
+    },
+    {
+        "Shape": "VM.GPU3.1",
+        "OCPU": 6,
+        "Memory": 90,
+        "GPU": 1,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "4 Gbps",
+        "Max VNICs Total: Linux": 6,
+        "Max VNICs Total: Windows": 6,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine GPU - X7 - NVIDIA Tesla V100"
+    },
+    {
+        "Shape": "VM.GPU3.2",
+        "OCPU": 12,
+        "GPU": 2,
+        "Memory": 180,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "8 Gbps",
+        "Max VNICs Total: Linux": 12,
+        "Max VNICs Total: Windows": 12,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine GPU - X7 - NVIDIA Tesla V100"
+    },
+    {
+        "Shape": "VM.GPU3.4",
+        "OCPU": 24,
+        "GPU": 4,
+        "Memory": 360,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "24.6 Gbps",
+        "Max VNICs Total: Linux": 24,
+        "Max VNICs Total: Windows": 24,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine GPU - X7 - NVIDIA Tesla V100"
+    },
+    {
+        "Shape": "VM.GPU.A10.1",
+        "OCPU": 15,
+        "GPU": 1,
+        "Memory": 240,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "24 Gbps",
+        "Max VNICs Total: Linux": 15,
+        "Max VNICs Total: Windows": 15,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine GPU - X9 - NVIDIA A10"
+    },
+    {
+        "Shape": "VM.GPU.A10.2",
+        "OCPU": 30,
+        "GPU": 2,
+        "Memory": 480,
+        "Local Disk (TB)": "Block storage only",
+        "Max Network Bandwidth": "48 Gbps",
+        "Max VNICs Total: Linux": 24,
+        "Max VNICs Total: Windows": 24,
+        "Processor": "Intel",
+        "Series": "Compute - Virtual Machine GPU - X9 - NVIDIA A10"
+    }
+]

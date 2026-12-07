@@ -1,0 +1,75 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+name: Build and release Luna artifacts
+
+on:
+  push:
+    tags:
+      - luna-v*
+  workflow_dispatch:
+    inputs:
+      tags:
+        description: 'Tags'
+
+permissions:
+  contents: read
+
+jobs:
+
+  release-images-and-helm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        fetch-depth: '0'
+    - run: git fetch origin +refs/tags/*:refs/tags/*
+
+    - name: Set up Docker
+      uses: ./.github/actions/setup-docker
+      with:
+        docker-username: ${{ secrets.DOCKER_USERNAME }}
+        docker-password: ${{ secrets.DOCKER_PASSWORD }}
+
+    - name: Build
+      run: |
+        git tag
+        make luna-images
+
+    - name: Push images
+      run: make release-luna-images
+
+    - name: Package luna artifacts
+      env:
+        DOCKER_PULL_USERNAME: ${{ secrets.DOCKER_PULL_USERNAME }}
+        DOCKER_PULL_PASSWORD: ${{ secrets.DOCKER_PULL_PASSWORD }}
+      run: |
+        if [ -z "$DOCKER_PULL_USERNAME" ] || [ -z "$DOCKER_PULL_PASSWORD" ]; then
+          echo "::error::DOCKER_PULL_USERNAME/DOCKER_PULL_PASSWORD secrets are not set"
+          exit 1
+        fi
+        make package-luna
+
+    - name: Set previous tag for release candidate
+      if: ${{ contains(github.ref_name, '-rc') }}
+      run: |
+        PREVIOUS_TAG=$(git tag --sort=-creatordate | grep -o 'luna-v[0-9]*\.[0-9]*\.[0-9]*$' | xargs | awk '{print $1}')
+        echo "previous_luna_tag=$PREVIOUS_TAG" >> "$GITHUB_ENV"
+
+    - name: Set previous tag for release
+      if: ${{ !contains(github.ref_name, '-rc') }}
+      run: |
+        PREVIOUS_TAG=$(git tag --sort=-creatordate | grep -o 'luna-v[0-9]*\.[0-9]*\.[0-9]*$' | xargs | awk '{print $2}')
+        echo "previous_luna_tag=$PREVIOUS_TAG" >> "$GITHUB_ENV"
+
+    - run: |
+        echo "previous tag ${{ env.previous_luna_tag }}"
+        echo "current tag ${{ github.ref }}"
+        echo "current ref_name ${{ github.ref_name }}"
+        gh release create ${{ github.ref }} --notes-start-tag=${{ env.previous_luna_tag }} --generate-notes
+        gh release upload ${{ github.ref_name }} ${{ github.ref_name }}.tar.gz
+      name: Create Luna release and upload artifacts
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,0 +1,29 @@
+#!/bin/sh
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+
+set -ex
+
+export AWS_REGION="$CLUSTER_REGION"
+
+(
+    kubectl delete namespace cert-manager --ignore-not-found=true # for test to exercise cert-manager install and use
+    cd deploy/eks
+    ./deploy.sh \
+        --name "$CLUSTER_NAME" \
+        --region "$AWS_REGION" \
+        --namespace $LUNA_CLUSTER_NAMESPACE \
+        --helm-release-name $LUNA_RELEASE_NAME \
+        --additional-helm-values "--debug \
+        --set imageRepo=$LUNA_MANAGER_REPO \
+        --set webhookRepo=$LUNA_WEBHOOK_REPO \
+        --set imagePullSecretName=dockerhub \
+        --set nodeTags.testTag=setup-$LUNA_CLUSTER_NAMESPACE \
+        --set fullnameOverride=$LUNA_RELEASE_NAME \
+        --set loggingVerbosity=3 \
+        --set telemetry=false \
+        --set webhook.replicas=1 \
+        --wait \
+        --timeout=5m"
+)

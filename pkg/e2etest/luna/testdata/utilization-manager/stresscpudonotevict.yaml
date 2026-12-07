@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-stress-deployment
+  labels:
+    app: cpu-stress
+    luna-e2e-test: "true"
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: cpu-stress
+  template:
+    metadata:
+      labels:
+        app: cpu-stress
+        luna-e2e-test: "true"
+      annotations:
+        pod.elotl.co/do-not-evict: "true"
+    spec:
+      containers:
+        - name: stress-ng
+          image: docker.io/litmuschaos/stress-ng:latest
+          args:
+            - "--cpu"
+            - "2" # Run 2 CPU stress workers
+            - "-t"
+            - "600s" # Run for 600 seconds (10 minutes)

@@ -1,0 +1,8 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/elotl-luna/elotl-luna/blob/main/SECURITY.md
+    about: Please report security issues privately, as described in SECURITY.md.

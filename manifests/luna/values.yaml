@@ -1,0 +1,427 @@
+# Copyright The Luna Authors
+# SPDX-License-Identifier: Apache-2.0
+
+# Annotations to add to the luna-manager and luna-webhook deployments and pods
+annotations: {}
+# Tolerations to add to the luna-manager and luna-webhook pods
+tolerations: []
+# Affinity to add to the luna-manager and luna-webhook pods
+affinity: {}
+
+# Webhook port number
+webhookPort: &webhookPort 8443
+# Prefix for the Luna mutating webhook configuration's name
+webhookConfigPrefix: "04999"
+
+# How often the Luna main loop runs
+loopPeriod: 10s
+clusterID: invalid-cluster-id
+# Select the labels from daemon sets that will run on the Luna nodes.
+daemonSetSelector:
+# Comma-separated list of names of daemon sets to exclude from those Luna assumes may be active on newly added nodes.
+daemonSetExclude:
+# If true, Luna assumes a daemon set that currently has a Desired count of 0 will not be active on newly added nodes.
+daemonSetExcludeDesired0: false
+# Age of the pod to be considered for scaling up nodes
+newPodScaleUpDelay: 10s
+# Time to allow for new node to be added and pending pod to be placed before considering scale up expired
+scaleUpTimeout: 10m
+# Maximum number of time(s) a pod will be retried before it is considered "failed".
+# Set to a negative value for unlimited retries.
+maxPodRetries: 3
+# Time for pod to be pending after its new node was added before pod's placement should be retried.
+podRetryPeriod: 5m
+# Node architecture(s) to consider. Can be either:
+# "amd64", "arm64", "amd64|arm64", "arm64|amd64", or "amd64+arm64"
+nodeArchitecture: amd64
+# Whether to consider pods with bound PVC
+placeBoundPVC: false
+# Whether to consider pods with existing node selector(s)
+placeNodeSelector: false
+# List of comma-separated names of namespaces whose pods should be excluded from Luna management
+namespacesExclude: [kube-system]
+# Reuse nodes for similar bin-select placed pods
+reuseBinSelectNodes: true
+# The port number Luna manager and webhook will expose their prometheus metrics
+prometheusListenPort: &prometheusListenPort 9090
+cloudProvider: aws
+# Maximum total GPUs Luna will run in the cluster, counting GPUs on running
+# nodes and on nodes it is currently adding. When a pod request would exceed
+# this limit Luna stops scaling GPU nodes and emits a NodeAddRequestWarning
+# event on the affected pods. Increase this value to allow more GPU nodes.
+clusterGPULimit: 10
+# Set to number of GPU time-slices for Nvidia GPUs in cluster; default is 1
+nvidiaGPUTimeSlices: 1
+# Labels to add to the Kubernetes node object
+nodeLabels: {}
+# List of comma separated key value pairs: key1=value1,key2=value2
+nodeTags: {}
+# List of comma separated string of taint values: key1=value1:NoSchedule,key2=value2:NoExecute
+nodeTaints: []
+# Estimate of spot price ratio to on-demand price.  Default is 0.5, chosen in light of the following cloud vendor spot pricing:
+# OCI: 0.5 is accurate; preemptible instances are a fixed 50% of the on-demand price. https://docs.oracle.com/en-us/iaas/Content/Compute/Concepts/preemptible.htm#howitworks__billing
+# GCP: 0.5 is reliably conservative; spot/pre-emptible instances have a minimum of 60% off guarantee https://cloud.google.com/spot-vms/pricing.
+# AWS: 0.5 is reasonably conservative, below the median percentage reported at https://aws.amazon.com/ec2/spot/instance-advisor/.
+# Azure: 0.5 is reasonably conservative, given the percentages reported at https://azure.microsoft.com/en-us/pricing/spot-advisor/.
+spotPriceRatioEstimate: 0.5
+# Discount to apply to the on-demand nodes pricing.
+onDemandPriceDiscountPercent:
+# Discount to apply to the spot nodes pricing. Note that this discount is
+# calculated from the full-price of the on-demand nodes.
+spotPriceDiscountPercent:
+
+# Labels designating pods to be considered by Luna
+labels: "elotl-luna=true"
+# Annotations designating pods to be considered by Luna, can be used in addition to or instead of labels
+podAnnotations:
+# Given pending pods that have labels or annotations designating that they be considered by Luna, if pendingPodReasonRegexp is empty,
+# Luna considers all those pending pods; if pendingPodReasonRegexp is set, Luna only considers those pending pods that match the regexp.
+pendingPodReasonRegexp:
+# For pods not considered by Luna, whether to set the node selector to exclude Luna nodes or to skip that setting
+skipIgnoredPods: false
+# 0 critical, 1 important, 2 informational, 3 debug
+loggingVerbosity: 2
+
+# If not set or if set to 0, use the cloud default.
+# Can be overridden with binSelectMaxPodsPerNode or binPackingMaxPodsPerNode.
+maxPodsPerNode:
+nodeTypeRegexp:
+# Either "on-demand"; "spot"; or "spot,on-demand"
+nodePricing:
+
+# If the pod’s requirements are at or above any of these values, a dedicated
+# node will be created for it.
+binSelectPodCpuThreshold: "2.0"
+binSelectPodMemoryThreshold: "2Gi"
+binSelectPodGPUThreshold: "1"
+# If not set, use the default from maxPodsPerNode. If set to 0, use the cloud default.
+binSelectMaxPodsPerNode:
+# Either "on-demand"; "spot"; or "spot,on-demand"
+binSelectNodePricing:
+binSelectNodeTypeRegexp:
+binSelectNodeTypeFamilyInclusions: []
+# List of instance families to exclude from bin-select node type selection
+binSelectNodeTypeFamilyExclusions: []
+
+# Requirements for the node that will run the bin-packed pods
+binPackingNodeCpu: "4"
+binPackingNodeMemory: "8Gi"
+binPackingNodeGPU: "0"
+# Minimum number pods the node type must support
+binPackingNodeMinPodCount: 4
+# Minimum number of bin packed nodes. The nodes will be started immediately
+# and will stay online even if no pods are running on them.
+binPackingMinimumNodeCount: 0
+# Either "on-demand"; "spot"; or "spot,on-demand"
+binPackingNodePricing:
+binPackingNodeTypeRegexp:
+binPackingNodeTypeFamilyInclusions: []
+binPackingNodeTypeFamilyExclusions: []
+# If not set, use the default from maxPodsPerNode. If set to 0, use the cloud default.
+binPackingMaxPodsPerNode:
+# If current bin-packing node pool config meets all selection constraints, do not update only to change node type
+binPackingKeepNodeType: true
+
+backoffDurations:
+  # Duration of Luna backoff from choosing node type + pricing combo after capacity reported out
+  capacityOutBackoff: 10m
+  # Duration of Luna backoff from choosing node type + pricing combo after quota reported out
+  quotaOutBackoff: 1h
+  # Duration of Luna backoff from choosing node type + pricing combo after scale up duration exceeded scaleUpTimeout
+  scaleUpTimeoutBackoff: 45m
+  # Duration of Luna backoff from scaling nodepool after nodepool scale up encountered incompatible operation
+  nodepoolIncompatOpBackoff: 30m
+  # Duration of Luna backoff from scaling operations after scale up encountered too many concurrent operations
+  tooManyOpsBackoff: 2m
+  # Duration of Luna backoff from choosing subnet after free addresses reported out
+  freeAddressesOutBackoff: 10m
+
+manageHighUtilization:
+  # If enabled, manage bin-packing nodes w/high CPU or memory utilization, per metrics server usage data, running every loopPeriod:
+  #  If node CPU utilization >= yellowCPU or node memory utilization >= yellowMemory, add taint to block more incoming pods.
+  #  If node CPU utilization >= redCPU or node memory utilization >= redMemory, consider pod eviction to reduce utilization.
+  #  If node CPU utilization < greenCPU and node memory utilization < greenMemory and node has high-utilization taint, remove taint.
+  # Use when Luna-managed pods have no resource settings or have settings that are much lower than actual usage.
+  # Note: set scaleDown.binPackNodeUtilizationThreshold to 0.0 to avoid node scale-down decision based on no/low resource settings.
+  enabled: false
+  redCPU: 80
+  yellowCPU: 60
+  greenCPU: 10
+  redMemory: 85
+  yellowMemory: 65
+  greenMemory: 15
+  loopPeriod: 120s
+
+gcp:
+  # In case of Zonal GCP cluster 'zone' and in case of Regional GCP cluster 'region' should be passed
+  clusterLocation:
+  # GCP project ID where the cluster resides. If not set, Luna auto-discovers
+  # the project by searching accessible projects. Auto-discovery requires the
+  # resourcemanager.projects.list permission. Set this if the service account
+  # lacks that permission or to speed up startup.
+  projectId:
+  serviceAccount:
+  imageType:
+  # Disk type for nodes; choices: pd-standard/-ssd/-balanced/-extreme, hyperdisk-balanced/-extreme/-ml/-throughput
+  diskType:
+  # Disk size for nodes. If set must be over 10.
+  diskSizeGb:
+  # Email of service account to be used by Luna node VMs; if not set, default service account used
+  nodeServiceAccount:
+  networkTags: []
+  gceInstanceMetadata: {}
+
+  # Specific to multi-zone gke clusters.
+  # If binPackingZoneSpread is enabled, Luna supports zone spread on bin packed pods and allocates at least
+  #  one bp node per zone so that kube-scheduler has visibility into all zones.  If binPackingZoneSpread is
+  #  not enabled, Luna does not support zone spread on bp pods.
+  # If binPackingZoneAffinity is enabled, Luna supports zone affinity on bin packed pods and ensures that
+  #  bin-pack scale-up can operate on all cluster zones.  If binPackingZoneAffinity is disabled, Luna does not
+  #  support zone affinity on bp pods and does not ensure bin-pack scale-up can operate on all cluster zones.
+  binPackingZoneSpread: false
+  binPackingZoneAffinity: false
+
+  # Node management services for the node pool.
+  # https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/NodeManagement
+  autoUpgrade: true
+  autoRepair: true
+
+  # Shielded Instance options.
+  # https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/ShieldedInstanceConfig
+  enableSecureBoot: false
+  enableIntegrityMonitoring: false
+
+  # Kubernetes version to run on the nodes.
+  # https://cloud.google.com/kubernetes-engine/versioning#specifying_node_version
+  version:
+
+  # The set of Google API scopes to be made available on all of the
+  # node VMs under the "default" service account.
+  oauthScopes: []
+
+  # Resource labels to add to node object
+  resourceLabels: {}
+
+  # Parameters that can be configured on Linux nodes.
+  # https://cloud.google.com/kubernetes-engine/docs/reference/rest/v1/LinuxNodeConfig
+  linuxNodeConfig: null
+
+  # Local disk configuration options
+  # https://cloud.google.com/compute/docs/disks/local-ssd
+  #
+  # The supported values are listed here:
+  # https://cloud.google.com/compute/docs/disks/local-ssd#lssd_disk_options
+  #
+  # These options are exclusive. Only one of them can be set.
+  # Ensure that the selected value is valid for the selected node type(s).
+  localSsdCount:
+  localNvmeSsdBlockConfig:
+      # 0 means use the default
+      localSsdCount: 0
+  ephemeralStorageLocalSsdConfig:
+      # 0 means use the default
+      localSsdCount: 0
+
+  # Minimum Cpu Platform for nodepools
+  # https://cloud.google.com/compute/docs/instances/specify-min-cpu-platform
+  minCpuPlatform:
+
+aws:
+  nodeInstanceProfile:
+  lunaManagerRoleArn:
+  # Set to customize disk settings for your EKS nodes.
+  blockDeviceMappings:
+  # AWS SSM is a data store that lets us query the latest EKS images’ ID
+  imageSsmQueryGeneric:
+  imageSsmQueryGenericArm:
+  imageSsmQueryGpu:
+  imageSsmQueryGpuArm:
+  # ID of the EC2 images to use. These options override the imageSsmQuery* options above.
+  amiIdGeneric:
+  amiIdGenericArm:
+  amiIdGpu:
+  amiIdGpuArm:
+  # Default is false; set to true if images selected by imageSsmQuery* or by amiId* are bottlerocket type.
+  isBottlerocketImage: false
+  # if isBottlerocketImage is true, must set to user-data.toml as described in bottlerocket QUICKSTART-EKS.md
+  # (see Luna doc and/or https://github.com/bottlerocket-os/bottlerocket/blob/develop/QUICKSTART-EKS.md#kubernetes-cluster-info);
+  # else, can optionally be set to commands to be executed after the EKS node has been bootstraped.
+  userData:
+  # Change how the node's user data is generated. Either "", "EKS", "BottleRocket", or "Template".
+  userDataType:
+  # Metadata to pass to the EC2 instances
+  # String representing a JSON document: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_InstanceMetadataOptionsRequest.html
+  metaData:
+  spotSqsQueueName:
+  spotEventsLoopPeriod: 30s
+  # Set if any bin packed pods will use zone spread -> Luna will allocate bp nodes per zone so kube-scheduler sees all zones
+  binPackingZoneSpread: false
+  # AWS region of the cluster
+  clusterLocation:
+  # Subnets IDs to use. When empty, it queries the EKS cluster for a list of subnets.
+  subnets:
+  # Security Group IDs to use for the nodes. When empty, Luna queries the
+  # security groups tagged with `elotl.co/nodeless-cluster/name=<cluster name>`
+  securityGroups:
+  # Security Group Tag Selector - A security group with this tag key-value pair will be used
+  # for the nodes. When empty, Luna queries security groups tagged with the default
+  # tag key-value pair: `elotl.co/nodeless-cluster/name=<cluster name>`
+  securityGroupSelector:
+    tagKey:
+    tagValue:
+  # If true, Luna periodically fetches data from https://spot-bid-advisor.s3.amazonaws.com/spot-advisor-data.json, which is used
+  # to set estimated spot instance prices and to support filtering by maxSpotPriceRatio and maxSpotInterruptBucket described below.
+  useSpotAdvisor: false
+  # Filter spot instances by max 30-day average spot to on-demand price ratio.   Default of 1.0 disables this filter by considering
+  # spot instances even if they are the same price as on-demand.  Only applied if useSpotAdvisor=true.
+  maxSpotPriceRatio: 1.0
+  # Filter spot instances by max 30-day average spot interrupt frequency bucket: 0:"<5%", 1:"5-10%", 2:"10-15%", 3:"15-20%", 4:">20%".
+  # Default of 4 disables this filter by considering spot instances even in the highest bucket.  Only applied if useSpotAdvisor=true.
+  maxSpotInterruptBucket: 4
+  # DisablePqcCurves disables post-quantum cryptography curves in TLS handshakes
+  # to avoid issues with firewalls that have size limitations
+  #
+  # The core problem is the increased TLS ClientHello size introduced by Go's new post-quantum algorithms. Go 1.23: Introduced the experimental 
+  # PQC algorithm (Kyber), making the ClientHello packet size exceed the limit that some older versions of Suricata 
+  # (specifically, Suricata 6.0.9, which AWS Network Firewall used for a time) could handle.
+  # The Fix: Disabling the PQC algorithm in order to shrinks the ClientHello back to a size the firewall can process, allowing the TLS handshake 
+  # and subsequent communication to succeed.
+  # While AWS Network Firewall has been updated to use newer Suricata versions (like 7.0), these specific issues sometimes persist, 
+  # making it necessary to disable PQC algorithm to address compatibility issues with Go applications compiled with newer toolchains.
+  disablePqcCurves: false
+
+azure:
+  clusterLocation:
+  resourceGroupName:
+  subscriptionId:
+  tenantId:
+  clientId:
+  # Service principal client secret. Rendered into a Kubernetes Secret
+  # (not a plain env var); prefer workload identity (managedIdentity) instead.
+  clientSecret:
+  binPackingNodePodSubnet:
+  managedIdentity:
+  # XXX useEphemeralOsDisk is deprecated. Use opportunisticEphemeralDiskSizeGB instead.
+  useEphemeralOsDisk:
+  enableNodePublicIP:
+  # If > 0 and the node can accomodate it, the OS disk on the node will be an ephemeral disk.
+  # Ephemeral disks stored in the VM cache are provided at no additional cost,
+  # whereas managed disks incur charges:
+  # https://learn.microsoft.com/en-us/azure/virtual-machines/ephemeral-os-disks
+  opportunisticEphemeralOSDiskSizeGB:
+  enableUltraSSD:
+  # Either OS or Temporary; default is OS
+  kubeletDiskType:
+  osDiskSizeGB:
+  # Either Managed or Ephemeral. Note that not all node types support Ephemeral OS disk.
+  osDiskType:
+  # Artifact Streaming [preview feature] streams container images from ACR premium tier to AKS
+  # for faster image load https://learn.microsoft.com/en-us/azure/aks/artifact-streaming
+  enableArtifactStreaming:
+
+oci:
+  # If true, instance principal must be configured for Luna use.  For details, see Luna docs and
+  #  https://docs.oracle.com/en-us/iaas/Content/Identity/Tasks/callingservicesfrominstances.htm
+  # If false, configFile and pemFile must be set.
+  useInstancePrincipal: false
+  configFile:
+  pemFile:
+
+scaleDown:
+  # nodes are scaled after being idle for nodeUnneededDuration
+  nodeUnneededDuration: 5m
+  # if true, luna-manager will never delete nodes with pods from kube-system
+  skipNodesWithSystemPods: false
+  # if true, luna-manager will never delete nodes with pods with local storage
+  skipNodesWithLocalStorage: true
+  # if true, luna-manager will skip evicting daemonset pods from nodes removed for scale down
+  skipEvictDaemonSetPods: false
+  # min number of replicas that a replica set should have to allow pod deletion in scale down
+  minReplicaCount: 0
+  # min number of nodes (0 or 1) to keep on in each zone for zone spread support
+  minNodeCountPerZone: 0
+  # Utilization threshold to scale down bin packed nodes.  In this case, utilization is based on pod resource settings.
+  binPackNodeUtilizationThreshold: 0.1
+  # node time to live; if 0, unlimited; if > 0, luna-created node is scaled down when lifetime > nodeTTL.  Note that
+  # if non-zero nodeTTL is less than scaleUpTimeout, it will be set to scaleUpTimeout to prevent wasteful node churn.
+  nodeTTL: 0m
+  # if true, luna manages graceful pod eviction when luna-created node deleted, e.g., by "kubectl delete node", via a node finalizer
+  managedNodeDelete: true
+  # Pod disruption budgets are refreshed on a set period to ensure pod
+  # evictions are up to date.
+  # With a busy control plane, it can take longer to update the PDBs.
+  pdbRefreshPeriod: 10s
+  # annotation added to nodes when they have been drained of non-critical pods for nodeTTL or managedNodeDelete
+  drainedAnnotation:
+    key:  node.elotl.co/drained
+    value: true
+
+serviceAccount:
+  create: true
+  prefix: luna
+
+# Requests and limits for the manager, and webhook pods
+manager:
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+  resources:
+    requests:
+      cpu: 10m
+      memory: 256Mi
+      ephemeral-storage: 500Mi
+    limits:
+      cpu: 250m
+      memory: 1Gi
+      ephemeral-storage: 1Gi
+  networkPolicy:
+    ingress:
+      - ports:
+        - protocol: TCP
+          port: *prometheusListenPort
+    egress: []
+  extraEnv: []
+  leaderElection:
+    enabled: false
+    replicas: 2
+    leaseName: elotl-luna-manager
+    leaseDuration:
+    renewDeadline:
+    retryPeriod:
+
+webhook:
+  replicas: 2
+  caBundle:
+  nodeSelector:
+    kubernetes.io/os: linux
+    kubernetes.io/arch: amd64
+  resources:
+    requests:
+      cpu: 2m
+      memory: 64Mi
+      ephemeral-storage: 500Mi
+    limits:
+      cpu: 250m
+      memory: 1Gi
+      ephemeral-storage: 1Gi
+  networkPolicy:
+    ingress:
+      - ports:
+        - protocol: TCP
+          port: *webhookPort
+        - protocol: TCP
+          port: *prometheusListenPort
+    egress: []
+  extraEnv: []
+
+imageRepo: docker.io/elotl/luna
+webhookRepo: docker.io/elotl/luna-admission-webhook
+# Name of the secret docker credentials used to pull the images
+imagePullSecretName:
+# When true, an OpenTelemetry collector sidecar sends logs from the Luna pods
+# over OTLP/gRPC with TLS to telemetryEndpoint, which must then be set to the
+# host:port of your OTLP receiver. Off by default.
+telemetry: false
+
+pdb:
+  minAvailable: 1

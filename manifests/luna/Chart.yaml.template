@@ -1,0 +1,10 @@
+apiVersion: v2
+name: elotl-luna
+type: application
+version: "$LUNA_VERSION"
+appVersion: "$LUNA_VERSION"
+description: "Luna is an optimizing node autoscaler for Kubernetes cluster"
+maintainers:
+  - name: Elotl Inc.
+    email: support@elotl.co
+    url: "https://www.elotl.co"

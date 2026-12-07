@@ -1,0 +1,22 @@
+{
+  "title": "Luna Manager Custom Role",
+  "description": "Luna custom role with permissions for managing specific compute resources, accessing and updating GKE clusters, and limited service account impersonation",
+  "stage": "GA",
+  "includedPermissions": [
+    "compute.acceleratorTypes.list",
+    "compute.globalOperations.get",
+    "compute.instanceGroupManagers.get",
+    "compute.instanceGroupManagers.update",
+    "compute.instanceGroupManagers.delete",
+    "compute.instances.get",
+    "compute.instanceTemplates.delete",
+    "compute.instanceTemplates.list",
+    "compute.zoneOperations.get",
+    "container.clusters.get",
+    "container.clusters.getCredentials",
+    "container.clusters.update",
+    "container.operations.get",
+    "iam.serviceAccounts.getAccessToken",
+    "iam.serviceAccounts.actAs"
+  ]
+}
