@@ -3,7 +3,7 @@
 # Copyright The Luna Authors
 # SPDX-License-Identifier: Apache-2.0
 
-FROM golang:1.26@sha256:4165ee6bf3b7811fd7b40373290405c83d0167dcb87ee5f29c427cdcef45ff8f as base
+FROM golang:1.27@sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5 as base
 
 # Move to working directory /build
 WORKDIR /build
