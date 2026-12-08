@@ -290,36 +290,67 @@ func ensureLunaIsNotRunningOnNodeManagedByLuna(
 	c client.Client,
 	systestId string,
 ) {
-	sel := labelSelectorFromReleaseName(systestId)
-
-	podList := &v1.PodList{}
-	err := c.List(
-		context.TODO(),
-		podList,
-		&client.ListOptions{
-			LabelSelector: sel,
-			Namespace:     os.Getenv("LUNA_CLUSTER_NAMESPACE"),
-		},
+	// When tests run in parallel, another test's Luna can add a node while
+	// this Luna is being installed. If the node is visible to the scheduler
+	// before its managed-by label is, a Luna pod can land on it even though
+	// the affinity forbids it. The affinity is IgnoredDuringExecution, so the
+	// pod stays there. Delete such pods so the Deployment recreates them,
+	// which the affinity now places correctly. If pods keep landing on
+	// managed nodes, the affinity itself is broken, so fail.
+	const maxRelocations = 3
+	var (
+		sel         = labelSelectorFromReleaseName(systestId)
+		namespace   = os.Getenv("LUNA_CLUSTER_NAMESPACE")
+		relocations = 0
+		lastState   string
 	)
-	require.NoError(t, err, "Listing pods: %s", sel)
-	if len(podList.Items) != 2 {
-		t.Fatalf("bad pod list length got %d expected 2", len(podList.Items))
-	}
-	for _, pod := range podList.Items {
-		podNode := &v1.Node{}
-		err = c.Get(context.TODO(), types.NamespacedName{Name: pod.Spec.NodeName}, podNode)
-		require.NoError(t, err)
-		for key := range podNode.GetLabels() {
-			if luna.NodeManagedByKey == key {
-				t.Fatalf(
-					"Pod %s is running on node %s managed by luna, verify NodeAffinity in luna manifest",
-					pod.GetName(),
-					podNode.GetName(),
-				)
+	err := wait.PollUntilContextTimeout(context.TODO(), 2*time.Second, 3*time.Minute, true, func(ctx context.Context) (bool, error) {
+		podList := &v1.PodList{}
+		if err := c.List(ctx, podList, &client.ListOptions{LabelSelector: sel, Namespace: namespace}); err != nil {
+			return false, fmt.Errorf("listing pods %s: %w", sel, err)
+		}
+		var pods []v1.Pod
+		for _, pod := range podList.Items {
+			if pod.DeletionTimestamp == nil {
+				pods = append(pods, pod)
 			}
 		}
-	}
-
+		if len(pods) != 2 {
+			lastState = fmt.Sprintf("got %d live pods, expected 2", len(pods))
+			return false, nil
+		}
+		for _, pod := range pods {
+			if pod.Status.Phase != v1.PodRunning || pod.Spec.NodeName == "" {
+				lastState = fmt.Sprintf("pod %s is %s", pod.GetName(), pod.Status.Phase)
+				return false, nil
+			}
+		}
+		allClear := true
+		for _, pod := range pods {
+			podNode := &v1.Node{}
+			if err := c.Get(ctx, types.NamespacedName{Name: pod.Spec.NodeName}, podNode); err != nil {
+				return false, fmt.Errorf("getting node %s: %w", pod.Spec.NodeName, err)
+			}
+			if _, ok := podNode.GetLabels()[luna.NodeManagedByKey]; !ok {
+				continue
+			}
+			allClear = false
+			relocations++
+			if relocations > maxRelocations {
+				return false, fmt.Errorf(
+					"pod %s is running on node %s managed by luna after %d relocations, verify NodeAffinity in luna manifest",
+					pod.GetName(), podNode.GetName(), maxRelocations,
+				)
+			}
+			t.Logf("Pod %s is running on node %s managed by luna, deleting it so it is rescheduled (%d/%d)",
+				pod.GetName(), podNode.GetName(), relocations, maxRelocations)
+			if err := c.Delete(ctx, &pod); err != nil && !errors.IsNotFound(err) {
+				return false, fmt.Errorf("deleting pod %s: %w", pod.GetName(), err)
+			}
+		}
+		return allClear, nil
+	})
+	require.NoError(t, err, "luna pods not running on non-luna nodes (last state: %s)", lastState)
 }
 
 func setupEc2Client(t *testing.T) *ec2.Client {
