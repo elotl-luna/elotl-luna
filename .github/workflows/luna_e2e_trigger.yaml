@@ -12,7 +12,7 @@ permissions:
 
 jobs:
     trigger:
-        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'test luna') }}
+        if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'test luna') }}
         runs-on: ubuntu-latest
         # pull-requests: write lets the trigger action react to the comment.
         permissions:
@@ -38,6 +38,7 @@ jobs:
               id: check
               with:
                 trigger: 'test luna'
+                prefix_only: 'true'
                 reaction: rocket
               env:
                   GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -63,8 +64,13 @@ jobs:
                   BASE_REPO: ${{ github.repository }}
               run: |
                   set -f
-                  # The first line that starts with "test luna": test luna [<sha>] [with gcp|azure|oci]
-                  line=$(printf '%s\n' "$BODY" | tr -d '\r' | grep -m1 -E '^test luna( |$)' || true)
+                  # Only a comment that starts with "test luna" gets here; its first line is
+                  # test luna [<sha>] [with gcp|azure|oci]
+                  line=$(printf '%s\n' "$BODY" | tr -d '\r' | head -1 | grep -E '^test luna( |$)' || true)
+                  if [ -z "$line" ]; then
+                    echo "::error::Start the comment with 'test luna' on a line of its own, optionally followed by the commit."
+                    exit 1
+                  fi
                   set -- $line
                   [ $# -ge 2 ] && shift 2
                   sha=""
@@ -103,7 +109,7 @@ jobs:
                   fetch-depth: '0'
                   ref: ${{ fromJson(steps.request.outputs.data).head.sha }}
     call_luna_e2e:
-        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'test luna') }}
+        if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'test luna') }}
         needs: [trigger]
         # The called workflow logs in to the clouds with OIDC.
         permissions:
@@ -116,7 +122,7 @@ jobs:
             cloud: ${{ needs.trigger.outputs.cloud }}
         secrets: inherit
     post_result_to_pr:
-        if: ${{ always() && github.event.issue.pull_request && contains(github.event.comment.body, 'test luna') }}
+        if: ${{ always() && github.event.issue.pull_request && startsWith(github.event.comment.body, 'test luna') }}
         needs: ["trigger", "call_luna_e2e"]
         permissions:
             pull-requests: write

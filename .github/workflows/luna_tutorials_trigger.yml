@@ -10,7 +10,7 @@ permissions:
 
 jobs:
     trigger:
-        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'tutorials luna') }}
+        if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'tutorials luna') }}
         runs-on: ubuntu-latest
         # pull-requests: write lets the trigger action react to the comment.
         permissions:
@@ -35,6 +35,7 @@ jobs:
               id: check
               with:
                 trigger: 'tutorials luna'
+                prefix_only: 'true'
                 reaction: rocket
               env:
                   GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -60,8 +61,13 @@ jobs:
                   BASE_REPO: ${{ github.repository }}
               run: |
                   set -f
-                  # The first line that starts with "tutorials luna": tutorials luna [<sha>]
-                  line=$(printf '%s\n' "$BODY" | tr -d '\r' | grep -m1 -E '^tutorials luna( |$)' || true)
+                  # Only a comment that starts with "tutorials luna" gets here; its first line is
+                  # tutorials luna [<sha>]
+                  line=$(printf '%s\n' "$BODY" | tr -d '\r' | head -1 | grep -E '^tutorials luna( |$)' || true)
+                  if [ -z "$line" ]; then
+                    echo "::error::Start the comment with 'tutorials luna' on a line of its own, optionally followed by the commit."
+                    exit 1
+                  fi
                   set -- $line
                   [ $# -ge 2 ] && shift 2
                   sha=""
@@ -91,7 +97,7 @@ jobs:
                   fetch-depth: '0'
                   ref: ${{ fromJson(steps.request.outputs.data).head.sha }}
     call_luna_tutorials:
-        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'tutorials luna') }}
+        if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'tutorials luna') }}
         needs: [trigger]
         # The called workflow logs in to the clouds with OIDC.
         permissions:
@@ -105,7 +111,7 @@ jobs:
             cloud: gcp
         secrets: inherit
     post_result_to_pr:
-        if: ${{ always() && github.event.issue.pull_request && contains(github.event.comment.body, 'tutorials luna') }}
+        if: ${{ always() && github.event.issue.pull_request && startsWith(github.event.comment.body, 'tutorials luna') }}
         needs: ["trigger", "call_luna_tutorials"]
         permissions:
             pull-requests: write

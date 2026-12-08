@@ -10,7 +10,8 @@ disabled). The run uses the pull request's code with the cloud credentials,
 so read the whole diff first. The run is refused if the pull request's head
 is any other commit, and pull requests from forks must name it. Within this
 repository, plain `test luna` still runs the head commit. The tutorial tests
-use `tutorials luna <sha>` the same way.
+use `tutorials luna <sha>` the same way. The comment must start with the
+command on its first line; comments that only mention it are ignored.
 
 A rocket emoji on the comment will confirm that the request is processed,
 after the run has completed a comment with the results and a link to the

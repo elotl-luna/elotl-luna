@@ -88,7 +88,8 @@ head commit they reviewed: `test luna <sha>` or `test luna <sha> with gcp`
 (copy it from the pull request's Commits tab). The run is refused if the
 pull request's head is any other commit. For pull requests from forks the
 commit is required. The tutorial tests work the same way with
-`tutorials luna <sha>`.
+`tutorials luna <sha>`. The comment must start with the command; a comment
+that only mentions it, such as a review reply, doesn't start a run.
 
 ## Submitting a pull request
 
