@@ -19,9 +19,3 @@ or comment on an existing issue; work that more users ask for moves up.
 - **Helm chart in an OCI registry:** publish the chart to `ghcr.io` and list it
   on Artifact Hub, so Luna can be installed with Helm alone.
 
-## Testing and contributor experience
-
-- **Local end-to-end tests:** a test suite that runs on a kind cluster, so
-  contributors can test changes without a cloud account.
-- **OKE end-to-end tests:** re-enable the Oracle OKE tests, disabled since
-  February 2026.
