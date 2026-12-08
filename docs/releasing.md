@@ -28,21 +28,23 @@ The tag starts the
 which:
 
 1. builds the `luna-manager` and `luna-webhook` images and pushes them to
-   `docker.io/elotl/luna` and `docker.io/elotl/luna-admission-webhook`
-   (`make release-luna-images`);
+   `ghcr.io/elotl-luna/luna` and `ghcr.io/elotl-luna/luna-admission-webhook`
+   (`make release-luna-images`), signing in with the workflow's own
+   `GITHUB_TOKEN`;
 2. builds the release package `luna-vX.Y.Z.tar.gz` (`make package-luna`),
    which holds the Helm chart, the deploy scripts for each cloud, `LICENSE`
    and `NOTICE`;
 3. creates a GitHub release with generated notes since the previous release
    and attaches the package.
 
-## Pull credentials in the package
+## Image visibility
 
-The release workflow bakes read-only Docker Hub pull credentials into each
-cloud's `create_resources.sh` from the `DOCKER_PULL_USERNAME` and
-`DOCKER_PULL_PASSWORD` repository secrets, and fails if they are not set.
+The release images are public, so the package holds no pull credentials and
+`deploy.sh` creates no pull secret. GHCR makes a new package private, so after
+the first release an organization owner must set the `luna` and
+`luna-admission-webhook` packages to public once, under the package settings
+at https://github.com/orgs/elotl-luna/packages.
 
-A package you build locally has no default credentials. Either set
-`DOCKER_PULL_USERNAME` and `DOCKER_PULL_PASSWORD` when you run
-`make package-luna`, or set `DOCKER_USERNAME` and `DOCKER_PASSWORD` when you
-run `deploy.sh`.
+To deploy from a private registry instead, set `DOCKER_USERNAME` and
+`DOCKER_PASSWORD` (and `DOCKER_SERVER` if it is not `ghcr.io`) when you run
+`deploy.sh`, and pass `imageRepo` and `webhookRepo` to Helm.

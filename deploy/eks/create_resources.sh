@@ -12,25 +12,21 @@ readonly service_account_prefix=${4}
 readonly helm_initial_values_filename=${5}
 
 : \
-  ${DOCKER_USERNAME:="@@DOCKER_PULL_USERNAME@@"} \
-  ${DOCKER_PASSWORD:="@@DOCKER_PULL_PASSWORD@@"} \
-  ${LUNA_MANAGER_REPO:="docker.io/elotl/luna"} \
-  ${LUNA_WEBHOOK_REPO:="docker.io/elotl/luna-admission-webhook"}
+  ${LUNA_MANAGER_REPO:="ghcr.io/elotl-luna/luna"} \
+  ${LUNA_WEBHOOK_REPO:="ghcr.io/elotl-luna/luna-admission-webhook"}
 
-# The release packaging (package_luna.sh) fills in these defaults with the
-# read-only customer pull credentials. From a source checkout, set
-# DOCKER_USERNAME and DOCKER_PASSWORD in the environment, and DOCKER_SERVER for
-# a registry other than docker.io.
-case "${DOCKER_USERNAME}${DOCKER_PASSWORD}" in
-  ""|*@@DOCKER_PULL_*)
-    echo "ERROR: DOCKER_USERNAME and DOCKER_PASSWORD must be set" >&2
-    exit 1
-    ;;
-esac
+# The release images are public, so no pull secret is needed. To pull from a
+# private registry, such as the GHCR development images, set DOCKER_USERNAME
+# and DOCKER_PASSWORD, and DOCKER_SERVER for a registry other than ghcr.io: a
+# pull secret named dockerhub is then created and used.
+DOCKER_SECRET_NAME=""
+if [ -n "${DOCKER_USERNAME}" ] && [ -n "${DOCKER_PASSWORD}" ]; then
+  DOCKER_SECRET_NAME="dockerhub"
+fi
 
 function create_docker_secret() {
-    kubectl create secret docker-registry -n "$namespace" dockerhub \
-        --docker-server="${DOCKER_SERVER:-docker.io}" \
+    kubectl create secret docker-registry -n "$namespace" "$DOCKER_SECRET_NAME" \
+        --docker-server="${DOCKER_SERVER:-ghcr.io}" \
         --docker-username="$DOCKER_USERNAME" \
         --docker-password="$DOCKER_PASSWORD" \
         --dry-run=client -o yaml | kubectl apply -f -
@@ -184,7 +180,7 @@ role_arn=$(
 readonly role_arn
 
 setup_namespace
-create_docker_secret
+[ -z "$DOCKER_SECRET_NAME" ] || create_docker_secret
 
 cat <<EOF > "$helm_initial_values_filename"
 cloudProvider: aws
@@ -192,7 +188,7 @@ clusterID: ${cluster_name}
 aws:
   lunaManagerRoleArn: ${role_arn}
   clusterLocation: ${aws_region}
-imagePullSecretName: dockerhub
+imagePullSecretName: ${DOCKER_SECRET_NAME}
 imageRepo: ${LUNA_MANAGER_REPO}
 webhookRepo: ${LUNA_WEBHOOK_REPO}
 serviceAccount:

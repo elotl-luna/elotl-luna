@@ -53,7 +53,7 @@ remove_iam_resources() {
 }
 
 remove_dockerhub_secret() {
-    kubectl delete secret -n "$CLUSTER_NAMESPACE" dockerhub
+    kubectl delete secret -n "$CLUSTER_NAMESPACE" dockerhub --ignore-not-found
 }
 
 helm uninstall "$RELEASE_NAME" --namespace="${CLUSTER_NAMESPACE}"

@@ -18,25 +18,21 @@ readonly CUSTOM_GCP_ROLE_NAME="LunaCustomRole_${CLUSTER_NAME//-/}"
 readonly CUSTOM_GCP_ROLE_FILE="role_policy.json"
 
 : \
-  ${DOCKER_USERNAME:="@@DOCKER_PULL_USERNAME@@"} \
-  ${DOCKER_PASSWORD:="@@DOCKER_PULL_PASSWORD@@"} \
-  ${LUNA_MANAGER_REPO:="docker.io/elotl/luna"} \
-  ${LUNA_WEBHOOK_REPO:="docker.io/elotl/luna-admission-webhook"}
+  ${LUNA_MANAGER_REPO:="ghcr.io/elotl-luna/luna"} \
+  ${LUNA_WEBHOOK_REPO:="ghcr.io/elotl-luna/luna-admission-webhook"}
 
-# The release packaging (package_luna.sh) fills in these defaults with the
-# read-only customer pull credentials. From a source checkout, set
-# DOCKER_USERNAME and DOCKER_PASSWORD in the environment, and DOCKER_SERVER for
-# a registry other than docker.io.
-case "${DOCKER_USERNAME}${DOCKER_PASSWORD}" in
-  ""|*@@DOCKER_PULL_*)
-    echo "ERROR: DOCKER_USERNAME and DOCKER_PASSWORD must be set" >&2
-    exit 1
-    ;;
-esac
+# The release images are public, so no pull secret is needed. To pull from a
+# private registry, such as the GHCR development images, set DOCKER_USERNAME
+# and DOCKER_PASSWORD, and DOCKER_SERVER for a registry other than ghcr.io: a
+# pull secret named dockerhub is then created and used.
+DOCKER_SECRET_NAME=""
+if [ -n "${DOCKER_USERNAME}" ] && [ -n "${DOCKER_PASSWORD}" ]; then
+  DOCKER_SECRET_NAME="dockerhub"
+fi
 
 function create_docker_secret_if_not_exist() {
-    kubectl create secret docker-registry -n "$NAMESPACE" dockerhub \
-        --docker-server="${DOCKER_SERVER:-docker.io}" \
+    kubectl create secret docker-registry -n "$NAMESPACE" "$DOCKER_SECRET_NAME" \
+        --docker-server="${DOCKER_SERVER:-ghcr.io}" \
         --docker-username="$DOCKER_USERNAME" \
         --docker-password="$DOCKER_PASSWORD" \
         --dry-run=client -o yaml | kubectl apply -f -
@@ -157,7 +153,7 @@ function enable_workload_identity_if_not_already {
 
 enable_workload_identity_if_not_already
 create_namespace_if_not_exist
-create_docker_secret_if_not_exist
+[ -z "$DOCKER_SECRET_NAME" ] || create_docker_secret_if_not_exist
 create_gsa_if_not_exist "$SYSTEM_GSA"
 add_gsa_roles "$PROJECT_ID" "$SYSTEM_GSA" "$CUSTOM_GCP_ROLE_NAME" "$CUSTOM_GCP_ROLE_FILE"
 bind_gsa_and_ksa "$SYSTEM_GSA" "$LUNA_MANAGER_SERVICE_ACCOUNT_NAME"
@@ -169,7 +165,7 @@ gcp:
   clusterLocation: ${CLUSTER_ZONE}
   projectId: ${PROJECT_ID}
   serviceAccount: ${SYSTEM_GSA}@${PROJECT_ID}.iam.gserviceaccount.com
-imagePullSecretName: dockerhub
+imagePullSecretName: ${DOCKER_SECRET_NAME}
 imageRepo: ${LUNA_MANAGER_REPO}
 webhookRepo: ${LUNA_WEBHOOK_REPO}
 serviceAccount:
