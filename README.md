@@ -34,10 +34,18 @@ own cluster autoscaling disabled), the cloud's CLI, `kubectl` pointing at the cl
 and [cmctl](https://github.com/cert-manager/cmctl). The deploy script installs
 cert-manager if the cluster doesn't have it.
 
-1. Get the Luna release package, `luna-vX.Y.Z.tar.gz`, unpack it, and `cd`
-   into the directory for your cloud (`eks`, `gke`, `aks` or `oke`). Release
-   packages and images are currently distributed by
-   [Elotl](https://www.elotl.co/).
+1. Download the release package for the latest
+   [release](https://github.com/elotl-luna/elotl-luna/releases), unpack it,
+   and `cd` into the directory for your cloud (`eks`, `gke`, `aks` or `oke`):
+
+   ```shell
+   curl -LO https://github.com/elotl-luna/elotl-luna/releases/download/luna-vX.Y.Z/luna-vX.Y.Z.tar.gz
+   tar xzf luna-vX.Y.Z.tar.gz
+   cd luna-vX.Y.Z/gke
+   ```
+
+   The package's chart pulls the images from `ghcr.io/elotl-luna`; no
+   registry credentials are needed.
 2. Run `deploy.sh` with your cluster's details. For example, on GKE:
 
    ```shell

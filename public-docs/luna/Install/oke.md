@@ -27,6 +27,14 @@ kubectl create -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/v0.
 
 ## Step 2: Deploy Luna
 
+Download the Luna release package from the [releases page](https://github.com/elotl-luna/elotl-luna/releases), unpack it, and change to the directory for OKE. For example, for release luna-vX.Y.Z:
+
+```bash
+curl -LO https://github.com/elotl-luna/elotl-luna/releases/download/luna-vX.Y.Z/luna-vX.Y.Z.tar.gz
+tar xzf luna-vX.Y.Z.tar.gz
+cd luna-vX.Y.Z/oke
+```
+
 Luna requires cert-manager to be installed/running in the cluster.  
 The deploy script will detect an existing cert-manager installation and install it into the `cert-manager` namespace if it is not already present.
 
@@ -114,6 +122,8 @@ kubectl get nodes -w
 ```
 
 ## Upgrade
+
+When upgrading from Luna 1.6 or earlier, the retained values file sets the old `docker.io/elotl` image repositories. Add `--set imageRepo=ghcr.io/elotl-luna/luna --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook` to the upgrade command; see [Upgrading from 1.6](../release-notes.md#upgrading-from-16) in the release notes.
 
 When running the upgrade command described below, set `<retained-values-file>` to `<retained-path>/<cluster-name>_<helm_release_name>_values_full.yaml`.
 

@@ -62,7 +62,24 @@ jobs:
         echo "previous tag ${{ env.previous_luna_tag }}"
         echo "current tag ${{ github.ref }}"
         echo "current ref_name ${{ github.ref_name }}"
-        gh release create ${{ github.ref }} --notes-start-tag=${{ env.previous_luna_tag }} --generate-notes
+        # A release candidate is a pre-release, so it never becomes the latest release.
+        PRERELEASE=""
+        case "${{ github.ref_name }}" in *-rc*) PRERELEASE="--prerelease" ;; esac
+        # The notes are this version's section of CHANGELOG.md (a release
+        # candidate uses its final version's section). Without one, fall back
+        # to GitHub's generated notes.
+        VERSION="${GITHUB_REF_NAME#luna-v}"
+        awk -v heading="## ${VERSION%%-*}" '
+          $0 == heading { found = 1; next }
+          found && /^## / { exit }
+          found
+        ' CHANGELOG.md > release-notes.md
+        if [ -s release-notes.md ]; then
+          NOTES="--notes-file release-notes.md"
+        else
+          NOTES="--generate-notes --notes-start-tag=${{ env.previous_luna_tag }}"
+        fi
+        gh release create ${{ github.ref }} $NOTES $PRERELEASE
         gh release upload ${{ github.ref_name }} ${{ github.ref_name }}.tar.gz
       name: Create Luna release and upload artifacts
       env:
