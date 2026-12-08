@@ -14,7 +14,6 @@ mkdir -p "$pkg_dir/eks" "$pkg_dir/gke" "$pkg_dir/aks" "$pkg_dir/oke"
 cp LICENSE NOTICE "$pkg_dir/"
 
 eks_files='create_resources.sh
-POC-TESTING.md
 README.md
 deploy.sh
 uninstall.sh
@@ -26,7 +25,6 @@ do
 done
 
 gke_files='create_resources.sh
-POC-TESTING.md
 README.md
 deploy.sh
 debug.sh
@@ -39,7 +37,6 @@ done
 aks_files='create_resources.sh
 debug.sh
 deploy.sh
-POC-TESTING.md
 README.md'
 for f in $aks_files
 do
@@ -49,11 +46,18 @@ done
 oke_files='create_resources.sh
 debug.sh
 deploy.sh
-POC-TESTING.md
 README.md'
 for f in $oke_files
 do
     cp "deploy/oke/$f" "$pkg_dir/oke"
+done
+
+# The tutorials live in public-docs; ship each as POC-TESTING.md without its
+# Docusaurus front matter.
+for dir in eks gke aks oke
+do
+	awk 'NR == 1 && /^---$/ { fm = 1; next } fm && /^---$/ { fm = 0; next } !fm' \
+		"public-docs/luna/Tutorials/$dir-poc-testing.md" > "$pkg_dir/$dir/POC-TESTING.md"
 done
 
 for dir in eks gke aks oke

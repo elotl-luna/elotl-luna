@@ -139,13 +139,13 @@ Sample output
 
 ```
 NAME                             READY   STATUS    RESTARTS   AGE     IP          NODE                                           NOMINATED NODE   READINESS GATES
-busybox-65cb45c86b-26dqd         1/1     Running   0          2m44s   10.68.0.5   gke-test-cluster-c2d-highcpu-4-2b4dd3cf-4g2q   <none>           <none>
-busybox-65cb45c86b-7jcft         1/1     Running   0          2m44s   10.68.0.4   gke-test-cluster-c2d-highcpu-4-2b4dd3cf-4g2q   <none>           <none>
-busybox-65cb45c86b-cxrj4         1/1     Running   0          2m44s   10.68.0.2   gke-test-cluster-c2d-highcpu-4-2b4dd3cf-4g2q   <none>           <none>
-busybox-65cb45c86b-mmxjv         1/1     Running   0          2m44s   10.68.0.7   gke-test-cluster-c2d-highcpu-4-2b4dd3cf-4g2q   <none>           <none>
-busybox-65cb45c86b-mq8vj         1/1     Running   0          2m44s   10.68.0.6   gke-test-cluster-c2d-highcpu-4-2b4dd3cf-4g2q   <none>           <none>
-busybox-65cb45c86b-q44x6         1/1     Running   0          2m44s   10.68.0.3   gke-test-cluster-c2d-highcpu-4-2b4dd3cf-4g2q   <none>           <none>
-busybox-large-789c68dc46-s9rbd   1/1     Running   0          2m26s   10.68.3.2   gke-test-cluster-pff11dc99-92d3eef6-shfm       <none>           <none>
+busybox-65cb45c86b-26dqd         1/1     Running   0          2m44s   10.68.0.5   gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q     <none>           <none>
+busybox-65cb45c86b-7jcft         1/1     Running   0          2m44s   10.68.0.4   gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q     <none>           <none>
+busybox-65cb45c86b-cxrj4         1/1     Running   0          2m44s   10.68.0.2   gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q     <none>           <none>
+busybox-65cb45c86b-mmxjv         1/1     Running   0          2m44s   10.68.0.7   gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q     <none>           <none>
+busybox-65cb45c86b-mq8vj         1/1     Running   0          2m44s   10.68.0.6   gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q     <none>           <none>
+busybox-65cb45c86b-q44x6         1/1     Running   0          2m44s   10.68.0.3   gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q     <none>           <none>
+busybox-large-789c68dc46-s9rbd   1/1     Running   0          2m26s   10.68.3.2   gke-my-cluster-pff11dc99-92d3eef6-shfm         <none>           <none>
 ```
 
 Next, we can verify the node information to confirm which instance types were selected and added to the Kubernetes cluster by Luna.
@@ -157,9 +157,9 @@ Sample output
 
 ```
 NAME                                               KUBELET STATUS             CREATED                VERSION            INSTANCE TYPE   CPU(S)   MEMORY
-gke-justin-luna-043b-default-pool-567273d3-1odc    NoCorruptDockerOverlay2    2023-03-10T19:35:39Z   v1.24.9-gke.3200   e2-medium       2        4025892Ki
-gke-justin-luna-043b-c2d-highcpu-4-2b4dd3cf-4g2q   NoFrequentKubeletRestart   2023-03-10T19:45:00Z   v1.24.9-gke.3200   c2d-highcpu-4   4        8148012Ki
-gke-justin-luna-043b-pff11dc99-92d3eef6-shfm       NoFrequentDockerRestart    2023-03-10T19:46:04Z   v1.24.9-gke.3200   n1-highcpu-8    8        7320632Ki
+gke-my-cluster-default-pool-567273d3-1odc          NoCorruptDockerOverlay2    2023-03-10T19:35:39Z   v1.24.9-gke.3200   e2-medium       2        4025892Ki
+gke-my-cluster-c2d-highcpu-4-2b4dd3cf-4g2q         NoFrequentKubeletRestart   2023-03-10T19:45:00Z   v1.24.9-gke.3200   c2d-highcpu-4   4        8148012Ki
+gke-my-cluster-pff11dc99-92d3eef6-shfm             NoFrequentDockerRestart    2023-03-10T19:46:04Z   v1.24.9-gke.3200   n1-highcpu-8    8        7320632Ki
 ```
 
 ## Zone Affinity and Spread Testing (non-ML)
@@ -241,23 +241,23 @@ You can see the nodes running the zone spread pods:
 ```sh { category=ignore }
 kubectl get pods -l  ${LUNA_LABEL_KEY}=${LUNA_LABEL_VALUE} -l app=busybox-small-zone-spread -o wide | awk {'print $1" " $7'} | column -t
 NAME                                        NODE
-busybox-small-zone-spread-7dcfb5466b-2bpdh  gke-demo-regional-c2d-highcpu-4-185e4f7c-bsrv
-busybox-small-zone-spread-7dcfb5466b-fv8v9  gke-demo-regional-c2d-highcpu-4-185e4f7c-bsrv
-busybox-small-zone-spread-7dcfb5466b-8fdvc  gke-demo-regional-c2d-highcpu-4-3996d8b5-v9pc
-busybox-small-zone-spread-7dcfb5466b-8zksv  gke-demo-regional-c2d-highcpu-4-3996d8b5-5zfw
-busybox-small-zone-spread-7dcfb5466b-bflfp  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-spread-7dcfb5466b-j55zs  gke-demo-regional-c2d-highcpu-4-e2c00890-1m7p
+busybox-small-zone-spread-7dcfb5466b-2bpdh  gke-my-regional-c2d-highcpu-4-185e4f7c-bsrv
+busybox-small-zone-spread-7dcfb5466b-fv8v9  gke-my-regional-c2d-highcpu-4-185e4f7c-bsrv
+busybox-small-zone-spread-7dcfb5466b-8fdvc  gke-my-regional-c2d-highcpu-4-3996d8b5-v9pc
+busybox-small-zone-spread-7dcfb5466b-8zksv  gke-my-regional-c2d-highcpu-4-3996d8b5-5zfw
+busybox-small-zone-spread-7dcfb5466b-bflfp  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-spread-7dcfb5466b-j55zs  gke-my-regional-c2d-highcpu-4-e2c00890-1m7p
 ```
 
 And can check the zones associated with those nodes to see the spread:
 ```sh { category=ignore }
 kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | column -t
 NAME                                                 ZONE
-gke-demo-regional-c2d-highcpu-4-185e4f7c-bsrv        us-central1-c
-gke-demo-regional-c2d-highcpu-4-3996d8b5-v9pc        us-central1-a
-gke-demo-regional-c2d-highcpu-4-3996d8b5-5zfw        us-central1-a
-gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd        us-central1-f
-gke-demo-regional-c2d-highcpu-4-e2c00890-1m7p        us-central1-f
+gke-my-regional-c2d-highcpu-4-185e4f7c-bsrv          us-central1-c
+gke-my-regional-c2d-highcpu-4-3996d8b5-v9pc          us-central1-a
+gke-my-regional-c2d-highcpu-4-3996d8b5-5zfw          us-central1-a
+gke-my-regional-c2d-highcpu-4-e2c00890-kgwd          us-central1-f
+gke-my-regional-c2d-highcpu-4-e2c00890-1m7p          us-central1-f
 ...
 ```
 
@@ -312,29 +312,29 @@ You can see the node running the zone affine pods:
 ```sh { category=ignore }
 kubectl get pods -l ${LUNA_LABEL_KEY}=${LUNA_LABEL_VALUE} -l app=busybox-small-zone-affinity -o wide | awk {'print $1" " $7'} | column -t
 NAME                                          NODE
-busybox-small-zone-affinity-5b77497774-4v7ld  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-5cl8p  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-5r8t4  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-8cdx4  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-bpggv  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-cwnvj  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-d7gl2  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-dsdtw  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-h28sd  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-mf8qs  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-r5lbn  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-r8v2k  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-svrk6  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-tp4xt  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-whv52  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-busybox-small-zone-affinity-5b77497774-xpjxj  gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-4v7ld  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-5cl8p  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-5r8t4  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-8cdx4  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-bpggv  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-cwnvj  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-d7gl2  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-dsdtw  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-h28sd  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-mf8qs  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-r5lbn  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-r8v2k  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-svrk6  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-tp4xt  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-whv52  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+busybox-small-zone-affinity-5b77497774-xpjxj  gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
 ```
 
 And check the zone associated with that node to see it is us-central1-f:
 
 ```sh { category=ignore }
-kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | grep gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd us-central1-f
+kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | grep gke-my-regional-c2d-highcpu-4-e2c00890-kgwd
+gke-my-regional-c2d-highcpu-4-e2c00890-kgwd   us-central1-f
 ```
 
 **Large busybox zone spread deployment**
@@ -386,9 +386,9 @@ You can see the nodes running the zone spread pods:
 ```sh { category=ignore }
 kubectl get pods -l ${LUNA_LABEL_KEY}=${LUNA_LABEL_VALUE} -l app=busybox-spread -o wide | awk {'print $1" " $7'} | column -t
 NAME                             NODE
-busybox-spread-56844c7899-677mn  gke-demo-regional-demo-regional-c3eca-99ff7273-k8vg
-busybox-spread-56844c7899-j4hs8  gke-demo-regional-demo-regional-c3eca-f958c2d7-1bw4
-busybox-spread-56844c7899-ztm4v  gke-demo-regional-demo-regional-c3eca-a9469860-3jwz
+busybox-spread-56844c7899-677mn  gke-my-regional-my-regional-c3eca-99ff7273-k8vg
+busybox-spread-56844c7899-j4hs8  gke-my-regional-my-regional-c3eca-f958c2d7-1bw4
+busybox-spread-56844c7899-ztm4v  gke-my-regional-my-regional-c3eca-a9469860-3jwz
 ```
 
 And can check the zones associated with those nodes to see the spread:
@@ -396,9 +396,9 @@ And can check the zones associated with those nodes to see the spread:
 ```sh { category=ignore }
 kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | column -t
 NAME                                                 ZONE
-gke-demo-regional-demo-regional-c3eca-99ff7273-k8vg  us-central1-a
-gke-demo-regional-demo-regional-c3eca-f958c2d7-1bw4  us-central1-c
-gke-demo-regional-demo-regional-c3eca-a9469860-3jwz  us-central1-f
+gke-my-regional-my-regional-c3eca-99ff7273-k8vg      us-central1-a
+gke-my-regional-my-regional-c3eca-f958c2d7-1bw4      us-central1-c
+gke-my-regional-my-regional-c3eca-a9469860-3jwz      us-central1-f
 ...
 ```
 

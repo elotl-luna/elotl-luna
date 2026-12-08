@@ -135,13 +135,13 @@ Sample output
 
 ```
 NAME                            READY   STATUS    RESTARTS   AGE     IP             NODE          NOMINATED NODE   READINESS GATES
-busybox-7f5bd44d8d-5c7n2        1/1     Running   0          6m31s   10.244.2.4     10.0.10.149   <none>           <none>
-busybox-7f5bd44d8d-7k84d        1/1     Running   0          6m31s   10.244.2.8     10.0.10.149   <none>           <none>
-busybox-7f5bd44d8d-9bvjz        1/1     Running   0          6m31s   10.244.2.5     10.0.10.149   <none>           <none>
-busybox-7f5bd44d8d-f2cj2        1/1     Running   0          6m31s   10.244.2.2     10.0.10.149   <none>           <none>
-busybox-7f5bd44d8d-nw7cl        1/1     Running   0          6m31s   10.244.2.7     10.0.10.149   <none>           <none>
-busybox-7f5bd44d8d-qv875        1/1     Running   0          6m31s   10.244.2.6     10.0.10.149   <none>           <none>
-busybox-large-6b6d67668-zbpfj   1/1     Running   0          5m43s   10.244.2.130   10.0.10.228   <none>           <none>
+busybox-7f5bd44d8d-5c7n2        1/1     Running   0          6m31s   10.244.2.4     10.0.10.13    <none>           <none>
+busybox-7f5bd44d8d-7k84d        1/1     Running   0          6m31s   10.244.2.8     10.0.10.13    <none>           <none>
+busybox-7f5bd44d8d-9bvjz        1/1     Running   0          6m31s   10.244.2.5     10.0.10.13    <none>           <none>
+busybox-7f5bd44d8d-f2cj2        1/1     Running   0          6m31s   10.244.2.2     10.0.10.13    <none>           <none>
+busybox-7f5bd44d8d-nw7cl        1/1     Running   0          6m31s   10.244.2.7     10.0.10.13    <none>           <none>
+busybox-7f5bd44d8d-qv875        1/1     Running   0          6m31s   10.244.2.6     10.0.10.13    <none>           <none>
+busybox-large-6b6d67668-zbpfj   1/1     Running   0          5m43s   10.244.2.130   10.0.10.14    <none>           <none>
 ```
 
 Next, we can verify the node information to confirm which instance types were selected and added to the Kubernetes cluster by Luna.
@@ -152,8 +152,8 @@ kubectl get nodes "-o=custom-columns=NAME:.metadata.name,KUBELET STATUS:.status.
 Sample output
 ```
 NAME          KUBELET STATUS            CREATED                VERSION   INSTANCE TYPE         CPU(S)   MEMORY
-10.0.10.131   KubeletHasSufficientPID   2022-08-03T16:52:36Z   v1.23.4   VM.Standard.A1.Flex   2        32438784Ki
-10.0.10.17    KubeletHasSufficientPID   2022-08-03T16:53:01Z   v1.23.4   VM.Standard.A1.Flex   2        32438784Ki
-10.0.10.149   KubeletHasSufficientPID   2023-04-19T15:48:22Z   v1.23.4   VM.Standard.E3.Flex   4        8852212Ki
-10.0.10.228   KubeletHasSufficientPID   2023-04-19T15:49:42Z   v1.23.4   VM.Standard.E3.Flex   6        2743240Ki
+10.0.10.11    KubeletHasSufficientPID   2022-08-03T16:52:36Z   v1.23.4   VM.Standard.A1.Flex   2        32438784Ki
+10.0.10.12    KubeletHasSufficientPID   2022-08-03T16:53:01Z   v1.23.4   VM.Standard.A1.Flex   2        32438784Ki
+10.0.10.13    KubeletHasSufficientPID   2023-04-19T15:48:22Z   v1.23.4   VM.Standard.E3.Flex   4        8852212Ki
+10.0.10.14    KubeletHasSufficientPID   2023-04-19T15:49:42Z   v1.23.4   VM.Standard.E3.Flex   6        2743240Ki
 ```

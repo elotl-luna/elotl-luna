@@ -75,7 +75,7 @@ Sample Output
 
 ## Step 4: Testing
 
-Refer to the POC-TESTING.md document for some basic tests/examples
+Refer to the [tutorial](https://docs.elotl.co/luna/Tutorials/eks-poc-testing/) for some basic tests/examples
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 
