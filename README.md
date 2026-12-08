@@ -138,6 +138,9 @@ a development build in a cluster. See also the
 [SECURITY.md](SECURITY.md). The maintainers are listed in
 [MAINTAINERS.md](MAINTAINERS.md).
 
+For help, see [SUPPORT.md](SUPPORT.md); support is community best-effort.
+Planned work is in [ROADMAP.md](ROADMAP.md).
+
 ## License
 
 Copyright The Luna Authors
