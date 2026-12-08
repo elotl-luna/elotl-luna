@@ -136,9 +136,9 @@ Sample output
 
 ```
 NAME                             READY   STATUS    RESTARTS   AGE     IP                NODE                                            NOMINATED NODE   READINESS GATES
-busybox-65cb45c86b-h9mz8         1/1     Running   0          3m40s   192.168.179.106   ip-192-168-180-235.us-east-2.compute.internal   <none>           <none>
-busybox-65cb45c86b-ttgxz         1/1     Running   0          3m40s   192.168.180.96    ip-192-168-180-235.us-east-2.compute.internal   <none>           <none>
-busybox-large-57f654fff8-nf4tj   1/1     Running   0          3m32s   192.168.181.40    ip-192-168-177-117.us-east-2.compute.internal   <none>           <none>
+busybox-65cb45c86b-h9mz8         1/1     Running   0          3m40s   10.0.1.101        ip-10-0-1-11.us-east-2.compute.internal         <none>           <none>
+busybox-65cb45c86b-ttgxz         1/1     Running   0          3m40s   10.0.1.102        ip-10-0-1-11.us-east-2.compute.internal         <none>           <none>
+busybox-large-57f654fff8-nf4tj   1/1     Running   0          3m32s   10.0.1.103        ip-10-0-1-12.us-east-2.compute.internal         <none>           <none>
 ```
 
 Next, we can verify the node information to confirm which instance types were selected and added to the Kubernetes cluster by Luna.
@@ -149,9 +149,9 @@ kubectl get nodes "-o=custom-columns=NAME:.metadata.name,KUBELET STATUS:.status.
 Sample output
 ```
 NAME                                            KUBELET STATUS   CREATED                VERSION               INSTANCE TYPE   CPU(S)   MEMORY
-ip-192-168-62-44.us-east-2.compute.internal     KubeletReady     2023-02-08T19:52:13Z   v1.24.9-eks-49d8fe8   t3.xlarge       4        16202984Ki
-ip-192-168-180-235.us-east-2.compute.internal   KubeletReady     2023-02-10T16:40:11Z   v1.24.9-eks-49d8fe8   t3a.xlarge      4        16248040Ki
-ip-192-168-177-117.us-east-2.compute.internal   KubeletReady     2023-02-10T16:40:26Z   v1.24.9-eks-49d8fe8   t3a.2xlarge     8        32608568Ki
+ip-10-0-1-10.us-east-2.compute.internal         KubeletReady     2023-02-08T19:52:13Z   v1.24.9-eks-49d8fe8   t3.xlarge       4        16202984Ki
+ip-10-0-1-11.us-east-2.compute.internal         KubeletReady     2023-02-10T16:40:11Z   v1.24.9-eks-49d8fe8   t3a.xlarge      4        16248040Ki
+ip-10-0-1-12.us-east-2.compute.internal         KubeletReady     2023-02-10T16:40:26Z   v1.24.9-eks-49d8fe8   t3a.2xlarge     8        32608568Ki
 ```
 
 ## Zone Affinity and Spread Testing
@@ -230,14 +230,14 @@ You can see the node running the zone affine pod:
 ```
 kubectl get pods -l elotl-luna=true -l app=busybox-small-zone-affinity -o wide | awk {'print $1" " $7'} | column -t
 NAME                                         NODE
-busybox-small-zone-affinity-65f957cd4-76hhq  ip-192-168-10-108.us-west-2.compute.internal
+busybox-small-zone-affinity-65f957cd4-76hhq  ip-10-0-2-10.us-west-2.compute.internal
 ```
 
 And check the zone associated with that node to see it is us-west-2d:
 
 ```
-kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | grep gke-demo-regional-c2d-highcpu-4-e2c00890-kgwd
-ip-192-168-10-108.us-west-2.compute.internal us-west-2d
+kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | grep ip-10-0-2-10.us-west-2.compute.internal
+ip-10-0-2-10.us-west-2.compute.internal      us-west-2d
 ```
 
 **Large busybox zone affinity deployment**
@@ -337,18 +337,18 @@ You can see the nodes running the zone spread pods:
 ```
 kubectl get pods -l elotl-luna=true -l app=busybox-small-zone-spread -o wide | awk {'print $1" " $7'} | column -t
 NAME                                        NODE
-busybox-small-zone-spread-5bd574fbdc-5pkpd  ip-192-168-149-31.us-west-2.compute.internal
-busybox-small-zone-spread-5bd574fbdc-dwkz2  ip-192-168-25-137.us-west-2.compute.internal
-busybox-small-zone-spread-5bd574fbdc-w5z6q  ip-192-168-174-122.us-west-2.compute.internal
+busybox-small-zone-spread-5bd574fbdc-5pkpd  ip-10-0-2-11.us-west-2.compute.internal
+busybox-small-zone-spread-5bd574fbdc-dwkz2  ip-10-0-2-13.us-west-2.compute.internal
+busybox-small-zone-spread-5bd574fbdc-w5z6q  ip-10-0-2-12.us-west-2.compute.internal
 ```
 
 And can check the zones associated with those nodes to see the spread:
 ```
 kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | column -t
 NAME                                            ZONE
-ip-192-168-149-31.us-west-2.compute.internal    us-west-2a
-ip-192-168-174-122.us-west-2.compute.internal   us-west-2c
-ip-192-168-25-137.us-west-2.compute.internal    us-west-2d
+ip-10-0-2-11.us-west-2.compute.internal         us-west-2a
+ip-10-0-2-12.us-west-2.compute.internal         us-west-2c
+ip-10-0-2-13.us-west-2.compute.internal         us-west-2d
 ...
 ```
 
@@ -401,9 +401,9 @@ You can see the nodes running the zone spread pods:
 ```
 kubectl get pods -l elotl-luna=true -l app=busybox-spread -o wide | awk {'print $1" " $7'} | column -t
 NAME                            NODE
-busybox-spread-77ccbd588-nb6h8  ip-192-168-171-139.us-west-2.compute.internal
-busybox-spread-77ccbd588-vjr5t  ip-192-168-21-145.us-west-2.compute.internal
-busybox-spread-77ccbd588-zjr5z  ip-192-168-139-212.us-west-2.compute.internal
+busybox-spread-77ccbd588-nb6h8  ip-10-0-2-14.us-west-2.compute.internal
+busybox-spread-77ccbd588-vjr5t  ip-10-0-2-15.us-west-2.compute.internal
+busybox-spread-77ccbd588-zjr5z  ip-10-0-2-16.us-west-2.compute.internal
 ```
 
 And can check the zones associated with those nodes to see the spread:
@@ -411,8 +411,8 @@ And can check the zones associated with those nodes to see the spread:
 ```
 kubectl get nodes -Ltopology.kubernetes.io/zone | awk {'print $1" " $6'} | column -t
 NAME                                            ZONE
-ip-192-168-139-212.us-west-2.compute.internal   us-west-2a
-ip-192-168-171-139.us-west-2.compute.internal   us-west-2c
-ip-192-168-21-145.us-west-2.compute.internal    us-west-2d
+ip-10-0-2-16.us-west-2.compute.internal         us-west-2a
+ip-10-0-2-14.us-west-2.compute.internal         us-west-2c
+ip-10-0-2-15.us-west-2.compute.internal         us-west-2d
 ...
 ```

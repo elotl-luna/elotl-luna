@@ -135,13 +135,13 @@ Sample output
 
 ```
 NAME                             READY   STATUS    RESTARTS   AGE     IP            NODE                                NOMINATED NODE   READINESS GATES
-busybox-65cb45c86b-9s2hq         1/1     Running   0          11m     10.244.10.3   aks-b4ms-32307050-vmss000000        <none>           <none>
-busybox-65cb45c86b-bls4r         1/1     Running   0          11m     10.244.10.7   aks-b4ms-32307050-vmss000000        <none>           <none>
-busybox-65cb45c86b-d9z9g         1/1     Running   0          11m     10.244.10.8   aks-b4ms-32307050-vmss000000        <none>           <none>
-busybox-65cb45c86b-dnkq2         1/1     Running   0          11m     10.244.10.9   aks-b4ms-32307050-vmss000000        <none>           <none>
-busybox-65cb45c86b-ggpgr         1/1     Running   0          11m     10.244.10.4   aks-b4ms-32307050-vmss000000        <none>           <none>
-busybox-65cb45c86b-gp8c6         1/1     Running   0          11m     10.244.10.5   aks-b4ms-32307050-vmss000000        <none>           <none>
-busybox-large-789c68dc46-p258f   1/1     Running   0          5m21s   10.244.11.3   aks-pd1c22cc5-15317834-vmss000000   <none>           <none>
+busybox-65cb45c86b-9s2hq         1/1     Running   0          11m     10.244.10.3   aks-b4ms-23456789-vmss000000        <none>           <none>
+busybox-65cb45c86b-bls4r         1/1     Running   0          11m     10.244.10.7   aks-b4ms-23456789-vmss000000        <none>           <none>
+busybox-65cb45c86b-d9z9g         1/1     Running   0          11m     10.244.10.8   aks-b4ms-23456789-vmss000000        <none>           <none>
+busybox-65cb45c86b-dnkq2         1/1     Running   0          11m     10.244.10.9   aks-b4ms-23456789-vmss000000        <none>           <none>
+busybox-65cb45c86b-ggpgr         1/1     Running   0          11m     10.244.10.4   aks-b4ms-23456789-vmss000000        <none>           <none>
+busybox-65cb45c86b-gp8c6         1/1     Running   0          11m     10.244.10.5   aks-b4ms-23456789-vmss000000        <none>           <none>
+busybox-large-789c68dc46-p258f   1/1     Running   0          5m21s   10.244.11.3   aks-pd1c22cc5-34567890-vmss000000   <none>           <none>
 ```
 
 Next, we can verify the node information to confirm which instance types were selected and added to the Kubernetes cluster by Luna.
@@ -152,8 +152,8 @@ kubectl get nodes "-o=custom-columns=NAME:.metadata.name,KUBELET STATUS:.status.
 Sample output
 ```
 NAME                                KUBELET STATUS            CREATED                VERSION   INSTANCE TYPE     CPU(S)   MEMORY
-aks-agentpool-25414935-vmss000001   ContainerRuntimeIsUp      2023-02-28T23:04:36Z   v1.24.9   Standard_DS2_v2   2        7116272Ki
-aks-agentpool-25414935-vmss000000   ContainerRuntimeIsUp      2023-02-28T23:05:31Z   v1.24.9   Standard_DS2_v2   2        7116272Ki
-aks-b4ms-32307050-vmss000000        KubeletHasSufficientPID   2023-03-26T21:04:08Z   v1.24.9   Standard_B4ms     4        16393240Ki
-aks-pd1c22cc5-15317834-vmss000000   KubeletHasSufficientPID   2023-03-26T21:09:25Z   v1.24.9   Standard_B8ms     8        32882796Ki
+aks-agentpool-12345678-vmss000001   ContainerRuntimeIsUp      2023-02-28T23:04:36Z   v1.24.9   Standard_DS2_v2   2        7116272Ki
+aks-agentpool-12345678-vmss000000   ContainerRuntimeIsUp      2023-02-28T23:05:31Z   v1.24.9   Standard_DS2_v2   2        7116272Ki
+aks-b4ms-23456789-vmss000000        KubeletHasSufficientPID   2023-03-26T21:04:08Z   v1.24.9   Standard_B4ms     4        16393240Ki
+aks-pd1c22cc5-34567890-vmss000000   KubeletHasSufficientPID   2023-03-26T21:09:25Z   v1.24.9   Standard_B8ms     8        32882796Ki
 ```

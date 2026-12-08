@@ -170,8 +170,10 @@ In `manifests/luna/`:
 ## 6. Deploy scripts and packaging
 
 - Add `deploy/xke/` with `create_resources.sh` (role, policy and identity
-  setup), `deploy.sh`, `debug.sh`, an uninstall script, `README.md` and
-  `POC-TESTING.md`, following the existing directories.
+  setup), `deploy.sh`, `debug.sh`, an uninstall script and `README.md`,
+  following the existing directories.
+- Add the tutorial as `public-docs/luna/Tutorials/xke-poc-testing.md`;
+  `package_luna.sh` ships it in the release package as `POC-TESTING.md`.
 - Add the directory and its file list to `package_luna.sh`, which hardcodes
   the per-cloud directories in several places.
 

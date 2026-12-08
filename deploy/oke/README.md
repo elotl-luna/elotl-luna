@@ -56,7 +56,7 @@ replicaset.apps/elotl-luna-webhook-7fcf5998b6   2         2         2       2m39
 
 ## Step 4: Run some workloads!
 
-Follow our [tutorial](./POC-TESTING.md) to understand value provided by Luna.
+Follow our [tutorial](https://docs.elotl.co/luna/Tutorials/oke-poc-testing/) to understand value provided by Luna.
 
 ## Step 5: Verify test pod launch and dynamic worker node addition/removal (while testing)
 
