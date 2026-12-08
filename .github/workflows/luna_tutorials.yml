@@ -2,8 +2,6 @@
 # SPDX-License-Identifier: Apache-2.0
 
 name: Luna Tutorials tests
-# Ensure we only run one Luna E2E or tutorials workflow at a time
-concurrency: luna_e2e
 on:
   workflow_call:
     inputs:
@@ -92,6 +90,10 @@ jobs:
           make push-luna-images
 
   run-tutorials-gke:
+    # Same group as the e2e test-gke job: both use the same GKE cluster, and
+    # each one's setup and teardown delete cert-manager, the gcp-pr-*
+    # namespaces and every Luna-managed node pool, so they must not overlap.
+    concurrency: luna_e2e-gke
     if: ${{ inputs.cloud == '' || inputs.cloud == 'gcp' }}
     runs-on: ubuntu-latest
     needs: build
