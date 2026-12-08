@@ -1,5 +1,5 @@
 [![Lint and Unit Test](https://github.com/elotl-luna/elotl-luna/actions/workflows/unit_test.yml/badge.svg)](https://github.com/elotl-luna/elotl-luna/actions/workflows/unit_test.yml)
-[![Luna E2E tests](https://github.com/elotl-luna/elotl-luna/actions/workflows/luna_e2e.yaml/badge.svg)](https://github.com/elotl-luna/elotl-luna/actions/workflows/luna_e2e.yaml)
+[![Luna E2E tests](https://github.com/elotl-luna/elotl-luna/actions/workflows/luna_e2e_push.yaml/badge.svg?branch=main)](https://github.com/elotl-luna/elotl-luna/actions/workflows/luna_e2e_push.yaml?query=branch%3Amain)
 
 # Luna
 

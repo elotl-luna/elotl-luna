@@ -12,7 +12,7 @@ permissions:
 
 jobs:
     trigger:
-        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'test luna') }}
+        if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'test luna') }}
         runs-on: ubuntu-latest
         # pull-requests: write lets the trigger action react to the comment.
         permissions:
@@ -20,7 +20,7 @@ jobs:
             pull-requests: write
         outputs:
             ref: ${{ fromJson(steps.request.outputs.data).head.sha }}
-            cloud: ${{ steps.regex-match.outputs.group1 }}
+            cloud: ${{ steps.parse.outputs.cloud }}
         steps:
             - name: Require write access
               # Comment-triggered runs get cloud credentials, so only people
@@ -38,6 +38,7 @@ jobs:
               id: check
               with:
                 trigger: 'test luna'
+                prefix_only: 'true'
                 reaction: rocket
               env:
                   GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
@@ -49,18 +50,66 @@ jobs:
                   route: ${{ github.event.issue.pull_request.url }}
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            - name: Parse the comment and check the commit
+              # The run uses the PR's code with cloud credentials, so it must be
+              # the commit the maintainer reviewed: "test luna <sha>" names the full
+              # 40-character head commit, the run is refused if the PR head is any
+              # other commit, and PRs from forks must name it.
+              id: parse
+              if: steps.check.outputs.triggered == 'true'
+              env:
+                  BODY: ${{ github.event.comment.body }}
+                  HEAD_SHA: ${{ fromJson(steps.request.outputs.data).head.sha }}
+                  HEAD_REPO: ${{ fromJson(steps.request.outputs.data).head.repo.full_name }}
+                  BASE_REPO: ${{ github.repository }}
+              run: |
+                  set -f
+                  # Only a comment that starts with "test luna" gets here; its first line is
+                  # test luna [<sha>] [with gcp|azure|oci]
+                  line=$(printf '%s\n' "$BODY" | tr -d '\r' | head -1 | grep -E '^test luna( |$)' || true)
+                  if [ -z "$line" ]; then
+                    echo "::error::Start the comment with 'test luna' on a line of its own, optionally followed by the commit."
+                    exit 1
+                  fi
+                  set -- $line
+                  [ $# -ge 2 ] && shift 2
+                  sha=""
+                  if [ $# -gt 0 ] && [ "$1" != with ]; then
+                    sha=$(printf '%s' "$1" | tr 'A-F' 'a-f')
+                    shift
+                    if ! printf '%s' "$sha" | grep -qE '^[0-9a-f]{40}$'; then
+                      echo "::error::Name the full 40-character head commit: 'test luna <sha>' (copy it from the PR's Commits tab)."
+                      exit 1
+                    fi
+                  fi
+                  cloud=""
+                  if [ "${1:-}" = with ]; then
+                    cloud="${2:-}"
+                    case "$cloud" in
+                      gcp|azure|oci) ;;
+                      *) echo "::error::Unknown cloud '$cloud'; use 'with gcp', 'with azure' or 'with oci'."; exit 1 ;;
+                    esac
+                  fi
+                  echo "cloud=$cloud" >> "$GITHUB_OUTPUT"
+                  if [ -n "$sha" ]; then
+                    if [ "$sha" != "$HEAD_SHA" ]; then
+                      echo "::error::The PR head is now $HEAD_SHA, not $sha. Review the new commits and comment again."
+                      exit 1
+                    fi
+                    echo "PR head $HEAD_SHA matches the named commit"
+                  elif [ "$HEAD_REPO" != "$BASE_REPO" ]; then
+                    echo "::error::This PR comes from a fork ($HEAD_REPO). Review the diff, then comment 'test luna <sha>' with the full head commit you reviewed."
+                    exit 1
+                  else
+                    echo "No commit named; running PR head $HEAD_SHA from $HEAD_REPO"
+                  fi
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               if: steps.check.outputs.triggered == 'true'
               with:
                   fetch-depth: '0'
                   ref: ${{ fromJson(steps.request.outputs.data).head.sha }}
-            - uses: actions-ecosystem/action-regex-match@9e6c4fb3d5e898f505be7a1fb6e7b0a278f6665b # v2.0.2
-              id: regex-match
-              with:
-                text: ${{ github.event.comment.body }}
-                regex: '^test luna with (gcp|azure|oci)$'
     call_luna_e2e:
-        if: ${{ github.event.issue.pull_request && contains(github.event.comment.body, 'test luna') }}
+        if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'test luna') }}
         needs: [trigger]
         # The called workflow logs in to the clouds with OIDC.
         permissions:
@@ -73,7 +122,7 @@ jobs:
             cloud: ${{ needs.trigger.outputs.cloud }}
         secrets: inherit
     post_result_to_pr:
-        if: ${{ always() && github.event.issue.pull_request && contains(github.event.comment.body, 'test luna') }}
+        if: ${{ always() && github.event.issue.pull_request && startsWith(github.event.comment.body, 'test luna') }}
         needs: ["trigger", "call_luna_e2e"]
         permissions:
             pull-requests: write

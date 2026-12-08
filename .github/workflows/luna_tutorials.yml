@@ -24,10 +24,10 @@ on:
         value: ${{ jobs.run-tutorials-gke.outputs.job_status }}
 
 env:
-  GKE_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.E2E_GKE_WORKLOAD_IDENTITY_PROVIDER }}
-  GKE_CLUSTER_NAME: ${{ vars.E2E_GKE_CLUSTER_NAME }}
+  GKE_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.E2E_GKE_WORKLOAD_IDENTITY_PROVIDER }}
+  GKE_CLUSTER_NAME: ${{ secrets.E2E_GKE_CLUSTER_NAME }}
   GKE_CLUSTER_REGION: ${{ vars.E2E_GKE_CLUSTER_REGION }}
-  GCP_PROJECT_ID: ${{ vars.E2E_GCP_PROJECT_ID }}
+  GCP_PROJECT_ID: ${{ secrets.E2E_GCP_PROJECT_ID }}
   SYSTEST_INSTANCE_ID: ${{ format('pr{0}-{1}', github.event.number, github.run_id) }}
 
 permissions:
