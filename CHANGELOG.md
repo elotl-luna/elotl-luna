@@ -5,6 +5,63 @@
 All notable changes to Luna, newest release first. The same notes are
 published on the documentation site.
 
+## 1.7.0
+
+Luna is now open source under the Apache-2.0 license, developed at
+[github.com/elotl-luna/elotl-luna](https://github.com/elotl-luna/elotl-luna).
+This release publishes the images to GitHub Container Registry, ships the
+release package on GitHub, turns off Elotl telemetry by default, and updates
+dependencies to fix known vulnerabilities.
+
+### Images and release package
+
+The images are published to `ghcr.io/elotl-luna/luna` and
+`ghcr.io/elotl-luna/luna-admission-webhook`, and the chart uses them by default.
+New releases are not published to `docker.io/elotl`. If your clusters only pull
+from approved registries, allow `ghcr.io`.
+
+The release package is attached to each
+[GitHub release](https://github.com/elotl-luna/elotl-luna/releases). The images
+are public, so the package no longer includes registry pull credentials, and
+`create_resources.sh` creates a pull secret only when `DOCKER_USERNAME` and
+`DOCKER_PASSWORD` are set. The package and the images include the `LICENSE` and
+`NOTICE` files.
+
+### Telemetry
+
+Elotl telemetry is no longer built into the chart. Telemetry stays off by
+default, and turning it on now requires `telemetryEndpoint`, the OTLP receiver
+that receives Luna's logs. See [Logs](https://github.com/elotl-luna/elotl-luna/blob/main/public-docs/luna/Install/logs.md).
+
+### Upgrading from 1.6
+
+Upgrades use `helm upgrade` with the values file that `deploy.sh` saved at
+install time. That file sets the 1.6 image repositories, so override them:
+
+```sh
+helm upgrade <release-name> ./elotl-luna-v1.7.0.tgz --wait --namespace=<namespace> \
+    --values=<cluster-name>_<release-name>_values_full.yaml \
+    --set imageRepo=ghcr.io/elotl-luna/luna \
+    --set webhookRepo=ghcr.io/elotl-luna/luna-admission-webhook
+```
+
+The pull secret created by earlier releases is no longer needed. Leaving it in
+place is harmless; to stop using it, also pass `--set imagePullSecretName=`.
+
+If you turned on telemetry in 1.6, also set `telemetryEndpoint` to your OTLP
+receiver, or pass `--set telemetry=false`; otherwise the upgrade fails with
+`telemetryEndpoint must be set when telemetry is true`.
+
+Labels, annotations, the namespace and the Helm release name are unchanged.
+
+### Other changes
+
+- Kubernetes client libraries are upgraded to v0.37, without changing
+  bin-selection hashes, so existing nodes are reused after the upgrade.
+- Go dependencies and the Go toolchain are updated to fix known
+  vulnerabilities, and the base images are pinned by digest.
+- The label domain (`elotl.co`) is defined in one place in the code and chart.
+
 ## 1.6.6
 
 This release includes a number of cleanup changes and removes the trial version of Luna.
