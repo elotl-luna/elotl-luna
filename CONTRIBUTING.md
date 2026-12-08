@@ -81,6 +81,13 @@ On pull requests, a maintainer starts them by commenting `test luna` (or
 with write access to the repository can start them, and the results are
 posted back on the pull request.
 
+The run uses the pull request's code, including its Makefile, scripts and
+tests, with the project's cloud credentials. Before commenting, a maintainer
+reads the whole diff, not only the Go code, and names the head commit they
+reviewed: `test luna <sha>` (for example `test luna 1a2b3c4 with gcp`). The
+run is refused if the pull request has new commits since. For pull requests
+from forks the commit is required.
+
 ## Submitting a pull request
 
 1. Fork the repository and create a branch from `main`.

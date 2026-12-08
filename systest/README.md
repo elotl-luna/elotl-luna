@@ -3,7 +3,12 @@
 ## LUNA
 
 To run systests via Github actions, add a comment to the pull request you
-want to run the systests against with the string "test luna".
+want to run the systests against: `test luna <sha>`, where `<sha>` is the
+head commit you reviewed (at least 7 characters), optionally followed by
+`with gcp` or `with azure`. The run uses the pull request's code with the
+cloud credentials, so read the whole diff first. The run is refused if the
+pull request has moved past `<sha>`, and pull requests from forks must name
+it. Within this repository, plain `test luna` still runs the head commit.
 
 A rocket emoji on the comment will confirm that the request is processed,
 after the run has completed a comment with the results and a link to the
@@ -21,22 +26,24 @@ run.
 
 The workflows ([`luna_e2e.yaml`](../.github/workflows/luna_e2e.yaml) and
 [`luna_tutorials.yml`](../.github/workflows/luna_tutorials.yml)) read the
-clusters to test against from these repository variables (Settings → Secrets
-and variables → Actions → Variables). A run fails early, naming the missing
-ones, if the secrets are available but a variable is not set.
+clusters to test against from these repository settings (Settings → Secrets
+and variables → Actions). Values that identify the project's cloud resources
+are secrets, so they are masked in the public run logs; the region and zone
+are plain variables. A run fails early, naming the missing ones, if the
+credentials are available but one of these is not set.
 
-| Variable | Used for |
-| --- | --- |
-| `E2E_GCP_PROJECT_ID` | GCP project that holds the GKE test cluster |
-| `E2E_GKE_WORKLOAD_IDENTITY_PROVIDER` | Workload Identity Federation provider the workflow authenticates to GCP with (`projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`) |
-| `E2E_GKE_CLUSTER_NAME` | GKE test cluster |
-| `E2E_GKE_CLUSTER_REGION` | GKE test cluster's region (or zone) |
-| `E2E_AKS_CLUSTER_NAME` | AKS test cluster |
-| `E2E_AKS_CLUSTER_ZONE` | AKS test cluster's location |
-| `E2E_AKS_CLUSTER_RESOURCE_GROUP` | AKS test cluster's resource group |
-| `E2E_AKS_CLIENT_ID` | Client ID of the managed identity Luna uses through workload identity |
-| `E2E_AKS_MANAGED_IDENTITY` | Name of that managed identity |
-| `E2E_OCI_CLUSTER_ID` | OKE test cluster OCID (the OKE jobs are currently disabled) |
+| Name | Kind | Used for |
+| --- | --- | --- |
+| `E2E_GCP_PROJECT_ID` | Secret | GCP project that holds the GKE test cluster |
+| `E2E_GKE_WORKLOAD_IDENTITY_PROVIDER` | Secret | Workload Identity Federation provider the workflow authenticates to GCP with (`projects/<number>/locations/global/workloadIdentityPools/<pool>/providers/<provider>`) |
+| `E2E_GKE_CLUSTER_NAME` | Secret | GKE test cluster |
+| `E2E_GKE_CLUSTER_REGION` | Variable | GKE test cluster's region (or zone) |
+| `E2E_AKS_CLUSTER_NAME` | Secret | AKS test cluster |
+| `E2E_AKS_CLUSTER_ZONE` | Variable | AKS test cluster's location |
+| `E2E_AKS_CLUSTER_RESOURCE_GROUP` | Secret | AKS test cluster's resource group |
+| `E2E_AKS_CLIENT_ID` | Secret | Client ID of the managed identity Luna uses through workload identity |
+| `E2E_AKS_MANAGED_IDENTITY` | Secret | Name of that managed identity |
+| `E2E_OCI_CLUSTER_ID` | Secret | OKE test cluster OCID (the OKE jobs are currently disabled) |
 
 Credentials stay in repository secrets: `LUNA_E2E_SERVICE_ACCOUNT_OAUTH2_EMAIL`
 (GCP login), `AZURE_CLIENT_ID`, `AZURE_TENANT_ID` and `AZURE_SUBSCRIPTION_ID`

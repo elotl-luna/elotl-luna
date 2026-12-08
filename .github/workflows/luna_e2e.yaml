@@ -29,14 +29,14 @@ on:
 #       value: ${{ jobs.test-oci.outputs.job_status }}
 
 env:
-  GKE_WORKLOAD_IDENTITY_PROVIDER: ${{ vars.E2E_GKE_WORKLOAD_IDENTITY_PROVIDER }}
-  GKE_CLUSTER_NAME: ${{ vars.E2E_GKE_CLUSTER_NAME }}
+  GKE_WORKLOAD_IDENTITY_PROVIDER: ${{ secrets.E2E_GKE_WORKLOAD_IDENTITY_PROVIDER }}
+  GKE_CLUSTER_NAME: ${{ secrets.E2E_GKE_CLUSTER_NAME }}
   GKE_CLUSTER_REGION: ${{ vars.E2E_GKE_CLUSTER_REGION }}
-  GCP_PROJECT_ID: ${{ vars.E2E_GCP_PROJECT_ID }}
-  AKS_CLUSTER_NAME: ${{ vars.E2E_AKS_CLUSTER_NAME }}
+  GCP_PROJECT_ID: ${{ secrets.E2E_GCP_PROJECT_ID }}
+  AKS_CLUSTER_NAME: ${{ secrets.E2E_AKS_CLUSTER_NAME }}
   AKS_CLUSTER_ZONE: ${{ vars.E2E_AKS_CLUSTER_ZONE }}
-  AKS_CLUSTER_RESOURCE_GROUP: ${{ vars.E2E_AKS_CLUSTER_RESOURCE_GROUP }}
-  OCI_CLUSTER_ID: ${{ vars.E2E_OCI_CLUSTER_ID }}
+  AKS_CLUSTER_RESOURCE_GROUP: ${{ secrets.E2E_AKS_CLUSTER_RESOURCE_GROUP }}
+  OCI_CLUSTER_ID: ${{ secrets.E2E_OCI_CLUSTER_ID }}
   OCI_CONFIG_FILE_PATH: /home/runner/.oci/config
   OCI_PEM_FILE_PATH: /home/runner/.oci/oci.pem
   OCI_CLI_USER: ${{ secrets.OCI_CLI_USER }}
@@ -102,7 +102,7 @@ jobs:
           if [ "${AVAILABLE}" != "true" ]; then
             echo "::notice::E2E secrets are not available to this run; skipping the e2e jobs."
           fi
-      - name: Check e2e repository variables
+      - name: Check e2e repository secrets and variables
         if: ${{ steps.check.outputs.available == 'true' }}
         run: |
           missing=""
@@ -112,12 +112,12 @@ jobs:
             [ -n "$val" ] || missing="$missing E2E_$v"
           done
           if [ -n "$missing" ]; then
-            echo "::error::Set these repository variables:$missing (see systest/README.md)"
+            echo "::error::Set these repository secrets or variables:$missing (see systest/README.md)"
             exit 1
           fi
         env:
-          AKS_CLIENT_ID: ${{ vars.E2E_AKS_CLIENT_ID }}
-          AKS_MANAGED_IDENTITY: ${{ vars.E2E_AKS_MANAGED_IDENTITY }}
+          AKS_CLIENT_ID: ${{ secrets.E2E_AKS_CLIENT_ID }}
+          AKS_MANAGED_IDENTITY: ${{ secrets.E2E_AKS_MANAGED_IDENTITY }}
 
 # AWS/EKS systests disabled; cluster luna-systest deleted.
 
@@ -237,8 +237,8 @@ jobs:
           RESOURCE_GROUP: ${{ env.AKS_CLUSTER_RESOURCE_GROUP }}
           SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
           TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
-          CLIENT_ID: ${{ vars.E2E_AKS_CLIENT_ID }}
-          AZURE_MANAGED_IDENTITY: ${{ vars.E2E_AKS_MANAGED_IDENTITY }}
+          CLIENT_ID: ${{ secrets.E2E_AKS_CLIENT_ID }}
+          AZURE_MANAGED_IDENTITY: ${{ secrets.E2E_AKS_MANAGED_IDENTITY }}
         run: |
           ./systest/luna/run.sh aks ${{ env.AKS_CLUSTER_NAME }} ${{ env.AKS_CLUSTER_ZONE }}
 
