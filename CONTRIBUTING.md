@@ -83,10 +83,12 @@ posted back on the pull request.
 
 The run uses the pull request's code, including its Makefile, scripts and
 tests, with the project's cloud credentials. Before commenting, a maintainer
-reads the whole diff, not only the Go code, and names the head commit they
-reviewed: `test luna <sha>` (for example `test luna 1a2b3c4 with gcp`). The
-run is refused if the pull request has new commits since. For pull requests
-from forks the commit is required.
+reads the whole diff, not only the Go code, and names the full 40-character
+head commit they reviewed: `test luna <sha>` or `test luna <sha> with gcp`
+(copy it from the pull request's Commits tab). The run is refused if the
+pull request's head is any other commit. For pull requests from forks the
+commit is required. The tutorial tests work the same way with
+`tutorials luna <sha>`.
 
 ## Submitting a pull request
 

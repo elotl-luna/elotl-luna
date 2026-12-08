@@ -4,11 +4,13 @@
 
 To run systests via Github actions, add a comment to the pull request you
 want to run the systests against: `test luna <sha>`, where `<sha>` is the
-head commit you reviewed (at least 7 characters), optionally followed by
-`with gcp` or `with azure`. The run uses the pull request's code with the
-cloud credentials, so read the whole diff first. The run is refused if the
-pull request has moved past `<sha>`, and pull requests from forks must name
-it. Within this repository, plain `test luna` still runs the head commit.
+full 40-character head commit you reviewed, optionally followed by
+`with gcp` or `with azure` (`with oci` is accepted, but the OKE jobs are
+disabled). The run uses the pull request's code with the cloud credentials,
+so read the whole diff first. The run is refused if the pull request's head
+is any other commit, and pull requests from forks must name it. Within this
+repository, plain `test luna` still runs the head commit. The tutorial tests
+use `tutorials luna <sha>` the same way.
 
 A rocket emoji on the comment will confirm that the request is processed,
 after the run has completed a comment with the results and a link to the

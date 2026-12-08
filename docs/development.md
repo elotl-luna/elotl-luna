@@ -90,8 +90,8 @@ env \
 ## End-to-end tests
 
 See [systest/README.md](../systest/README.md). On a pull request, a
-maintainer can start them by commenting `test luna <sha>`, naming the head
-commit they reviewed (see [CONTRIBUTING.md](../CONTRIBUTING.md#end-to-end-tests));
+maintainer can start them by commenting `test luna <sha>`, naming the full
+head commit they reviewed (see [CONTRIBUTING.md](../CONTRIBUTING.md#end-to-end-tests));
 a rocket reaction confirms the run started, and the results are posted back
 on the pull request.
 

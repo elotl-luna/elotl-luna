@@ -46,10 +46,12 @@ jobs:
                   route: ${{ github.event.issue.pull_request.url }}
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-            - name: Check the commit
+            - name: Parse the comment and check the commit
               # The run uses the PR's code with cloud credentials, so it must be
-              # the commit the maintainer reviewed: "test luna <sha>" refuses to
-              # run if the PR head has moved, and PRs from forks must name it.
+              # the commit the maintainer reviewed: "tutorials luna <sha>" names the full
+              # 40-character head commit, the run is refused if the PR head is any
+              # other commit, and PRs from forks must name it.
+              id: parse
               if: steps.check.outputs.triggered == 'true'
               env:
                   BODY: ${{ github.event.comment.body }}
@@ -57,14 +59,28 @@ jobs:
                   HEAD_REPO: ${{ fromJson(steps.request.outputs.data).head.repo.full_name }}
                   BASE_REPO: ${{ github.repository }}
               run: |
-                  sha=$(printf '%s\n' "$BODY" | sed -nE 's/^e2e luna ([0-9a-f]{7,40})( .*)?$/\1/p' | head -1)
+                  set -f
+                  # The first line that starts with "tutorials luna": tutorials luna [<sha>]
+                  line=$(printf '%s\n' "$BODY" | tr -d '\r' | grep -m1 -E '^tutorials luna( |$)' || true)
+                  set -- $line
+                  [ $# -ge 2 ] && shift 2
+                  sha=""
+                  if [ $# -gt 0 ] && [ "$1" != with ]; then
+                    sha=$(printf '%s' "$1" | tr 'A-F' 'a-f')
+                    shift
+                    if ! printf '%s' "$sha" | grep -qE '^[0-9a-f]{40}$'; then
+                      echo "::error::Name the full 40-character head commit: 'tutorials luna <sha>' (copy it from the PR's Commits tab)."
+                      exit 1
+                    fi
+                  fi
                   if [ -n "$sha" ]; then
-                    case "$HEAD_SHA" in
-                      "$sha"*) echo "PR head $HEAD_SHA matches $sha" ;;
-                      *) echo "::error::The PR head is now $HEAD_SHA, not $sha. Review the new commits and comment again."; exit 1 ;;
-                    esac
+                    if [ "$sha" != "$HEAD_SHA" ]; then
+                      echo "::error::The PR head is now $HEAD_SHA, not $sha. Review the new commits and comment again."
+                      exit 1
+                    fi
+                    echo "PR head $HEAD_SHA matches the named commit"
                   elif [ "$HEAD_REPO" != "$BASE_REPO" ]; then
-                    echo "::error::This PR comes from a fork ($HEAD_REPO). Review the diff, then comment 'e2e luna <commit sha>' naming the head commit you reviewed."
+                    echo "::error::This PR comes from a fork ($HEAD_REPO). Review the diff, then comment 'tutorials luna <sha>' with the full head commit you reviewed."
                     exit 1
                   else
                     echo "No commit named; running PR head $HEAD_SHA from $HEAD_REPO"
