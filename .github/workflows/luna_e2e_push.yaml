@@ -5,7 +5,20 @@ name: Luna E2E push
 
 on:
     workflow_dispatch:
+    # Run on merges to main, but not when a push only changes docs: the e2e
+    # tests read none of these files. (The comment-triggered tutorials
+    # workflow does read the tutorial pages; it is not affected.)
     push:
+        branches: [main]
+        paths-ignore:
+            - '**.md'
+            - 'public-docs/**'
+            - 'blogs/**'
+            - 'docs/**'
+            - 'LICENSE'
+            - 'NOTICE'
+            - '.github/ISSUE_TEMPLATE/**'
+            - '.github/CODEOWNERS'
 permissions:
   contents: read
 
