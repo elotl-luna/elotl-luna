@@ -117,9 +117,9 @@ instead of a contributor license agreement. By signing off a commit you
 certify that you wrote the change or otherwise have the right to submit it
 under the project's open-source license.
 
-Sign-off will be required on every commit once the project's public
-repository is set up, and a check will enforce it. Please start signing off
-now. Add a `Signed-off-by` line with your real name and email:
+Every commit in a pull request must be signed off; the DCO check on the
+pull request fails until each one is. Add a `Signed-off-by` line with your
+real name and email:
 
 ```shell
 git commit -s -m "Fix node pool selection for spot instances"
