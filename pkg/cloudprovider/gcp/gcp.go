@@ -10,6 +10,7 @@ import (
 	"hash/fnv"
 	"io"
 	"maps"
+	"net/url"
 	"reflect"
 	"regexp"
 	"slices"
@@ -1346,18 +1347,25 @@ func (c *CloudProviderGoogle) getNodePoolCurrentSize(
 	return *size, isStable, nil
 }
 
+// Match the resource path in both full Compute URLs and relative GKE resource names.
+var instanceGroupPath = regexp.MustCompile(`(?:^|/)projects/[^/]+/zones/([^/]+)/instanceGroupManagers/([^/]+)$`)
+
 func GetInstanceGroupName(nodePool *containerpb.NodePool, nodePoolName string, location string) (*string, *string, error) {
 	instanceGroupUrls := nodePool.GetInstanceGroupUrls()
 	if len(instanceGroupUrls) < 1 {
 		return nil, nil, fmt.Errorf("node pool %s has no instance groups attached", nodePoolName)
 	}
-	// e.g.: https://www.googleapis.com/compute/v1/projects/example-project/zones/us-central1-c/instanceGroupManagers/gke-example-test-cluster-default-pool-fe13c6e6-grp
 	for _, instanceGroupUrl := range instanceGroupUrls {
-		// TODO: consider changing from split/index to regular expressions
-		instanceGroupParts := strings.Split(instanceGroupUrl, "/")
-		urlZone := instanceGroupParts[len(instanceGroupParts)-3]
+		u, err := url.Parse(instanceGroupUrl)
+		if err != nil {
+			continue
+		}
+		match := instanceGroupPath.FindStringSubmatch(u.Path)
+		if match == nil {
+			continue
+		}
+		urlZone, instanceGroupName := match[1], match[2]
 		if strings.HasPrefix(urlZone, location) { // using HasPrefix since location may be either zone or region
-			instanceGroupName := instanceGroupParts[len(instanceGroupParts)-1]
 			return &instanceGroupName, &urlZone, nil
 		}
 	}
