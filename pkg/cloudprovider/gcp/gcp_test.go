@@ -119,6 +119,73 @@ func (f *fakeGCPClient) DeleteInstanceTemplate(ctx context.Context, instanceTemp
 	return f.deleteInstanceTemplate(ctx, instanceTemplateName)
 }
 
+func TestGetInstanceGroupName(t *testing.T) {
+	const (
+		project = "https://www.googleapis.com/compute/v1/projects/example-project/"
+		groupA  = project + "zones/us-central1-a/instanceGroupManagers/group-a"
+		groupB  = project + "zones/us-central1-b/instanceGroupManagers/group-b"
+	)
+	cases := []struct {
+		name     string
+		urls     []string
+		location string
+		wantName string
+		wantZone string
+	}{
+		{
+			name:     "zonal",
+			urls:     []string{groupA, groupB},
+			location: "us-central1-b",
+			wantName: "group-b",
+			wantZone: "us-central1-b",
+		},
+		{
+			name:     "regional",
+			urls:     []string{groupA, groupB},
+			location: "us-central1",
+			wantName: "group-a",
+			wantZone: "us-central1-a",
+		},
+		{
+			name:     "query is not part of the group name",
+			urls:     []string{groupA + "?alt=json"},
+			location: "us-central1-a",
+			wantName: "group-a",
+			wantZone: "us-central1-a",
+		},
+		{
+			name:     "valid relative path after malformed URL",
+			urls:     []string{"bad", "projects/example-project/zones/us-central1-b/instanceGroupManagers/group-b"},
+			location: "us-central1-b",
+			wantName: "group-b",
+			wantZone: "us-central1-b",
+		},
+		{name: "empty URL", urls: []string{""}, location: "us-central1"},
+		{name: "too short", urls: []string{"projects/example-project"}, location: "us-central1"},
+		{name: "invalid escape", urls: []string{groupA + "%zz"}, location: "us-central1"},
+		{name: "missing zones", urls: []string{project + "us-central1-a/instanceGroupManagers/group-a"}, location: "us-central1"},
+		{name: "wrong resource", urls: []string{project + "zones/us-central1-a/instances/vm"}, location: "us-central1"},
+		{name: "missing name", urls: []string{project + "zones/us-central1-a/instanceGroupManagers/"}, location: "us-central1"},
+		{name: "different region", urls: []string{groupA}, location: "us-east1"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			pool := &containerpb.NodePool{InstanceGroupUrls: tc.urls}
+			name, zone, err := GetInstanceGroupName(pool, "pool", tc.location)
+			if tc.wantName == "" {
+				assert.Error(t, err)
+				assert.Nil(t, name)
+				assert.Nil(t, zone)
+				return
+			}
+			if assert.NoError(t, err) {
+				assert.Equal(t, tc.wantName, *name)
+				assert.Equal(t, tc.wantZone, *zone)
+			}
+		})
+	}
+}
+
 func Test_ScaleUp_NodePool_WithFake(t *testing.T) {
 	cpGoogle := &CloudProviderGoogle{
 		client: &fakeGCPClient{
