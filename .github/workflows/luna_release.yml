@@ -40,6 +40,16 @@ jobs:
         git tag
         make luna-images
 
+    - name: Install Grype
+      id: grype
+      uses: anchore/scan-action/download-grype@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+
+    # Stops the release on a fixable high or critical vulnerability.
+    - name: Scan images
+      run: make scan-luna-images
+      env:
+        GRYPE: ${{ steps.grype.outputs.cmd }}
+
     - name: Push images
       run: make release-luna-images
 
