@@ -533,17 +533,6 @@ limit value greater than 1.  Please see the associated [GCP documentation](https
 
 These configuration options control the maximum number of pods that can run on each node. Setting lower values can minimize the use of network resources like interfaces or IP addresses on the nodes.
 
-## binPackingKeepNodeType
-
-For clouds that use node pools (AKS, GKE, and OKE), when Luna prepares to allocate a bin-packing node, if Luna
-finds that the existing active bin-packing node pool's configuration does not comply with the latest user configuration
-or the node pool's instance type is not available due to quota or capacity issues, Luna creates a new bin-packing node pool and
-updates the previous bin-packing node pool so that its nodes will not be chosen for new placements.  If the current
-bin-packing node pool does comply with the latest user configuration and its instance type does not have availability issues,
-but there is a less expensive instance type available, creating a new node pool and discontinuing use of the old one is optional.
-In the optional case, Luna will keep using current node pool if binPackingKeepNodeType is set true (default), and will create a new
-bin-packing node pool to use the cheaper instance type if binPackingKeepNodeType is set false.
-
 ### AWS
 
 When `binSelectMaxPodsPerNode` or `binPackingMaxPodsPerNode` is set to 0 (the default), Luna uses the AWS defined ENI limit as maximum pods per node value. By default, Luna does not explicitly set the maximum number of pods on the nodes. If you set a value greater than 0, Luna will set the specified maximum number of pods on the nodes.
@@ -567,6 +556,17 @@ When `binSelectMaxPodsPerNode` or `binPackingMaxPodsPerNode` is set to 0 (the de
 When `binSelectMaxPodsPerNode` or `binPackingMaxPodsPerNode` is set to 0 (the default), Luna defaults to a limit of 110 pods per node.
 
 This option only applies to OKE clusters that use OCI_VCN_IP_NATIVE networking, and indicates how Luna should set max pods per node on nodes it allocates. If MaxPodsPerNode is 0 (default), Luna sets max pods per node to the maximum supported by compute shape vNICs. If MaxPodsPerNode is greater than 0, Luna sets max pods per node to min(MaxPodsPerNode, maximum supported by compute shape vNICs).
+
+## binPackingKeepNodeType
+
+For clouds that use node pools (AKS, GKE, and OKE), when Luna prepares to allocate a bin-packing node, if Luna
+finds that the existing active bin-packing node pool's configuration does not comply with the latest user configuration
+or the node pool's instance type is not available due to quota or capacity issues, Luna creates a new bin-packing node pool and
+updates the previous bin-packing node pool so that its nodes will not be chosen for new placements.  If the current
+bin-packing node pool does comply with the latest user configuration and its instance type does not have availability issues,
+but there is a less expensive instance type available, creating a new node pool and discontinuing use of the old one is optional.
+In the optional case, Luna will keep using current node pool if binPackingKeepNodeType is set true (default), and will create a new
+bin-packing node pool to use the cheaper instance type if binPackingKeepNodeType is set false.
 
 ## nodeLabels
 
