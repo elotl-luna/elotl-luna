@@ -18,9 +18,10 @@ make luna-images
 make push-luna-images
 ```
 
-`make scan-luna-images` scans the images with
-[trivy](https://github.com/aquasecurity/trivy#get-trivy), if you have it
-installed.
+`make scan-luna-images` builds the images and scans them for known
+vulnerabilities. It needs [grype](https://github.com/anchore/grype#installation)
+and `jq`. The release workflow runs the same scan before it pushes images, and
+a weekly workflow scans the images of the latest release.
 
 ## Deploy a development build
 
