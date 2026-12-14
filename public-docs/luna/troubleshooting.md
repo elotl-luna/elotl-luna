@@ -84,7 +84,7 @@ unable to find node type for pod my-pod
 ```
 
 This may happen in two cases: 
-1. when there is no matching instance type satisfying pod's resource request combined with Luna's node type inclusions / exclusions (specified in pod's annotation, see [Luna configuration](./Configuration/index.md#labels-annotations-and-exclusions)).
+1. when there is no matching instance type satisfying pod's resource request combined with Luna's node type inclusions / exclusions (specified in pod's annotation, see [Luna configuration](./Configuration/index.md#instance-family-configuration)).
 In this case it's a configuration error on user side.
 2. When matching instance type exists, but it isn't available in the cloud at this moment. In this case, it's a transient error.
 
