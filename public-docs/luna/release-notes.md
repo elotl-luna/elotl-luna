@@ -4,6 +4,47 @@ sidebar_label: Release Notes
 description: 'Enhancements, bug fixes, and optimizations for each releases'
 ---
 
+## 1.7.1
+
+This release updates Go and `golang.org/x/net` to fix known vulnerabilities in
+1.7.0, and fixes a possible panic on GKE. We recommend that all 1.7.0 users
+upgrade.
+
+### Security fixes
+
+The Go toolchain and runtime are updated from 1.26.11 to 1.26.12, and
+`golang.org/x/net` from v0.63.0 to v0.64.0. `govulncheck` reports that Luna
+1.7.0 includes calls to code affected by these advisories:
+
+- [GO-2026-7037](https://pkg.go.dev/vuln/GO-2026-7037) (CVE-2026-97048):
+  excessive allocations when parsing media type headers.
+- [GO-2026-7039](https://pkg.go.dev/vuln/GO-2026-7039) (CVE-2026-97049):
+  excessive memory use when parsing multipart forms.
+- [GO-2026-7049](https://pkg.go.dev/vuln/GO-2026-7049) (CVE-2026-97053): an
+  HTTPS proxy could observe the content of HTTPS requests. This applies only to
+  clients configured to use an `https://` proxy that send both unencrypted HTTP
+  and HTTPS requests to the same host.
+- [GO-2026-7051](https://pkg.go.dev/vuln/GO-2026-7051) (CVE-2026-97044):
+  excessive CPU use when processing long, invalid hostnames.
+- [GO-2026-7052](https://pkg.go.dev/vuln/GO-2026-7052) (CVE-2026-97047):
+  excessive CPU use when handling a very large number of HTTP trailers.
+
+### Google GKE
+
+Luna now skips malformed instance group URLs when it looks up a node pool's
+instance group. Previously, a URL that was too short caused a panic.
+
+### Other changes
+
+- The AWS, Azure, Google Cloud and Oracle Cloud SDKs and the Kubernetes client
+  libraries (v0.37.4) are updated.
+
+### Upgrading
+
+No configuration changes are needed to upgrade from 1.7.0. If you are upgrading
+from 1.6, follow the steps in [Upgrading from 1.6](#upgrading-from-16), using
+the 1.7.1 chart.
+
 ## 1.7.0
 
 Luna is now open source under the Apache-2.0 license, developed at
