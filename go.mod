@@ -20,7 +20,7 @@ require (
 	github.com/google/uuid v1.6.0
 	github.com/jarcoal/httpmock v1.4.2
 	github.com/lithammer/shortuuid v3.0.0+incompatible
-	github.com/oracle/oci-go-sdk/v65 v65.132.0
+	github.com/oracle/oci-go-sdk/v65 v65.133.0
 	github.com/patrickmn/go-cache v2.1.0+incompatible
 	github.com/prometheus/client_golang v1.25.0
 	github.com/spf13/cobra v1.10.2
