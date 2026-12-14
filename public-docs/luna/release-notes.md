@@ -833,7 +833,7 @@ This release includes significant improvements and bug fixes for Microsoft AKS a
 
 ### Microsoft AKS
 
-The [nodeTags](./Configuration/aks.md#nodetags) option is now supported on AKS. You can now add custom tags to Azure VMs managed by Luna.
+The [nodeTags](./Configuration/index.md#nodetags) option is now supported on AKS. You can now add custom tags to Azure VMs managed by Luna.
 
 ### Oracle OCI
 
@@ -859,7 +859,7 @@ Luna uses pod CPU and memory resources requests for key elements of its operatio
 
 ### General
 
-Add max pods per node support for all cloud providers. See [the documentation](./Configuration/index.md#binselectmaxpodspernode--binpackingmaxpodspernode) for details.
+Add max pods per node support for all cloud providers. See [the documentation](./Configuration/index.md#maxpodspernode-binselectmaxpodspernode-and-binpackingmaxpodspernode) for details.
 
 Luna now features management of over-utilized bin-packed nodes. Users can configure Luna to distribute CPU and/or memory usage across multiple nodes by evicting the overburdening pod(s). For details, see the [BinPacking section](./Configuration/index.md#bin-packing) in the documentation.
 
