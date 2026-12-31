@@ -495,6 +495,22 @@ By default, the Luna webhook sets a node selector for each non-daemonset pod pla
 The port number on which Luna manager and webhook will expose their prometheus metrics.
 It is 9090 by default.
 
+## kubeQPS: 40
+
+How many calls per second the Luna manager's Kubernetes client may make on average. It is 40 by default.
+
+A deployment that sets neither option gets 40 and 60, where earlier releases left the client-go defaults of 5 and 10
+in place for the manager, so watch the API server's load after upgrading if the cluster is busy. On a large cluster
+the manager can make enough API calls to be throttled by this limit, and on a small one you may want it lower. Raise
+`kubeQPS` and `kubeBurst` together when the manager's calls are throttled:
+
+    --set kubeQPS=80,kubeBurst=120
+
+## kubeBurst: 60
+
+How many calls the Luna manager's Kubernetes client may make at once, regardless of the average that `kubeQPS` sets.
+It is 60 by default.
+
 ## clusterGPULimit: 10
 
 The maximum number of GPUs Luna will run in the cluster. It is set to 10 by

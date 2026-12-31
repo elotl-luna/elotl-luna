@@ -15,7 +15,17 @@ import (
 	metricsclientset "k8s.io/metrics/pkg/client/clientset/versioned"
 )
 
-func CreateKubeCfg(kubeConfig string) (cfg *rest.Config, err error) {
+// DefaultKubeClientQPS and DefaultKubeClientBurst are the client-side rate limits the manager's Kubernetes client
+// gets unless it is configured with others. Before the limits were options, only NewClientAndConfig set them; the
+// manager set none, and so used client-go's own defaults of 5 and 10, per API group client.
+const (
+	DefaultKubeClientQPS   float32 = 40
+	DefaultKubeClientBurst int     = 60
+)
+
+// CreateKubeCfg builds the configuration of the manager's Kubernetes client, with the given client-side rate
+// limits: qps is how many calls per second it makes on average, and burst how many it may make at once.
+func CreateKubeCfg(kubeConfig string, qps float32, burst int) (cfg *rest.Config, err error) {
 	if kubeConfig != "" {
 		cfg, err = clientcmd.BuildConfigFromFlags("", kubeConfig)
 		if err != nil {
@@ -29,11 +39,13 @@ func CreateKubeCfg(kubeConfig string) (cfg *rest.Config, err error) {
 			return
 		}
 	}
+	cfg.QPS = qps
+	cfg.Burst = burst
 	return
 }
 
 func CreateKubeClient(kubeConfig string) (client *kubernetes.Clientset, err error) {
-	cfg, err := CreateKubeCfg(kubeConfig)
+	cfg, err := CreateKubeCfg(kubeConfig, DefaultKubeClientQPS, DefaultKubeClientBurst)
 	if err != nil {
 		return
 	}
@@ -62,15 +74,14 @@ func GetKubernetesServerVersion(client kubernetes.Interface) (string, error) {
 	return kubernetesVersion, nil
 }
 
-func NewClientAndConfig(kubeConfig string) (client.Client, *rest.Config, error) {
+func NewClientAndConfig(kubeConfig string, qps float32, burst int) (client.Client, *rest.Config, error) {
 	config, err := clientcmd.BuildConfigFromFlags("", kubeConfig)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	// TODO: make this configurable
-	config.QPS = 40
-	config.Burst = 60
+	config.QPS = qps
+	config.Burst = burst
 
 	k8sClient, err := client.New(config, client.Options{})
 	if err != nil {

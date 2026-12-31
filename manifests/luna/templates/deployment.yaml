@@ -99,6 +99,8 @@ spec:
           - --cluster-id={{ .Values.clusterID }}
           - --namespace={{ .Values.namespace }}
           - --prometheus-address=:{{ .Values.prometheusListenPort }}
+          - --kube-qps={{ .Values.kubeQPS | default 40 }}
+          - --kube-burst={{ .Values.kubeBurst | default 60 }}
 {{- if .Values.telemetry }}
           - --logtostderr=false
           - --alsologtostderr=true

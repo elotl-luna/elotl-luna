@@ -249,7 +249,7 @@ func getKubeClients() *e2eKubeClients {
 		os.Exit(1)
 	}
 	log.SetLogger(klog.NewKlogr())
-	lunaClient, _, err := elotlk8s.NewClientAndConfig(lunaKubeconfigPath)
+	lunaClient, _, err := elotlk8s.NewClientAndConfig(lunaKubeconfigPath, elotlk8s.DefaultKubeClientQPS, elotlk8s.DefaultKubeClientBurst)
 	if err != nil {
 		fmt.Printf("cannot setup luna kube client for cluster, please set LUNA_KUBECONFIG env to luna kubeconfig path: %s", err)
 		os.Exit(1)

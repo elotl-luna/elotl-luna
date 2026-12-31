@@ -44,6 +44,12 @@ namespacesExclude: [kube-system]
 reuseBinSelectNodes: true
 # The port number Luna manager and webhook will expose their prometheus metrics
 prometheusListenPort: &prometheusListenPort 9090
+# Client-side rate limits of the manager's Kubernetes client: how many API
+# calls it makes per second on average, and how many it may make at once.
+# Raise them on large clusters whose calls are throttled, lower them to leave
+# more of the API server to other controllers.
+kubeQPS: 40
+kubeBurst: 60
 cloudProvider: aws
 # Maximum total GPUs Luna will run in the cluster, counting GPUs on running
 # nodes and on nodes it is currently adding. When a pod request would exceed

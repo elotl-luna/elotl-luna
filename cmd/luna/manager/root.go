@@ -35,6 +35,8 @@ var (
 	leaseDuration        time.Duration
 	renewDeadline        time.Duration
 	retryPeriod          time.Duration
+	kubeQPS              float64
+	kubeBurst            int
 
 	Root = &cobra.Command{
 		Use:     "luna-manager",
@@ -83,7 +85,7 @@ func rootRun(cmd *cobra.Command, _ []string) error {
 
 	klog.Infof("Environment variables:\n%s\n", strings.Join(os.Environ(), ", "))
 
-	config, err := k8s.CreateKubeCfg(kubeConfig)
+	config, err := k8s.CreateKubeCfg(kubeConfig, float32(kubeQPS), kubeBurst)
 	if err != nil {
 		return err
 	}
@@ -159,6 +161,10 @@ func init() {
 	flagSet.DurationVar(&renewDeadline, "lease-renew-deadline", 10*time.Second, "Renew deadline")
 	flagSet.DurationVar(&retryPeriod, "lease-retry-period", 2*time.Second, "Retry period")
 	flagSet.StringVar(&leaseName, "lease-name", "", "Unique name for the lease. If empty disables leader election.")
+	flagSet.Float64Var(&kubeQPS, "kube-qps", float64(k8s.DefaultKubeClientQPS),
+		"How many calls per second the Kubernetes client may make on average")
+	flagSet.IntVar(&kubeBurst, "kube-burst", k8s.DefaultKubeClientBurst,
+		"How many calls the Kubernetes client may make at once")
 
 	klog.InitFlags(flagSet)
 	Root.Flags().AddGoFlagSet(flagSet)
