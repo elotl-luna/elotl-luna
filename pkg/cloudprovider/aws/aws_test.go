@@ -859,6 +859,11 @@ func TestGetAltZones(t *testing.T) {
 	msg3 := "You cannot currently get g5.12xlarge capacity in any Availability Zone so just pony up more money for a better instance type."
 	altZones = getAltZones(msg3)
 	assert.Equal(t, len(altZones), 0)
+
+	// A type that the zone doesn't offer at all is reported in other words, and names the zones that do.
+	msg4 := "Your requested instance type (c5.2xlarge) is not supported in your requested Availability Zone (us-east-1e). Please retry your request by not specifying an Availability Zone or choosing us-east-1a, us-east-1b, us-east-1c."
+	altZones = getAltZones(msg4)
+	assert.Equal(t, []string{"us-east-1a", "us-east-1b", "us-east-1c"}, altZones)
 }
 
 // apiError is a failed AWS call, as the SDK reports it.
@@ -891,10 +896,11 @@ func TestRunInstanceErrorMapsTheCapacityCodes(t *testing.T) {
 			wantAltZones: []string{"us-west-2b", "us-west-2c"},
 		},
 		{
-			name:    "the type isn't offered in that zone",
-			code:    EC2ErrorUnsupported,
-			message: "Your requested instance type (g5.xlarge) is not supported in your requested Availability Zone (us-east-1a).",
-			want:    cloudprovider.NodeCreationErrorOutOfCapacity,
+			name:         "the type isn't offered in that zone",
+			code:         EC2ErrorUnsupported,
+			message:      "Your requested instance type (c5.2xlarge) is not supported in your requested Availability Zone (us-east-1e). Please retry your request by not specifying an Availability Zone or choosing us-east-1a, us-east-1b, us-east-1c.",
+			want:         cloudprovider.NodeCreationErrorOutOfCapacity,
+			wantAltZones: []string{"us-east-1a", "us-east-1b", "us-east-1c"},
 		},
 		{
 			name:    "insufficient capacity",

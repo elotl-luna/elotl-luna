@@ -59,8 +59,14 @@ const (
 	EC2ErrorSpotMaxPriceTooLow = "SpotMaxPriceTooLow"
 )
 
-// Pattern to match AWS EC2ErrorInsufficientInstanceCapacity suggestion of alternative zone with available capacity
-var altZonePattern = regexp.MustCompile(`(.*) capacity by not specifying an Availability Zone in your request or choosing (.*)\.$`)
+// AWS names the Availability Zones that could take the instance in two wordings: one when the zone is out of
+// capacity, and one when the zone doesn't offer the instance type at all.
+var altZonePatterns = []*regexp.Regexp{
+	// "... capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c."
+	regexp.MustCompile(`(.*) capacity by not specifying an Availability Zone in your request or choosing (.*)\.$`),
+	// "Please retry your request by not specifying an Availability Zone or choosing us-east-1a, us-east-1b."
+	regexp.MustCompile(`(.*) by not specifying an Availability Zone or choosing (.*)\.$`),
+}
 
 type CloudProviderAWS struct {
 	client AWSClient
@@ -536,9 +542,12 @@ func (c *CloudProviderAWS) instanceTags(scaleRequest *cloudprovider.ScaleRequest
 // capacity by not specifying an Availability Zone in your request or choosing us-west-2b, us-west-2c."
 func getAltZones(msg string) []string {
 	var altZones []string
-	altZoneMatch := altZonePattern.FindStringSubmatch(msg)
-	if len(altZoneMatch) == 3 {
-		altZones = strings.Split(strings.ReplaceAll(altZoneMatch[2], " ", ""), ",")
+	for _, pattern := range altZonePatterns {
+		altZoneMatch := pattern.FindStringSubmatch(msg)
+		if len(altZoneMatch) == 3 {
+			altZones = strings.Split(strings.ReplaceAll(altZoneMatch[2], " ", ""), ",")
+			break
+		}
 	}
 	return altZones
 }
