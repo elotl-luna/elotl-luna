@@ -170,6 +170,55 @@ var cmdTemplate = template.Must(template.New("Helm command").Parse(
 		`{{range $key,$value := .Values}} --set {{ $key }}={{ $value }}{{end}}`,
 ))
 
+const (
+	helmInstallAttempts   = 3
+	helmInstallRetryDelay = 15 * time.Second
+	certManagerNamespace  = "cert-manager"
+)
+
+// logCommand runs a diagnostic command and logs its output under title. A
+// failing command is logged too, but doesn't fail the test.
+func (fixture *Fixture) logCommand(title string, name string, args ...string) {
+	ctx, cancel := context.WithTimeout(fixture.Context, time.Minute)
+	defer cancel()
+	out, err := exec.CommandContext(ctx, name, args...).CombinedOutput()
+	if err != nil {
+		fixture.T.Logf("ERROR: %s: %s\n%s", title, err, out)
+		return
+	}
+	fixture.T.Logf("%s:\n%s", title, out)
+}
+
+// dumpCertManagerState logs what is needed to tell why the cert-manager webhook
+// is unreachable.
+func (fixture *Fixture) dumpCertManagerState() {
+	const ns = certManagerNamespace
+	fixture.logCommand("CERT-MANAGER PODS", "kubectl", "-n", ns, "get", "pods", "-o", "wide")
+	fixture.logCommand("CERT-MANAGER POD DETAILS", "kubectl", "-n", ns, "describe", "pods")
+	fixture.logCommand("CERT-MANAGER EVENTS",
+		"kubectl", "-n", ns, "get", "events", "-o", "wide", "--sort-by=.lastTimestamp")
+	fixture.logCommand("CERT-MANAGER WEBHOOK LOGS",
+		"kubectl", "-n", ns, "logs", "deployment/cert-manager-webhook", "--tail=100")
+	fixture.logCommand("NODE STATUS", "kubectl", "get", "nodes", "-o", "wide")
+}
+
+// waitForCertManagerWebhook waits up to two minutes for the cert-manager webhook
+// to be available. It only logs a timeout: the next install reports the error.
+func (fixture *Fixture) waitForCertManagerWebhook() {
+	out, err := exec.Command(
+		"kubectl",
+		"-n",
+		certManagerNamespace,
+		"rollout",
+		"status",
+		"deployment/cert-manager-webhook",
+		"--timeout=2m",
+	).CombinedOutput()
+	if err != nil {
+		fixture.T.Logf("cert-manager webhook is not available: %s\n%s", err, out)
+	}
+}
+
 func (fixture *Fixture) installLuna(
 	values map[string]string,
 ) {
@@ -201,17 +250,29 @@ func (fixture *Fixture) installLuna(
 		err     error
 		out     []byte
 	)
-	// There's a rare race condition with cert-manager that may prevent the
-	// webhook deployment from starting before the timeout is expired. To work
-	// around this we retry the install 3 times before giving up.
-	for i := 0; i < 3; i++ {
+	// The install creates cert-manager resources, so it fails whenever the
+	// cert-manager webhook is unreachable. That is usually brief: wait for the
+	// webhook to recover and try again before giving up.
+	for i := 1; i <= helmInstallAttempts; i++ {
 		out, err = exec.Command("helm", cmdLine...).CombinedOutput()
 		if err == nil {
 			break
-		} else {
-			fixture.T.Logf("Failed to install Helm chart: %s\n%s", err, string(out))
-			fixture.T.Logf("Retrying helm install %d/3", i+1)
 		}
+		fixture.T.Logf(
+			"Failed to install Helm chart (attempt %d/%d): %s\n%s",
+			i, helmInstallAttempts, err, string(out),
+		)
+		// Dump the state now: it may have changed by the next attempt, and
+		// cleanup, which dumps the rest, only runs after a successful install.
+		fixture.dumpCertManagerState()
+		if i == helmInstallAttempts {
+			fixture.logCommand("NODES", "kubectl", "describe", "nodes")
+			break
+		}
+		// The webhook can look available while it is flapping, so always pause
+		// as well, for longer each time.
+		time.Sleep(time.Duration(i) * helmInstallRetryDelay)
+		fixture.waitForCertManagerWebhook()
 	}
 	require.NoError(fixture.T, err, string(out))
 	lunaInstalls.Add(1)
