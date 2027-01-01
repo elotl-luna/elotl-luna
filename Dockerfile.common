@@ -38,6 +38,10 @@ RUN --mount=type=cache,target=/var/cache/apt apt-get update -y && \
         apt-get install -y ca-certificates iptables curl \
         && rm -rf /var/lib/apt/lists/*
 
+# Luna doesn't use the base image's Pebble service manager. It's a Go binary that
+# apt-get upgrade doesn't update, so its vulnerabilities would stay in our images.
+RUN rm -f /usr/bin/pebble
+
 COPY --from=builder /build/${BIN_NAME} .
 
 # Create a new user with a specific UID

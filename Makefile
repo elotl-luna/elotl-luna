@@ -173,9 +173,10 @@ image-luna-webhook: Dockerfile.common
 luna-images: ## Build luna images
 luna-images: image-luna-manager image-luna-webhook
 
+scan-luna-images: ## Build luna images and scan them for vulnerabilities (needs grype and jq)
 scan-luna-images: luna-images
-	trivy image --timeout=15m --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $(LUNA_MANAGER_REPO):$(LUNA_IMAGE_TAG)
-	trivy image --timeout=15m --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 $(LUNA_WEBHOOK_REPO):$(LUNA_IMAGE_TAG)
+	hack/scan-image.sh $(LUNA_MANAGER_REPO):$(LUNA_IMAGE_TAG)
+	hack/scan-image.sh $(LUNA_WEBHOOK_REPO):$(LUNA_IMAGE_TAG)
 
 kubescore: manifests/luna/Chart.yaml
 	helm template manifests/luna | kube-score score \
