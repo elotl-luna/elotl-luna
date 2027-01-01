@@ -7,13 +7,15 @@ name: Image vulnerability scan
 # vulnerabilities are found after a release ships, so this runs weekly. The
 # release workflow runs the same scan on new images before it pushes them.
 #
-# Vulnerabilities that have a fix go to the Security tab. The run fails if
-# one is high or critical: that usually means it's time for a new release.
+# Vulnerabilities that have a fix go to the Security tab. A weekly or manual
+# run fails if one is high or critical: that usually means it's time for a new
+# release.
 on:
   schedule:
     - cron: '30 6 * * 1'
   workflow_dispatch:
-  # Only to test changes to the scan itself.
+  # Only to test changes to the scan itself: vulnerabilities in the release are a
+  # warning here, but a scan that doesn't work still fails.
   pull_request:
     branches: [ main ]
     paths:
@@ -54,7 +56,15 @@ jobs:
           IMAGE: ghcr.io/elotl-luna/${{ matrix.image }}
         run: |
           TAG=$(gh release view --json tagName --jq .tagName)
-          hack/scan-image.sh "registry:${IMAGE}:${TAG#luna-}" results.sarif
+          rc=0
+          hack/scan-image.sh "registry:${IMAGE}:${TAG#luna-}" results.sarif || rc=$?
+          # 10 means the scan worked and found vulnerabilities. A pull request
+          # can't fix a published image, so only warn there.
+          if [ "$rc" -eq 10 ] && [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo "::warning::The latest release has fixable high or critical vulnerabilities; see the scan output."
+            rc=0
+          fi
+          exit "$rc"
 
       # Also when the scan found something that fails the run. Pull requests
       # from forks can't upload.

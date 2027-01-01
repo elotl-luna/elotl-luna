@@ -8,8 +8,9 @@
 # Usage: hack/scan-image.sh IMAGE [SARIF_FILE]
 #
 # Reports vulnerabilities that have a fix, and prints how many don't. Exits
-# non-zero if a fixable one is high or critical, or if the scan can't be
-# trusted because the image's OS wasn't recognized.
+# with 10 if a fixable one is high or critical, and with another non-zero code
+# if the scan failed or can't be trusted because the image's OS wasn't
+# recognized.
 #
 # IMAGE is anything Grype accepts; prefix it with "registry:" to scan the
 # published image rather than a local one. Needs grype and jq.
@@ -51,5 +52,5 @@ echo "OS: $distro $version"
 jq -r '"Fixable: \(.matches | length), no fix yet: \(.ignoredMatches // [] | length)"' "$tmp/scan.json"
 if [ "$blocking" -gt 0 ]; then
   echo "error: $image has $blocking fixable high or critical vulnerabilities" >&2
-  exit 1
+  exit 10
 fi
